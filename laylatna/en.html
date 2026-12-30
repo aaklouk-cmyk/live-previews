@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laylatna | Layan and Rakan</title>
+<meta name="description" content="A wedding invitation: open the envelope, see the date and the place, and reply.">
+<meta name="theme-color" content="#B9D1E6">
+<meta property="og:title" content="Laylatna | Layan and Rakan">
+<meta property="og:description" content="A wedding invitation: open the envelope, see the date and the place, and reply.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/aref-ruqaa-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#reply">Skip to the reply</a>
+
+<!-- 1. The envelope / الظرف -->
+<header class="open" id="top">
+  <div class="open__bar"><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <div class="env" id="env">
+    <p class="hello" aria-hidden="true"><b>You are invited</b><span>Press the seal to open</span></p>
+    <svg class="env__flap" viewBox="0 0 600 260" aria-hidden="true"><path d="M20 260C4 260 -4 240 10 230L276 14Q300 -4 324 14L590 230C604 240 596 260 580 260Z" fill="#8FB3D1"/></svg>
+    <div class="env__back" aria-hidden="true"></div>
+    <article class="card">
+      <p>With joy</p>
+      <p class="card__f">the Alamer and Alnasser families<br>invite you to the wedding of</p>
+      <h1>Layan <i>and</i> Rakan</h1>
+      <p class="card__d"><b>Thursday 22 April 2027</b><span id="hijri">15 Dhu al-Qidah 1448</span><span>Eight in the evening</span></p>
+      <p>Jasmine Hall, Jeddah</p>
+    </article>
+    <svg class="env__front" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q0 0 30 18L270 196Q300 216 330 196L570 18Q600 0 600 34V340Q600 380 560 380H40Q0 380 0 340Z" fill="#CFE0EF"/><path d="M8 366L262 190Q300 166 338 190L592 366Q580 380 560 380H40Q20 380 8 366Z" fill="#DCE9F4"/></svg>
+    <button type="button" class="seal" id="seal" aria-label="Open the invitation"><img src="img/seal.webp" width="700" height="700" alt=""></button>
+  </div>
+</header>
+
+<main id="inside">
+<!-- 2. Countdown / العد -->
+<section class="wrap when" aria-labelledby="w-h">
+  <h2 id="w-h">Counting the days with you</h2>
+  <p class="count" id="count" hidden><span><b data-d>113</b> <span data-dw>days</span></span><span><b data-h>6</b> <span data-hw>hours</span></span></p>
+  <button type="button" class="btn btn--line" id="cal">Add to your calendar</button>
+</section>
+
+<!-- 3. The place / المكان -->
+<section class="place" aria-labelledby="p-h">
+  <div class="place__p"><picture><source media="(min-width:760px)" srcset="img/kosha.webp" width="1800" height="1100"><img src="img/kosha-m.webp" width="1000" height="1200" loading="lazy" alt="A stage with an arch of white and pink flowers, a brown sofa and candles"></picture></div>
+  <div class="place__t">
+    <h2 id="p-h">Jasmine Hall</h2>
+    <dl><div><dt>Women's hall</dt><dd>East entrance, first floor</dd></div><div><dt>Men's hall</dt><dd>West entrance, ground floor</dd></div><div><dt>Parking</dt><dd>Valet at both entrances</dd></div></dl>
+    <a class="btn btn--iv" href="#" id="map">Open the map</a>
+  </div>
+</section>
+
+<!-- 4. The evening / برنامج الليلة -->
+<section class="wrap night" aria-labelledby="n-h">
+  <h2 id="n-h">The evening</h2>
+  <ol>
+    <li><b>8:00</b><span class="pm">pm</span><span>Welcome and coffee</span></li>
+    <li><b>9:30</b><span class="pm">pm</span><span>The bride arrives</span></li>
+    <li><b>10:30</b><span class="pm">pm</span><span>Dinner</span></li>
+    <li><b>12:00</b><span class="pm">midnight</span><span>Last photo and goodnight</span></li>
+  </ol>
+</section>
+
+<!-- 5. Colours / الألوان -->
+<section class="dress" aria-labelledby="d-h">
+  <div class="dress__p"><img src="img/rings.webp" width="1400" height="1100" loading="lazy" alt="Two gold rings in a blue velvet box"></div>
+  <div class="dress__t">
+    <h2 id="d-h">Colours of the night</h2>
+    <p>If you would like to match, here they are. White is for the bride alone.</p>
+    <ul class="sw"><li><i style="background:#8FB3D1"></i>Sky</li><li><i style="background:#D9B7A2"></i>Sand</li><li><i style="background:#8A3B28"></i>Brick</li><li><i style="background:#6E8F6A"></i>Olive</li><li><i style="background:#5A3223"></i>Brown</li></ul>
+    <p class="dress__n">Please take no photos in the women's hall. Children have a playroom with two carers until midnight.</p>
+  </div>
+</section>
+
+<!-- 6. Reply / تأكيد الحضور -->
+<section class="wrap reply" id="reply" aria-labelledby="r-h">
+  <div class="reply__h"><h2 id="r-h">Will we see you?</h2><p id="by">We set the tables on 8 April, so please reply before then.</p></div>
+  <form data-order="Reply to the wedding of Layan and Rakan" id="rsvp">
+    <fieldset class="yn"><legend class="sr">Reply</legend><label><input type="radio" name="yn" value="We are coming" data-label="Reply" checked><span>We are coming</span></label><label><input type="radio" name="yn" value="Sorry, we cannot. Congratulations" data-label="Reply"><span>Sorry, we cannot</span></label></fieldset>
+    <div class="how" id="how"><span id="h-l">How many are you?</span><div class="step"><button type="button" data-step="-1" aria-label="One fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button><input id="many" name="many" type="text" inputmode="numeric" value="2" aria-labelledby="h-l" data-label="Guests"><button type="button" data-step="1" aria-label="One more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button></div></div>
+    <div class="field"><label for="name">Name on the invitation</label><input id="name" name="name" type="text" autocomplete="name" required data-label="Name" data-err="Write your name so we know who replied"></div>
+    <div class="field"><label for="wish">A word for the couple</label><textarea id="wish" name="wish" rows="3" data-label="Message"></textarea></div>
+    <button class="btn" type="submit">Send the reply on WhatsApp</button>
+  </form>
+</section>
+</main>
+
+<footer class="foot"><p>Your being there is our joy</p></footer>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
