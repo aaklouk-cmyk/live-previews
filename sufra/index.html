@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سُفرة | إفطار وسحور رمضان</title>
+<meta name="description" content="احجز سفرة الإفطار أو السحور في رمضان: اختر اليوم والجلسة وعدد الضيوف.">
+<meta name="theme-color" content="#7A1128">
+<meta property="og:title" content="سُفرة | إفطار وسحور رمضان">
+<meta property="og:description" content="احجز سفرة الإفطار أو السحور في رمضان: اختر اليوم والجلسة وعدد الضيوف.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rakkas-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#book">إلى الحجز مباشرة</a>
+
+<!-- 1. Opening / الافتتاح -->
+<header class="hero" id="top">
+  <picture class="hero__p"><source media="(min-width:760px)" srcset="img/hero-d.webp" width="2000" height="1100"><img src="img/hero-m.webp" width="1080" height="1200" alt="صينية نحاسية عليها أرز ولحم وشوربة وتمر وكنافة وخبز، وفانوسان مضيئان" fetchpriority="high"></picture>
+  <div class="wrap hero__bar"><a class="logo" href="#top">سُفرة</a><nav aria-label="الصفحة"><a href="#table">الأصناف</a><a href="#find">الموقع</a></nav><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+  <div class="wrap hero__t">
+    <h1>السفرة جاهزة قبل الأذان</h1>
+    <p>إفطار وسحور رمضان، على صينية واحدة تجمعكم.</p>
+    <a class="btn" href="#book" data-hide-bar>احجز سفرتك</a>
+  </div>
+</header>
+
+<main>
+<!-- 2. Booking: sitting, day, guests / الحجز: الجلسة واليوم والضيوف -->
+<form class="book" id="book" data-order="أريد حجز سفرة في رمضان" data-hide-bar>
+  <fieldset class="sit wrap">
+    <legend><h2>أي جلسة تناسبكم؟</h2></legend>
+    <svg class="arc" viewBox="0 0 1000 250" aria-hidden="true"><path d="M40 240C200 -50 800 -50 960 240" fill="none" stroke="#F7B79B" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 16"/><circle cx="135" cy="126" r="42" fill="#F08A4B"/><circle cx="500" cy="23" r="21" fill="#7A1128"/><path d="M868 86a44 44 0 1 0 38 66a36 36 0 0 1-38-66z" fill="#3D0814"/></svg>
+    <div class="sit__g">
+      <label class="s s--1"><input type="radio" name="sit" data-label="الجلسة" value="الإفطار" data-price="165" checked><span class="s__in"><b>الإفطار</b><span>مع أذان المغرب</span><strong>165 <small>ر.س للضيف</small></strong></span></label>
+      <label class="s s--2"><input type="radio" name="sit" data-label="الجلسة" value="بعد التراويح" data-price="120"><span class="s__in"><b>بعد التراويح</b><span>9:30 مساءً إلى 12:00</span><strong>120 <small>ر.س للضيف</small></strong></span></label>
+      <label class="s s--3"><input type="radio" name="sit" data-label="الجلسة" value="السحور" data-price="110" data-night="1"><span class="s__in"><b>السحور</b><span>1:00 إلى 3:30 فجرًا</span><strong>110 <small>ر.س للضيف</small></strong></span></label>
+    </div>
+  </fieldset>
+
+  <div class="board">
+    <fieldset class="days">
+      <legend><h2>أي يوم من رمضان؟</h2></legend>
+      <div class="days__g"><label class="d"><input type="radio" name="day" data-label="اليوم" value="1"><span>1</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="2"><span>2</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="3"><span>3</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="4"><span>4</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="5"><span>5</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="6"><span>6</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="7"><span>7</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="8"><span>8</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="9"><span>9</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="10" checked><span>10</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="11"><span>11</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="12"><span>12</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="13"><span>13</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="14"><span>14</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="15"><span>15</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="16"><span>16</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="17"><span>17</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="18"><span>18</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="19"><span>19</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="20"><span>20</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="21"><span>21</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="22"><span>22</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="23"><span>23</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="24"><span>24</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="25"><span>25</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="26"><span>26</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="27"><span>27</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="28"><span>28</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="29"><span>29</span></label><label class="d"><input type="radio" name="day" data-label="اليوم" value="30"><span>30</span></label></div>
+      <p class="days__o" role="status"><b id="day-text">10 رمضان</b> <span id="day-date"></span></p>
+      <p class="days__k"><i aria-hidden="true"></i>الأيام المشطوبة مكتملة</p>
+    </fieldset>
+    <div class="ask">
+      <div class="guests"><span id="g-l">كم ضيفًا؟</span>
+        <div class="step"><button type="button" data-step="-1" aria-label="أنقص ضيفًا"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button><input id="guests" name="guests" type="text" inputmode="numeric" value="4" aria-labelledby="g-l" data-label="عدد الضيوف"><button type="button" data-step="1" aria-label="زد ضيفًا"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button></div></div>
+      <p class="hint">الأطفال تحت 6 سنوات بلا رسوم. أكثر من 12 ضيفًا؟ راسلنا لنجهّز لكم مجلسًا.</p>
+      <div class="field"><label for="name">الحجز باسم مَن؟</label><input id="name" name="name" type="text" autocomplete="name" required data-label="الاسم" data-err="اكتب اسم الحجز"></div>
+      <input type="hidden" name="total" id="total-in" data-label="المجموع" value="660 ر.س">
+      <p class="sum"><span>المجموع مع الضريبة</span><b><span id="total">660</span> <small>ر.س</small></b></p>
+      <button class="btn btn--dark" type="submit">أرسل الحجز على واتساب</button>
+      <p class="hint">نؤكد الحجز برسالة. لا دفع قبل الوصول.</p>
+    </div>
+  </div>
+</form>
+
+<!-- 3. On the table / على السفرة -->
+<section class="food wrap" id="table" aria-labelledby="t-h">
+  <h2 id="t-h">ما على السفرة</h2>
+  <div class="food__g">
+    <article class="f f--rice"><div class="f__p"><img src="img/rice.webp" width="900" height="900" loading="lazy" alt="أرز بالمكسرات فوقه لحم مطهو"></div><div><h3>كبسة لحم</h3><p>تصل ساخنة إلى الوسط، ويُعاد ملؤها.</p></div></article>
+    <article class="f f--soup"><div class="f__p"><img src="img/soup.webp" width="900" height="900" loading="lazy" alt="شوربة عدس في وعاء أخضر"></div><div><h3>شوربة عدس</h3><p>أول ما يصل بعد التمر.</p></div></article>
+    <article class="f f--dates"><div class="f__p"><img src="img/dates.webp" width="900" height="900" loading="lazy" alt="تمر في وعاء خمري وكوب لبن"></div><div><h3>تمر ولبن</h3><p>على الطاولة قبل الأذان بعشر دقائق.</p></div></article>
+    <article class="f f--kun"><div class="f__p"><img src="img/kunafa.webp" width="900" height="900" loading="lazy" alt="كنافة محمّرة بالفستق"></div><div><h3>كنافة</h3><p>تُخبز وقت الطلب، وتكفي الطاولة.</p></div></article>
+  </div>
+  <div class="more"><p><b>ومعها على الصينية:</b> سمبوسة، وسلطة خضراء، ومشاوي مشكّلة، وخبز التنور، ولقيمات، وقهوة وشاي بلا حد.</p><p><b>حساسية أو حمية؟</b> اكتبها في رسالة الحجز ونجهّز لك صحنك.</p></div>
+</section>
+
+<!-- 4. Private evening / مجلس خاص -->
+<section class="night" aria-labelledby="p-h">
+  <div class="night__p"><img src="img/lantern.webp" width="900" height="900" loading="lazy" alt="فانوسان من النحاس مضيئان"></div>
+  <div class="night__t">
+    <h2 id="p-h">ليلة لكم وحدكم</h2>
+    <p>مجلس مغلق من 13 إلى 60 ضيفًا، لإفطار العائلة أو فريق العمل. نرتّب الصواني والشاشة ومكان الصلاة.</p>
+    <a class="btn btn--peach" href="#" data-wa="أريد مجلسًا خاصًا في رمضان. عددنا تقريبًا:">اسأل عن المجلس</a>
+  </div>
+</section>
+
+<!-- 5. Find us / الوصول -->
+<section class="find wrap" id="find" aria-labelledby="f-h">
+  <img src="img/door.webp" width="1500" height="1000" loading="lazy" alt="مدخل المطعم بقوس مضيء وسجادة وفانوسين، بلا درج">
+  <h2 id="f-h">قبل أن تصلوا</h2>
+  <dl>
+    <div><dt>الموقع</dt><dd>اسم الشارع والحي والمدينة<br><a href="#" id="map">افتح الخريطة</a></dd></div>
+    <div><dt>الوصول للإفطار</dt><dd>قبل الأذان بعشرين دقيقة، فالطاولة تُحفظ إلى الأذان.</dd></div>
+    <div><dt>الموقف</dt><dd>موقف مجاني خلف المبنى، ومدخل بلا درج.</dd></div>
+    <div><dt>تغيير الحجز</dt><dd>برسالة قبل الجلسة بثلاث ساعات، بلا رسوم.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><b class="foot__w" aria-hidden="true">سُفرة</b><p>السجل التجاري والرقم الضريبي يُكتبان هنا</p><a href="#" data-wa="عندي سؤال عن حجوزات رمضان">اسألنا على واتساب</a></div></footer>
+<div class="bar"><a class="btn btn--dark" href="#book">احجز سفرتك</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

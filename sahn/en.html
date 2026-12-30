@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahn | Breakfast menu</title>
+<meta name="description" content="A digital menu for a breakfast place: pick your dishes and send the order from your table or to take away.">
+<meta name="theme-color" content="#E5391C">
+<meta property="og:title" content="Sahn | Breakfast menu">
+<meta property="og:description" content="A digital menu for a breakfast place: pick your dishes and send the order from your table or to take away.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#mains">Skip to the dishes</a>
+
+<!-- 1. Head / الرأس -->
+<header class="top" id="top">
+  <div class="top__bar"><p class="open">Open from 6 am to 1 pm</p><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <div class="top__in">
+    <h1>Sahn</h1>
+    <p>Breakfast, cooked after you order.</p>
+  </div>
+  <div class="plates" aria-hidden="true"><img src="img/pancake.webp" width="620" height="620" alt=""><img src="img/labneh.webp" width="620" height="620" alt=""><img src="img/karak.webp" width="620" height="620" alt=""><img src="img/salad.webp" width="620" height="620" alt=""></div>
+</header>
+
+<div class="shell">
+<!-- 2. Sections / الأقسام -->
+<nav class="tabs" aria-label="Menu sections"><a href="#mains" aria-current="true">Breakfast</a><a href="#sides">Small plates</a><a href="#drinks">Drinks</a></nav>
+
+<!-- 3. Dishes / الأصناف -->
+<main>
+  <section id="mains" aria-labelledby="m-h"><h2 id="m-h">Breakfast</h2><ul class="list list--big">
+      <li class="it" data-id="shakshuka" data-price="26" data-name="Three egg shakshuka">
+        <span class="it__p" style="background:#FFD9CC"><img src="img/shakshuka.webp" width="620" height="620" alt="" loading="eager"></span>
+        <div class="it__t"><h3>Three egg shakshuka</h3><p>Slow cooked tomato, served in its pan</p><p class="it__b"><b>26 <small>SAR</small></b><span>410 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Three egg shakshuka"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Three egg shakshuka fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="foul" data-price="17" data-name="Foul with tomato">
+        <span class="it__p" style="background:#CFE3E3"><img src="img/foul.webp" width="620" height="620" alt="" loading="eager"></span>
+        <div class="it__t"><h3>Foul with tomato</h3><p>Fava beans, olive oil and cumin</p><p class="it__b"><b>17 <small>SAR</small></b><span>330 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Foul with tomato"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Foul with tomato fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="falafel" data-price="18" data-name="Falafel plate">
+        <span class="it__p" style="background:#DDEBC4"><img src="img/falafel.webp" width="620" height="620" alt="" loading="eager"></span>
+        <div class="it__t"><h3>Falafel plate</h3><p>Seven pieces, fried when you order</p><p class="it__b"><b>18 <small>SAR</small></b><span>380 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Falafel plate"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Falafel plate fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="pancake" data-price="29" data-name="Honey pancakes">
+        <span class="it__p" style="background:#FBE6B6"><img src="img/pancake.webp" width="620" height="620" alt="" loading="eager"></span>
+        <div class="it__t"><h3>Honey pancakes</h3><p>Four layers, butter and berries</p><p class="it__b"><b>29 <small>SAR</small></b><span>620 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Honey pancakes"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Honey pancakes fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="cheese" data-price="22" data-name="Cheese and egg pide">
+        <span class="it__p" style="background:#FBE6B6"><img src="img/cheese.webp" width="620" height="620" alt="" loading="eager"></span>
+        <div class="it__t"><h3>Cheese and egg pide</h3><p>From the stone oven in 8 minutes</p><p class="it__b"><b>22 <small>SAR</small></b><span>540 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Cheese and egg pide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Cheese and egg pide fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+  </ul></section>
+  <section id="sides" aria-labelledby="s-h"><h2 id="s-h">Small plates</h2><ul class="list">
+      <li class="it" data-id="hummus" data-price="15" data-name="Hummus">
+        <span class="it__p" style="background:#FFE3BF"><img src="img/hummus.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Hummus</h3><p>With tahini and lemon</p><p class="it__b"><b>15 <small>SAR</small></b><span>290 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Hummus"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Hummus fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="labneh" data-price="16" data-name="Labneh and zaatar">
+        <span class="it__p" style="background:#F7CFC6"><img src="img/labneh.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Labneh and zaatar</h3><p>With olive oil and black olives</p><p class="it__b"><b>16 <small>SAR</small></b><span>240 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Labneh and zaatar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Labneh and zaatar fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="salad" data-price="19" data-name="Green salad">
+        <span class="it__p" style="background:#DDEBC4"><img src="img/salad.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Green salad</h3><p>Cucumber, tomato and white cheese</p><p class="it__b"><b>19 <small>SAR</small></b><span>180 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Green salad"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Green salad fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="bread" data-price="5" data-name="Tannour bread">
+        <span class="it__p" style="background:#FFE3BF"><img src="img/bread.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Tannour bread</h3><p>Two loaves with sesame</p><p class="it__b"><b>5 <small>SAR</small></b><span>260 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Tannour bread"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Tannour bread fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+  </ul></section>
+  <section id="drinks" aria-labelledby="d-h"><h2 id="d-h">Drinks</h2><ul class="list">
+      <li class="it" data-id="karak" data-price="9" data-name="Karak tea">
+        <span class="it__p" style="background:#CFE3E3"><img src="img/karak.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Karak tea</h3><p>Cardamom and milk, simmered for a quarter hour</p><p class="it__b"><b>9 <small>SAR</small></b><span>120 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Karak tea"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Karak tea fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="tea" data-price="7" data-name="Mint tea">
+        <span class="it__p" style="background:#DDEBC4"><img src="img/tea.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Mint tea</h3><p>A cup with fresh mint</p><p class="it__b"><b>7 <small>SAR</small></b><span>40 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Mint tea"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Mint tea fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="coffee" data-price="12" data-name="Black coffee">
+        <span class="it__p" style="background:#FBE6B6"><img src="img/coffee.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Black coffee</h3><p>Medium roast</p><p class="it__b"><b>12 <small>SAR</small></b><span>5 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Black coffee"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Black coffee fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+      <li class="it" data-id="orange" data-price="14" data-name="Orange juice">
+        <span class="it__p" style="background:#FFD9CC"><img src="img/orange.webp" width="620" height="620" alt="" loading="lazy"></span>
+        <div class="it__t"><h3>Orange juice</h3><p>Squeezed in front of you, no sugar</p><p class="it__b"><b>14 <small>SAR</small></b><span>110 kcal</span></p></div>
+        <div class="qty"><button type="button" class="add" data-add aria-label="Add Orange juice"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button><span class="num" data-num hidden>0</span><button type="button" class="less" data-less hidden aria-label="One Orange juice fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button></div>
+      </li>
+  </ul></section>
+  <p class="note">Prices include VAT. Allergic to egg, sesame or milk? Write it in the note before you send.</p>
+</main>
+
+<!-- 4. Basket / السلة -->
+<div class="shade" data-shade hidden></div>
+<aside class="cart" id="cart" aria-labelledby="c-h" tabindex="-1">
+  <div class="cart__h"><h2 id="c-h">Your order</h2><button type="button" class="close" data-close aria-label="Close the order"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></span></button></div>
+  <p class="empty" data-empty>Nothing yet. Press the plus on any dish.</p>
+  <ul class="lines" data-lines></ul>
+  <form data-order="Order from the menu" id="send">
+    <input type="hidden" name="items" id="items" data-label="Dishes" value="">
+    <fieldset class="where"><legend class="sr">Where will you eat?</legend>
+      <label><input type="radio" name="where" data-label="Where" value="At the table" checked><span>At the table</span></label>
+      <label><input type="radio" name="where" data-label="Where" value="Take away"><span>Take away</span></label></fieldset>
+    <div class="field" data-table><label for="table">Table number</label><input id="table" name="table" type="text" inputmode="numeric" required data-label="Table" data-err="Write the table number so we can bring it"></div>
+    <div class="field"><label for="note">A note for the kitchen</label><input id="note" name="note" type="text" data-label="Note" placeholder="For example: no onion"></div>
+    <input type="hidden" name="total" id="total-in" data-label="Total" value="">
+    <p class="sum"><span>Total</span><b><span data-total>0</span> <small>SAR</small></b></p>
+    <button class="btn" type="submit">Send the order on WhatsApp</button>
+    <p class="sent" data-sent role="status" hidden>WhatsApp is open. We get the order when you press send there. <button type="button" data-new>Start a new order</button></p>
+  </form>
+</aside>
+</div>
+
+<footer class="foot"><b>Sahn</b><p>Address, commercial number and VAT number go here</p><a href="#" data-wa="I have a question">Message us on WhatsApp</a></footer>
+
+<div class="dock"><button type="button" class="open-cart" data-open><span class="open-cart__n" data-count>0</span><span>See your order</span><b><span data-total>0</span> <small>SAR</small></b></button></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
