@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>الاستوديو: جرّب منتجك | هندام</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="اختر تصميمًا جاهزًا، ضع صورة منتجك، ونزّلها لمتجرك وإنستغرام. صورك تبقى على جهازك."><meta name="theme-color" content="#F5F8FA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<link rel="alternate" hreflang="en" href="index-en.html"><link rel="preload" href="fonts/Alexandria-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="door.css"><link rel="stylesheet" href="studio.css"></head><body>
+<a class="skip" href="#editor">انتقل إلى الاستوديو</a>
+<header class="hd"><a class="brand" href="https://aaklouk-cmyk.github.io/hindam-templates/index.html" aria-label="هندام، الرئيسية"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0E1A24"/><path d="M10 14a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v13H10z" fill="#8CCBF5"/><path d="M10 15.5h28M10 19.5h28M10 23.5h28" stroke="#0E1A24" stroke-width="1.4"/><rect x="8" y="26.5" width="32" height="4" rx="2" fill="#fff"/></svg><span>هندام</span></a><nav class="nav s-nav" aria-label="الصفحة"><a href="#how">كيف يعمل</a><a href="#pack">طقم الإطلاق</a><a href="#ask">أسئلة</a><a data-lang href="index-en.html" lang="en">English</a></nav></header>
+<main id="main">
+<section class="s-head"><h1>جرّب منتجك في تصميم جاهز</h1><p class="lead">اختر التصميم وضع صورتك ونزّلها. صورك تبقى على جهازك ولا تُرفع إلى أي مكان.</p></section>
+
+<section class="ed" id="editor" tabindex="-1" aria-label="الاستوديو">
+<div class="ed__stage">
+ <div class="ed__bar"><div class="sizes" role="radiogroup" aria-label="المقاس">
+  <label><input type="radio" name="size" value="sq" checked><span><i style="width:20px;height:20px"></i><em><b>مربع</b><small dir="ltr">1080×1080</small></em></span></label><label><input type="radio" name="size" value="pt"><span><i style="width:17px;height:21px"></i><em><b>طولي</b><small dir="ltr">1080×1350</small></em></span></label><label><input type="radio" name="size" value="st"><span><i style="width:13px;height:23px"></i><em><b>ستوري</b><small dir="ltr">1080×1920</small></em></span></label><label><input type="radio" name="size" value="wd"><span><i style="width:28px;height:12px"></i><em><b>بنر</b><small dir="ltr">1920×800</small></em></span></label></div>
+  <div class="ed__undo"><button type="button" class="ib" id="undo" disabled aria-label="تراجع" data-i="undo"></button><button type="button" class="ib" id="redo" disabled aria-label="إعادة" data-i="redo"></button></div></div>
+ <div class="view" id="view" data-size="sq"><div class="view__c" id="frame"><canvas id="cv" role="img" aria-label="معاينة التصميم" width="1080" height="1080"></canvas><div id="hits"></div></div><p class="view__drop" aria-hidden="true">أفلت الصورة هنا</p></div>
+ <p class="note" id="note" role="status"></p>
+ <button type="button" class="btn" id="add" data-i="image" hidden>أضف صورة منتجك</button>
+ <div class="ed__go"><div class="bar" id="bar"><button type="button" class="btn" id="save" data-i="down">نزّل الصورة PNG</button><button type="button" class="btn btn--w" id="share" data-i="share" aria-label="احفظها أو شاركها" hidden><span class="bar__w">احفظها أو شاركها</span></button></div><button type="button" class="btn btn--w" id="zip" data-i="files">المقاسات الأربعة ZIP</button><label class="tick"><input type="checkbox" id="big"><span>حجم مضاعف: النص والمنتج أوضح</span></label></div>
+</div>
+
+<div class="ed__side">
+ <div class="tabs" role="tablist" aria-label="أدوات الاستوديو"><button role="tab" id="t-design" aria-controls="p-design" aria-selected="true" data-i="layout">التصميم</button><button role="tab" id="t-photo" aria-controls="p-photo" aria-selected="false" tabindex="-1" data-i="image">الصورة</button><button role="tab" id="t-text" aria-controls="p-text" aria-selected="false" tabindex="-1" data-i="text">النص</button><button role="tab" id="t-colour" aria-controls="p-colour" aria-selected="false" tabindex="-1" data-i="palette">الألوان</button></div>
+ <div role="tabpanel" id="p-design" aria-labelledby="t-design"><div class="kinds" id="kinds" role="group" aria-label="نوع التصميم"></div><ul class="gal" id="gal"></ul></div>
+ <div role="tabpanel" id="p-photo" aria-labelledby="t-photo" hidden>
+  <div class="slots" id="slots" role="group" aria-label="أي منتج؟" hidden></div>
+  <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><span class="drop__i" data-i="upload"></span><span><b id="dropt">اختر صورة منتجك</b><small>أو اسحبها إلى التصميم. JPG أو PNG أو WebP</small></span></label>
+  <p class="err" id="err" role="alert"></p>
+  <div class="cut" id="cut" hidden><button type="button" class="btn btn--w" id="rm" data-i="magic">أزل خلفية الصورة</button><p class="fine" id="rmnote">تعمل على جهازك. أول مرة تنزّل الأداة نفسها، حوالي 19 ميجابايت.</p><div class="two"><button type="button" class="lk" id="stop" hidden>أوقف</button><button type="button" class="lk" id="rm2">خلفيتها لون واحد؟ جرّب الطريقة السريعة</button><button type="button" class="lk" id="orig" hidden>أعد الصورة الأصلية</button></div></div>
+  <fieldset class="rng"><legend>مكان المنتج</legend><label for="r-s">الحجم</label><input type="range" id="r-s" min="0.3" max="2.4" step="0.01" value="1"><label for="r-x">يمين ويسار</label><input type="range" id="r-x" min="-0.8" max="0.8" step="0.01" value="0"><label for="r-y">فوق وتحت</label><input type="range" id="r-y" min="-0.8" max="0.8" step="0.01" value="0"><label for="r-r">الميلان</label><input type="range" id="r-r" min="-45" max="45" step="1" value="0"></fieldset>
+  <div class="two"><button type="button" class="lk" id="reset">أعد المنتج إلى مكانه</button><button type="button" class="lk" id="hide" hidden></button><button type="button" class="lk" id="del" hidden>احذف صورتي</button></div>
+  <label class="drop drop--s"><input type="file" id="logo" accept="image/*"><span class="drop__i" data-i="shop"></span><span><b id="logot">شعار متجرك</b><small>يظهر مكان اسم المتجر. PNG بخلفية شفافة أفضل</small></span></label>
+  <button type="button" class="lk" id="dellogo" hidden>احذف الشعار</button>
+ </div>
+ <div role="tabpanel" id="p-text" aria-labelledby="t-text" hidden><div class="flds" id="flds"></div><button type="button" class="lk" id="words" hidden>أعد كلام المثال</button><fieldset class="fonts"><legend>خط العنوان</legend><div id="fonts"></div></fieldset></div>
+ <div role="tabpanel" id="p-colour" aria-labelledby="t-colour" hidden><fieldset class="pals"><legend>ألوان جاهزة لهذا التصميم</legend><div id="pals"></div></fieldset><fieldset class="pals"><legend>ألوان قوالب هندام وخطوطها</legend><div id="kits"></div></fieldset><fieldset class="cols"><legend>ألوان متجرك</legend><div id="cols"></div></fieldset></div>
+</div>
+</section>
+<noscript><p class="nojs">الاستوديو يحتاج جافاسكربت ليرسم الصور في متصفحك. فعّله ثم حدّث الصفحة.</p></noscript>
+
+<section class="sec" id="how"><div class="sec__h"><h2>ثلاث خطوات من جوالك</h2></div><ol class="how"><li><img src="img/how-1.webp" alt="صورة عادية لكيس قهوة على طاولة" width="720" height="900" loading="lazy"><div><h3>صوّر المنتج</h3><p>ضوء نهار وصورة واضحة تكفي.</p></div></li><li><img src="img/how-2.webp" alt="الكيس نفسه بعد إزالة الخلفية" width="720" height="900" loading="lazy"><div><h3>أزل الخلفية</h3><p>ضغطة واحدة، والعمل كله على جهازك.</p></div></li><li><img src="img/how-3.webp" alt="الكيس في تصميم ملوّن مع العنوان والسعر" width="720" height="900" loading="lazy"><div><h3>نزّلها بكل المقاسات</h3><p>للمتجر والبوست والستوري والبنر.</p></div></li></ol></section>
+
+<section class="sec ink pk" id="pack"><div class="pk__t"><h2>طقم الإطلاق،<br>بألوان قالبك</h2><p class="lead">مع قالب سَمَر تأخذ 12 تصميمًا بألوانه وخطّه، وخلفياتها فارغة لتكتب عليها ما تريد، ودليلًا قصيرًا.</p><button type="button" class="btn" id="trykit">جرّب منتجك بألوان سَمَر</button></div><ul class="pk__g" aria-label="من طقم سَمَر"><li><img src="img/pack-1.webp" alt="ستوري رمضان لعلبة تمر" width="540" height="960" loading="lazy"></li><li class="pk__r"><img src="img/pack-2.webp" alt="بطاقة منتج لكيس قهوة" width="540" height="540" loading="lazy"><img src="img/pack-3.webp" alt="كوبون خصم" width="540" height="540" loading="lazy"><img src="img/pack-4.webp" alt="بنر لطقم الضيافة" width="960" height="400" loading="lazy"></li></ul></section>
+
+<section class="sec qs" id="ask"><h2>أسئلة قبل<br>أن تبدأ</h2><div>
+<details class="q"><summary>هل تصل صوري إلى أحد؟<i data-i="caret"></i></summary><p>لا. الرسم وإزالة الخلفية يحدثان داخل متصفحك، والصفحة لا تتصل بأي موقع آخر. إذا أغلقت الصفحة تُنسى الصور.</p></details>
+<details class="q"><summary>هل أستعمل الصور في إعلاناتي؟<i data-i="caret"></i></summary><p>نعم، في متجرك وحساباتك وإعلاناتك. المنتجات الظاهرة الآن للعرض فقط، فضع صورة منتجك مكانها قبل النشر.</p></details>
+<details class="q"><summary>أي صورة تعطي أفضل نتيجة؟<i data-i="caret"></i></summary><p>المنتج كامل داخل الصورة، بضوء واضح، وخلفية لونها بعيد عن لونه. الزجاج الشفاف والشعر الدقيق يصعب قصّهما، ولهما تصميم «نافذة» الذي يحفظ الخلفية.</p></details></div></section>
+</main>
+<footer class="ft"><p class="ft__s">هندام استوديو مستقل، وليس تابعًا لسلة. المنتجات والعلامات الظاهرة في التصاميم أمثلة صنعناها للعرض.</p></footer>
+<script src="js/icons.js"></script><script src="js/kits.js"></script><script src="js/designs.js"></script><script src="js/engine.js"></script><script src="js/cutout.js"></script><script src="js/zip.js"></script><script src="js/ai.js"></script><script src="js/app.js"></script></body></html>

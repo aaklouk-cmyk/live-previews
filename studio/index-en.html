@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Studio: try your product | Hindam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Pick a ready design, add your product photo, download it for your shop and Instagram. Your photos stay on your device."><meta name="theme-color" content="#F5F8FA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<link rel="alternate" hreflang="ar" href="index.html"><link rel="preload" href="fonts/Alexandria-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="door.css"><link rel="stylesheet" href="studio.css"></head><body>
+<a class="skip" href="#editor">Skip to the studio</a>
+<header class="hd"><a class="brand" href="https://aaklouk-cmyk.github.io/hindam-templates/index-en.html" aria-label="Hindam, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0E1A24"/><path d="M10 14a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v13H10z" fill="#8CCBF5"/><path d="M10 15.5h28M10 19.5h28M10 23.5h28" stroke="#0E1A24" stroke-width="1.4"/><rect x="8" y="26.5" width="32" height="4" rx="2" fill="#fff"/></svg><span>Hindam</span></a><nav class="nav s-nav" aria-label="Page"><a href="#how">How it works</a><a href="#pack">Launch kit</a><a href="#ask">Questions</a><a data-lang href="index.html" lang="ar">العربية</a></nav></header>
+<main id="main">
+<section class="s-head"><h1>Try your product in a ready design</h1><p class="lead">Pick a design, add your photo, download. Your photos stay on your device and are never uploaded.</p></section>
+
+<section class="ed" id="editor" tabindex="-1" aria-label="Studio">
+<div class="ed__stage">
+ <div class="ed__bar"><div class="sizes" role="radiogroup" aria-label="Size">
+  <label><input type="radio" name="size" value="sq" checked><span><i style="width:20px;height:20px"></i><em><b>Square</b><small dir="ltr">1080×1080</small></em></span></label><label><input type="radio" name="size" value="pt"><span><i style="width:17px;height:21px"></i><em><b>Tall</b><small dir="ltr">1080×1350</small></em></span></label><label><input type="radio" name="size" value="st"><span><i style="width:13px;height:23px"></i><em><b>Story</b><small dir="ltr">1080×1920</small></em></span></label><label><input type="radio" name="size" value="wd"><span><i style="width:28px;height:12px"></i><em><b>Banner</b><small dir="ltr">1920×800</small></em></span></label></div>
+  <div class="ed__undo"><button type="button" class="ib" id="undo" disabled aria-label="Undo" data-i="undo"></button><button type="button" class="ib" id="redo" disabled aria-label="Redo" data-i="redo"></button></div></div>
+ <div class="view" id="view" data-size="sq"><div class="view__c" id="frame"><canvas id="cv" role="img" aria-label="Design preview" width="1080" height="1080"></canvas><div id="hits"></div></div><p class="view__drop" aria-hidden="true">Drop the photo here</p></div>
+ <p class="note" id="note" role="status"></p>
+ <button type="button" class="btn" id="add" data-i="image" hidden>Add your product photo</button>
+ <div class="ed__go"><div class="bar" id="bar"><button type="button" class="btn" id="save" data-i="down">Download PNG</button><button type="button" class="btn btn--w" id="share" data-i="share" aria-label="Save or share" hidden><span class="bar__w">Save or share</span></button></div><button type="button" class="btn btn--w" id="zip" data-i="files">All four sizes, ZIP</button><label class="tick"><input type="checkbox" id="big"><span>Double size: sharper words and product</span></label></div>
+</div>
+
+<div class="ed__side">
+ <div class="tabs" role="tablist" aria-label="Studio tools"><button role="tab" id="t-design" aria-controls="p-design" aria-selected="true" data-i="layout">Design</button><button role="tab" id="t-photo" aria-controls="p-photo" aria-selected="false" tabindex="-1" data-i="image">Photo</button><button role="tab" id="t-text" aria-controls="p-text" aria-selected="false" tabindex="-1" data-i="text">Text</button><button role="tab" id="t-colour" aria-controls="p-colour" aria-selected="false" tabindex="-1" data-i="palette">Colours</button></div>
+ <div role="tabpanel" id="p-design" aria-labelledby="t-design"><div class="kinds" id="kinds" role="group" aria-label="Kind of design"></div><ul class="gal" id="gal"></ul></div>
+ <div role="tabpanel" id="p-photo" aria-labelledby="t-photo" hidden>
+  <div class="slots" id="slots" role="group" aria-label="Which product?" hidden></div>
+  <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><span class="drop__i" data-i="upload"></span><span><b id="dropt">Choose your product photo</b><small>or drag it onto the design. JPG, PNG or WebP</small></span></label>
+  <p class="err" id="err" role="alert"></p>
+  <div class="cut" id="cut" hidden><button type="button" class="btn btn--w" id="rm" data-i="magic">Remove the background</button><p class="fine" id="rmnote">Runs on your device. The first time it downloads the tool itself, about 19 MB.</p><div class="two"><button type="button" class="lk" id="stop" hidden>Stop</button><button type="button" class="lk" id="rm2">Plain backdrop? Try the quick way</button><button type="button" class="lk" id="orig" hidden>Back to the original</button></div></div>
+  <fieldset class="rng"><legend>Product position</legend><label for="r-s">Size</label><input type="range" id="r-s" min="0.3" max="2.4" step="0.01" value="1"><label for="r-x">Left and right</label><input type="range" id="r-x" min="-0.8" max="0.8" step="0.01" value="0"><label for="r-y">Up and down</label><input type="range" id="r-y" min="-0.8" max="0.8" step="0.01" value="0"><label for="r-r">Tilt</label><input type="range" id="r-r" min="-45" max="45" step="1" value="0"></fieldset>
+  <div class="two"><button type="button" class="lk" id="reset">Put it back in place</button><button type="button" class="lk" id="hide" hidden></button><button type="button" class="lk" id="del" hidden>Remove my photo</button></div>
+  <label class="drop drop--s"><input type="file" id="logo" accept="image/*"><span class="drop__i" data-i="shop"></span><span><b id="logot">Your shop logo</b><small>Takes the place of the shop name. A see-through PNG works best</small></span></label>
+  <button type="button" class="lk" id="dellogo" hidden>Remove the logo</button>
+ </div>
+ <div role="tabpanel" id="p-text" aria-labelledby="t-text" hidden><div class="flds" id="flds"></div><button type="button" class="lk" id="words" hidden>Bring back the example words</button><fieldset class="fonts"><legend>Headline font</legend><div id="fonts"></div></fieldset></div>
+ <div role="tabpanel" id="p-colour" aria-labelledby="t-colour" hidden><fieldset class="pals"><legend>Ready colours for this design</legend><div id="pals"></div></fieldset><fieldset class="pals"><legend>Colours and fonts of Hindam themes</legend><div id="kits"></div></fieldset><fieldset class="cols"><legend>Your shop’s colours</legend><div id="cols"></div></fieldset></div>
+</div>
+</section>
+<noscript><p class="nojs">The studio needs JavaScript to draw pictures in your browser. Turn it on and reload.</p></noscript>
+
+<section class="sec" id="how"><div class="sec__h"><h2>Three steps on your phone</h2></div><ol class="how"><li><img src="img/how-1.webp" alt="An ordinary photo of a coffee bag on a table" width="720" height="900" loading="lazy"><div><h3>Take a photo</h3><p>Daylight and a clear shot are enough.</p></div></li><li><img src="img/how-2.webp" alt="The same bag with its background removed" width="720" height="900" loading="lazy"><div><h3>Remove the background</h3><p>One press, and all of it on your device.</p></div></li><li><img src="img/how-3-en.webp" alt="The bag in a coloured design with a headline" width="720" height="900" loading="lazy"><div><h3>Download every size</h3><p>For the shop, the post, the story and the banner.</p></div></li></ol></section>
+
+<section class="sec ink pk" id="pack"><div class="pk__t"><h2>The launch kit,<br>in your theme’s colours</h2><p class="lead">With the Samar theme you get 12 designs in its own colours and font, their empty backgrounds, and a short guide.</p><button type="button" class="btn" id="trykit">Try your product in Samar’s colours</button></div><ul class="pk__g" aria-label="From the Samar kit"><li><img src="img/pack-1-en.webp" alt="Ramadan story for a box of dates" width="540" height="960" loading="lazy"></li><li class="pk__r"><img src="img/pack-2-en.webp" alt="Product card for a coffee bag" width="540" height="540" loading="lazy"><img src="img/pack-3-en.webp" alt="Discount coupon" width="540" height="540" loading="lazy"><img src="img/pack-4-en.webp" alt="Banner for a hosting set" width="960" height="400" loading="lazy"></li></ul></section>
+
+<section class="sec qs" id="ask"><h2>Before<br>you start</h2><div>
+<details class="q"><summary>Does anyone receive my photos?<i data-i="caret"></i></summary><p>No. Drawing and background removal happen inside your browser, and the page contacts no other site. Close the page and the photos are forgotten.</p></details>
+<details class="q"><summary>Can I use the pictures in my ads?<i data-i="caret"></i></summary><p>Yes, in your shop, accounts and ads. The products you see now are samples, so put your own photo in before you publish.</p></details>
+<details class="q"><summary>Which photo works best?<i data-i="caret"></i></summary><p>The whole product in frame, in clear light, on a backdrop of a different colour. Clear glass and fine hair are hard to cut out; the Window design keeps the background for those.</p></details></div></section>
+</main>
+<footer class="ft"><p class="ft__s">Hindam is an independent studio, not affiliated with Salla. Products and brands shown in the designs are samples we made.</p></footer>
+<script src="js/icons.js"></script><script src="js/kits.js"></script><script src="js/designs.js"></script><script src="js/engine.js"></script><script src="js/cutout.js"></script><script src="js/zip.js"></script><script src="js/ai.js"></script><script src="js/app.js"></script></body></html>
