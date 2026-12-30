@@ -1,1 +1,5 @@
-# live-previews
+# معاينات
+
+[افتح الصفحة](https://aaklouk-cmyk.github.io/live-previews/)
+
+نماذج عرض. المتاجر والأسماء والأسعار فيها أمثلة. جميع الحقوق محفوظة.
