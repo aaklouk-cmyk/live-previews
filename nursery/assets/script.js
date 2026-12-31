@@ -1,0 +1,50 @@
+/* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
+var SITE=JSON.parse(document.getElementById('site').textContent);
+(function(){
+  var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
+  var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
+  function draw(){busy=false;list.forEach(function(s){var r=s.getBoundingClientRect(),run=r.height-innerHeight;if(r.bottom<-200||r.top>innerHeight+200||run<=0)return;s.style.setProperty('--p',Math.min(1,Math.max(0,-r.top/run)).toFixed(4))})}
+  function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
+  function short(){return innerHeight<520} /* a phone on its side: keep the still page */
+  function set(){var still=calm.matches||short();list.forEach(function(s){if(still)s.removeAttribute('data-scroll');else s.setAttribute('data-scroll',native?'native':'js')});
+    var need=!still&&!native&&list.length;if(need&&!on)addEventListener('scroll',ask,{passive:true});if(!need&&on)removeEventListener('scroll',ask);on=need;if(need)ask()}
+  if(calm.addEventListener)calm.addEventListener('change',set);var wide=innerWidth;addEventListener('resize',function(){if(innerWidth!==wide){wide=innerWidth;set()}});set(); /* width only: a phone keyboard changes the height */
+  /* open now, in the shop's own time zone */
+  var f=new Intl.DateTimeFormat('en-GB',{timeZone:SITE.tz,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g={};
+  f.forEach(function(x){g[x.type]=x.value});var day=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g.weekday),now=(g.hour%24)*60+ +g.minute;
+  function min(s){s=s.split(':');return s[0]*60+ +s[1]}
+  var open=null;(SITE.hours[day]||[]).forEach(function(s){if(now>=min(s[0])&&now<min(s[1]))open=s[1]});
+  var next='';if(!open)for(var i=0;i<8&&!next;i++)(SITE.hours[(day+i)%7]||[]).some(function(s){if(i||min(s[0])>now){next=[i,s[0],(day+i)%7];return true}});
+  d.querySelectorAll('[data-open]').forEach(function(e){var m=SITE.msg;e.textContent=open?m.open.replace('%',open):(next[0]===0?m.opens:m.opensLater).replace('%',next[1]).replace('#',(m.days||[])[next[2]]||'');e.dataset.open=open?'yes':'no';e.hidden=false});
+  d.querySelectorAll('[data-day="'+day+'"]').forEach(function(e){e.setAttribute('aria-current','date')});
+  /* small screen menu */
+  var b=d.querySelector('[data-menu]');if(b){var n=d.getElementById(b.getAttribute('aria-controls'));var shut=function(){b.setAttribute('aria-expanded','false');n.removeAttribute('data-on')};
+    b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.toggleAttribute('data-on',!o)});
+    n.addEventListener('click',function(e){if(e.target.closest('a'))shut()});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.hasAttribute('data-on')){shut();b.focus()}})}
+  /* a request form that opens WhatsApp with the message written; the visitor presses send */
+  d.querySelectorAll('form[data-ask]').forEach(function(fm){fm.addEventListener('submit',function(e){e.preventDefault();var l=[SITE.msg.hello];
+    [].forEach.call(fm.elements,function(x){if(!x.name||x.type==='submit'||((x.type==='radio'||x.type==='checkbox')&&!x.checked)||!x.value.trim())return;var lab=x.dataset.label||(x.labels&&x.labels[0]&&x.labels[0].dataset.t)||x.name;l.push(lab+': '+x.value.trim())});
+    var u='https://wa.me/'+SITE.wa+'?text='+encodeURIComponent(l.join('\n'));fm.dataset.sent=u;window.open(u,'_blank','noopener')})});
+})();
+
+/* nursery: light of the hour, age and hours tool, choice carried into the request */
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)};
+  /* the garden takes the light of the real hour in the nursery's city */
+  var h=+new Intl.DateTimeFormat('en-GB',{timeZone:SITE.tz,hour:'2-digit',hour12:false}).format(new Date())%24,hero=d.querySelector('.hero');
+  hero.dataset.light=h>=5&&h<10?'dawn':h>=10&&h<17?'day':'eve';
+  var tool=$('rette'),fee=$('fee'),order=['short','full','long'];
+  function pick(n){return tool.querySelector('input[name="'+n+'"]:checked')}
+  function show(){var a=pick('t-age').value,p=pick('t-hours'),g;tool.dataset.age=a;tool.dataset.hours=p.value;
+    [].forEach.call(tool.querySelectorAll('[data-grp]'),function(x){x.hidden=x.dataset.grp!==a;if(!x.hidden)g=x});
+    [].forEach.call(g.querySelectorAll('.strip li'),function(li){var t=li.firstElementChild.textContent.split(':');li.classList.toggle('off',+t[0]*60+ +t[1]>=+p.dataset.end)});
+    fee.textContent=g.dataset.fees.split(',')[order.indexOf(p.value)]+' '+SITE.cur;return{g:g,plan:p.parentNode.querySelector('span').textContent.replace(/\s+/g,' ').trim()}}
+  tool.addEventListener('change',show);show();
+  /* "ask for a visit" takes the choice along */
+  $('carry').addEventListener('click',function(){var s=show(),v=s.plan+', '+fee.textContent+' '+SITE.msg.month;$('f-age').value=s.g.dataset.name;$('f-plan').value=v;$('chosen').textContent=SITE.msg.chosen+' '+s.g.dataset.name+', '+v;$('chosen').hidden=false});
+  $('f-age').addEventListener('change',function(){$('f-plan').value='';$('chosen').hidden=true});
+  /* phone: the bar steps aside while the hero, which has the same button, or the pinned day fills the screen */
+  var bar=d.querySelector('.bar'),day=d.querySelector('.day'),seen=[];
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(l){l.forEach(function(e){var i=seen.indexOf(e.target);if(e.isIntersecting&&i<0)seen.push(e.target);if(!e.isIntersecting&&i>=0)seen.splice(i,1)});
+    bar.classList.toggle('off',seen.some(function(x){return x!==day||day.hasAttribute('data-scroll')}))},{rootMargin:'-20% 0px -20% 0px'});io.observe(hero);io.observe(day)}
+})();

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baraem | Nursery</title>
+<meta name="description" content="Turn your child's day hour by hour, choose the days of the week, and book a visit on WhatsApp.">
+<meta name="theme-color" content="#D5F0C8">
+<meta property="og:title" content="Baraem | Nursery">
+<meta property="og:description" content="Turn your child's day hour by hour, choose the days of the week, and book a visit on WhatsApp.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/playpen-sans-arabic-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#visit">Skip to booking a visit</a>
+
+<!-- 1. The day wheel / قرص اليوم -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">Baraem</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <h1 class="wrap">What is your child doing now?</h1>
+  <div class="hrs" role="group" aria-label="Hours of the day"><button type="button" class="hr" data-h="0" data-ground="#FFDACD" aria-pressed="false">7:30</button><button type="button" class="hr" data-h="1" data-ground="#FFEDB8" aria-pressed="false">9:00</button><button type="button" class="hr" data-h="2" data-ground="#D5F0C8" aria-pressed="true">10:30</button><button type="button" class="hr" data-h="3" data-ground="#CFE9FA" aria-pressed="false">12:00</button><button type="button" class="hr" data-h="4" data-ground="#E4DAFB" aria-pressed="false">1:00</button></div>
+  <div class="wheel"><img id="wheel" draggable="false" src="img/wheel.webp" width="1700" height="1700" alt="A modelled wheel of the nursery day: an entrance with hooks, a story circle, a garden, a lunch table and beds" fetchpriority="high"></div>
+  <ol class="story" aria-live="polite"><li data-s="0"><b>Arrival</b><p>We greet each child by name at the door. The bag goes on its hook and class shoes go on.</p></li><li data-s="1"><b>Circle time</b><p>A story, a song and the question of the day. Anyone who would rather not sit plays with blocks nearby.</p></li><li data-s="2" class=on><b>The garden</b><p>An hour in the shade: sand, the slide and watering plants. On hot days we move it indoors.</p></li><li data-s="3"><b>Lunch</b><p>A meal cooked here, with the menu sent every Thursday. We tell you what was eaten and what was left.</p></li><li data-s="4"><b>Nap</b><p>For those who stay until 3: a bed with their name and a blanket from home. Anyone who does not sleep draws quietly next door.</p></li></ol>
+</header>
+
+<main>
+<!-- 2. How many children / كم طفلًا لكل مشرفة -->
+<section class="wrap few" aria-labelledby="f-h">
+  <h2 id="f-h">How many children to a teacher?</h2>
+  <ul>
+    <li><b>Ages 1 to 2</b><span class="kids" aria-hidden="true"><svg viewBox="0 0 80 84" width="80" height="84"><path d="M8 84c0-16 12-24 32-24s32 8 32 24Z" fill="#C8361B"/><path d="M40 3c21 0 30 15 30 32 0 14-5 26-9 31-6 6-12 8-21 8s-15-2-21-8c-4-5-9-17-9-31C10 18 19 3 40 3Z" fill="#3B2A6B"/><ellipse cx="40" cy="38" rx="19" ry="22" fill="#E9B58D"/><circle cx="33" cy="38" r="2.6" fill="#2B2A3D"/><circle cx="47" cy="38" r="2.6" fill="#2B2A3D"/><path d="M33 47c4 4 10 4 14 0" fill="none" stroke="#2B2A3D" stroke-width="2.4" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#F2C6A0"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#3A2418"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#D99F75"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#1E1712"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#E9B58D"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#6B4226"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg></span><p>Only three, because at this age it is all arms and laps.</p></li>
+    <li><b>Ages 2 to 3</b><span class="kids" aria-hidden="true"><svg viewBox="0 0 80 84" width="80" height="84"><path d="M8 84c0-16 12-24 32-24s32 8 32 24Z" fill="#C8361B"/><path d="M40 3c21 0 30 15 30 32 0 14-5 26-9 31-6 6-12 8-21 8s-15-2-21-8c-4-5-9-17-9-31C10 18 19 3 40 3Z" fill="#3B2A6B"/><ellipse cx="40" cy="38" rx="19" ry="22" fill="#E9B58D"/><circle cx="33" cy="38" r="2.6" fill="#2B2A3D"/><circle cx="47" cy="38" r="2.6" fill="#2B2A3D"/><path d="M33 47c4 4 10 4 14 0" fill="none" stroke="#2B2A3D" stroke-width="2.4" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#F2C6A0"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#3A2418"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#D99F75"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#1E1712"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#E9B58D"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#6B4226"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#F2C6A0"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#3A2418"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#D99F75"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#1E1712"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg></span><p>Five, while they learn to use the toilet and eat by themselves.</p></li>
+    <li><b>Ages 3 to 5</b><span class="kids" aria-hidden="true"><svg viewBox="0 0 80 84" width="80" height="84"><path d="M8 84c0-16 12-24 32-24s32 8 32 24Z" fill="#C8361B"/><path d="M40 3c21 0 30 15 30 32 0 14-5 26-9 31-6 6-12 8-21 8s-15-2-21-8c-4-5-9-17-9-31C10 18 19 3 40 3Z" fill="#3B2A6B"/><ellipse cx="40" cy="38" rx="19" ry="22" fill="#E9B58D"/><circle cx="33" cy="38" r="2.6" fill="#2B2A3D"/><circle cx="47" cy="38" r="2.6" fill="#2B2A3D"/><path d="M33 47c4 4 10 4 14 0" fill="none" stroke="#2B2A3D" stroke-width="2.4" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#F2C6A0"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#3A2418"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#D99F75"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#1E1712"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#E9B58D"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#6B4226"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#F2C6A0"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#3A2418"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#D99F75"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#1E1712"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#E9B58D"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#6B4226"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#F2C6A0"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#3A2418"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="17" fill="#D99F75"/><path d="M3 21a17 17 0 0 1 34 0c-6-3-9-7-11-10-5 6-14 9-23 10Z" fill="#1E1712"/><circle cx="14" cy="25" r="2.2" fill="#2B2A3D"/><circle cx="26" cy="25" r="2.2" fill="#2B2A3D"/><path d="M15 30.5c3 2.6 7 2.6 10 0" fill="none" stroke="#2B2A3D" stroke-width="2" stroke-linecap="round"/></svg></span><p>Eight, with letters, numbers and playing together.</p></li>
+  </ul>
+</section>
+
+<!-- 3. The cubby / الخزانة -->
+<section class="cub" aria-labelledby="c-h">
+  <div class="cub__p"><img src="img/cubby.webp" width="1500" height="1200" loading="lazy" alt="A wooden cubby with three animal bags and three pairs of small shoes"></div>
+  <div class="cub__t"><h2 id="c-h">A hook with their name from day one</h2><p>Bring only four things:</p>
+  <ul><li>A full change of clothes</li><li>Shoes for class</li><li>A blanket from home</li><li>A family photo</li></ul></div>
+</section>
+
+<!-- 4. The week / الأسبوع -->
+<section class="wrap week" aria-labelledby="w-h">
+  <div class="week__t"><h2 id="w-h">Choose the days</h2>
+    <fieldset class="till"><legend>Pick up at</legend><label><input type="radio" name="till" value="13" data-name="1 pm" checked><span>1 pm</span></label><label><input type="radio" name="till" value="15" data-name="3 pm"><span>3 pm</span></label></fieldset>
+    <p class="cost" role="status"><b><span id="cost">780</span> <small>SAR a month</small></b><span id="cost-n">3 days a week</span></p>
+  </div>
+  <fieldset class="days" id="days"><legend class="sr">Days of the week</legend><label><input type="checkbox" name="d0" value="Sun" data-day checked><span><em>3 pm</em><em>1 pm</em><i></i><b>Sun</b></span></label><label><input type="checkbox" name="d1" value="Mon" data-day><span><em>3 pm</em><em>1 pm</em><i></i><b>Mon</b></span></label><label><input type="checkbox" name="d2" value="Tue" data-day checked><span><em>3 pm</em><em>1 pm</em><i></i><b>Tue</b></span></label><label><input type="checkbox" name="d3" value="Wed" data-day><span><em>3 pm</em><em>1 pm</em><i></i><b>Wed</b></span></label><label><input type="checkbox" name="d4" value="Thu" data-day checked><span><em>3 pm</em><em>1 pm</em><i></i><b>Thu</b></span></label></fieldset>
+</section>
+
+<!-- 5. Questions / أسئلة -->
+<section class="wrap ask" aria-labelledby="q-h">
+  <h2 id="q-h">And if they cry?</h2>
+  <p class="ask__a">In the first week we start with one hour and you stay in the room. Then two hours, with you in reception. We do not close the door until they know their teacher's face, and we send you a photo after ten minutes.</p>
+  <details><summary><span>And if they are ill?</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></summary><p>We call you at once and wait with them in a quiet room. A day missed through illness is made up in the same month.</p></details>
+  <details><summary><span>Can we see them during the day?</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></summary><p>We send two photos a day to your number only. We never post pictures of the children anywhere.</p></details>
+  <details><summary><span>Who can pick them up?</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></summary><p>Only the people named in the file, with their ID.</p></details>
+</section>
+
+<!-- 6. The visit / الزيارة -->
+<section class="visit" id="visit" aria-labelledby="v-h">
+  <form class="wrap" data-order="I would like to visit the nursery" data-hide-bar>
+    <div><h2 id="v-h">Come and bring them along</h2><p>Half an hour between ten and eleven, when the garden is open. No papers needed.</p></div>
+    <div class="visit__f">
+      <fieldset class="age"><legend>Child's age</legend><label><input type="radio" name="age" value="1 to 2" data-label="Age" checked><span>1 to 2</span></label><label><input type="radio" name="age" value="2 to 3" data-label="Age"><span>2 to 3</span></label><label><input type="radio" name="age" value="3 to 5" data-label="Age"><span>3 to 5</span></label></fieldset>
+      <input type="hidden" name="plan" id="f-plan" data-label="Days"><input type="hidden" name="cost" id="f-cost" data-label="Monthly price">
+      <div class="field"><label for="on">Day of the visit</label><input id="on" name="on" type="date" required data-label="Visit" data-err="Pick a day from Sunday to Thursday"><small>Sunday to Thursday</small></div>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required data-label="Name" data-err="Write your name"></div>
+      <button class="btn" type="submit">Book the visit on WhatsApp</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">Baraem</b><p>Licence number and address go here</p></footer>
+<div class="bar"><a class="btn" href="#visit">Book a visit</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

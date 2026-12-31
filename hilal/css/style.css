@@ -1,0 +1,122 @@
+@font-face{font-family:"Markazi Arabic";src:url(../fonts/markazi-text-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Markazi";src:url(../fonts/markazi-text-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(../fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Plex";src:url(../fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Hilal. Colours and fonts / الألوان والخطوط */
+:root{
+  --moon:#F4C95D; --wine:#6A2238; --blush:#F1D2CD; --cream:#F6EEE1; --bg:#FFFCF7; --ink:#1E1B22; --soft:#625A5E;
+  --head:"Markazi","Markazi Arabic",serif; --body:"Plex","Plex Arabic",system-ui,sans-serif;
+  --r-l:52px; --r:26px; --focus:#1E1B22; --wide:1280px;
+}
+body{font-size:17px;line-height:1.75}
+h1,h2{font-family:var(--head);font-weight:600;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(58px,16vw,72px)}
+h2{font-size:clamp(54px,7vw,112px)}
+.logo{font-family:var(--head);font-weight:700;font-size:38px;line-height:1;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.btn{display:block;width:100%;min-height:60px;padding:14px 28px;border-radius:30px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-align:center;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.98)}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset-block-start:14px;inset-inline-start:14px}
+
+/* 1 the stage: its ground follows the colour of the abaya */
+.hero{background:var(--ground,var(--blush));border-radius:0 0 var(--r-l) var(--r-l);transition:background .5s;overflow:hidden;padding-block-end:28px}
+.hero__bar{display:flex;align-items:center;justify-content:space-between;padding-block:6px}
+.lang{min-height:48px;display:inline-flex;align-items:center}
+.hero__t p{margin-block-start:8px;font-size:18px;max-width:24em}
+/* four abayas on one rail; the chosen one steps forward */
+.rail{position:relative;display:flex;align-items:flex-start;margin-block-start:30px;padding-inline:4px}
+.rail::before{content:"";position:absolute;top:0;left:0;width:100%;height:8px;background:#C39A4A;border-radius:4px}
+.ab{flex:1 1 0;min-width:0;cursor:pointer;text-align:center;transition:flex-grow .45s cubic-bezier(.3,1.2,.5,1)}
+.ab img{width:100%;margin-top:-6.5%;transform-origin:50% 6%;transition:transform .35s}
+.ab--on,.ab:has(input:checked){flex-grow:3.1}
+.ab--on img{margin-bottom:10%}
+.ab__n{display:inline-block;margin-block-start:8px;border-radius:16px;padding:4px 10px;min-height:34px;font-size:16px;font-weight:700}
+.ab input:checked~.ab__n{background:var(--ink);color:#fff;padding-inline:18px}
+.ab input:focus-visible~.ab__n{outline:3px solid var(--ink);outline-offset:3px}
+.pick{margin:16px 12px 0;background:#fff;border-radius:36px;padding:16px 18px}
+.len label{font-size:18px}
+.len input{display:block;width:100%;height:44px;accent-color:var(--ink)}
+.len p{color:var(--soft);font-size:16px;line-height:1.5}
+.buy{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-block-start:12px}
+.buy strong,.sum strong{font-family:var(--head);font-weight:600;font-size:54px;line-height:1;white-space:nowrap}
+.buy small,.sum small{font-family:var(--body);font-size:16px;font-weight:400}
+
+/* 2 the edge */
+.edge{margin:12px 8px 0;background:#5C1D31;color:#fff;border-radius:var(--r-l);overflow:hidden;--focus:#fff}
+.edge img{width:100%}
+.edge__t{padding:26px 22px 40px}
+.edge p{margin-block-start:12px;font-size:18px;max-width:28em}
+
+/* 3 fabric */
+.know{padding-block:84px 0}
+.know__p{width:100%;border-radius:36px;margin-block-start:22px}
+.know dl{margin-block-start:14px}
+.know dl div{padding-block:18px;border-block-end:2px solid #EADFCF}
+.know dt{font-family:var(--head);font-weight:600;font-size:36px;line-height:1.15}
+.know dd{color:var(--soft)}
+
+/* 4 last days */
+.last{margin:84px 8px 0;background:var(--moon);border-radius:var(--r-l);overflow:hidden;padding-block-start:44px}
+.last__t{padding:0 20px 26px}
+.last ul{display:grid;gap:8px;margin-block-start:22px}
+.last li{background:#FFE7A9;border-radius:30px;padding:10px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.last time{font-family:var(--head);font-weight:600;font-size:38px;line-height:1.2;white-space:nowrap}
+.last .is-closed{background:none;border:2px dashed #8A6A1C}
+.last .is-closed time{font-size:26px}
+.last img{width:calc(100% - 40px);margin:0 auto;border-radius:36px}
+.last__n{padding:18px 24px 34px}
+
+/* 5 order */
+.order{padding-block:84px}
+.order__v{display:none}
+.mine{font-size:20px;margin-block:8px 6px}
+.opt{margin-block-start:14px;display:flex;flex-wrap:wrap;gap:8px}
+.opt legend,.field label{font-weight:700;margin-block-end:6px;display:block}
+.opt label{flex:1}
+.opt span{display:block;text-align:center;border-radius:28px;border:2px solid #8F8079;padding:11px 10px;min-height:56px}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--wine);outline-offset:2px}
+.field{margin-block-start:16px}
+.field input{width:100%;min-height:56px;border-radius:28px;border:2px solid #8F8079;background:#fff;padding:0 20px}
+.sum{margin-block:24px 14px}
+
+.foot{background:var(--cream);border-radius:var(--r-l) var(--r-l) 0 0;padding-block:26px 104px}
+.foot p{color:var(--soft)}
+.foot a:not(.logo){display:inline-block;padding:10px 0;min-height:48px}
+.bar{position:fixed;bottom:0;left:0;width:100%;padding:0 12px 12px;z-index:20}
+.bar .btn{box-shadow:0 10px 30px rgba(30,27,34,.35)}
+
+@media (min-width:760px){
+  .hero__t{display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:end}
+  .rail{padding-inline:4%}
+  .ab--on,.ab:has(input:checked){flex-grow:1.75}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-left:20px;margin-right:20px;padding:20px 32px}.buy{margin:0}
+  .know dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .last{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:44px 20px}
+  .last__n{grid-column:span 2;text-align:center;padding-block-end:0}
+  .order{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+  .order__v{display:block;background:var(--ground,var(--blush));border-radius:var(--r-l);padding:40px 30px 20px}
+  .order__v img{width:100%}
+}
+@media (min-width:1080px){
+  body{font-size:18px}
+  h1{font-size:clamp(110px,10.4vw,168px);line-height:.85}
+  .hero__t p{font-size:22px;margin:0 0 14px}
+  h1{font-size:clamp(72px,6.7vw,110px);line-height:.95}.hero__t{grid-template-columns:5fr 2fr}
+  .rail{padding-inline:max(32px,calc(50% - 480px));margin-block-start:28px}
+  .pick{max-width:1000px;margin:16px auto 0;padding:22px 40px;border-radius:52px}
+  .buy strong{font-size:68px}
+  .edge{margin:20px 20px 0;display:grid;grid-template-columns:8fr 6fr;align-items:center}
+  .edge img{height:760px;object-fit:cover}
+  .edge__t{padding:40px 72px 40px 40px}[dir=rtl] .edge__t{padding:40px 40px 40px 72px}
+  .edge p{font-size:20px}
+  .know{padding-block:136px 0;display:grid;grid-template-columns:5fr 7fr;gap:72px}.know dl{align-content:start}.know__p{aspect-ratio:4/3;object-fit:cover}.know dl div:last-child{grid-column:span 2}.know dl{margin:0}.know dt{font-size:44px}.know dl div{padding-block:26px}
+  .last{margin:136px 20px 0;grid-template-columns:5fr 7fr;padding:64px max(32px,calc(50% - 640px));gap:0 56px}
+  .last__t{padding:0}.last img{width:100%}.last time{font-size:56px}.last li{padding:12px 30px;font-size:20px;border-radius:40px}
+  .last__n{padding-block-start:30px}
+  .order{padding-block:136px;gap:96px}
+  .foot{padding-block:22px}.foot .wrap{display:flex;gap:28px;align-items:center}.foot a:not(.logo){margin-inline-start:auto}
+  .bar{display:none}
+}
