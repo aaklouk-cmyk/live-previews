@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baqa | Arrange your own bouquet</title>
+<meta name="description" content="Pick the flowers and the paper, watch the bouquet grow, write its card, and we deliver it today.">
+<meta name="theme-color" content="#BFE6FA">
+<meta property="og:title" content="Baqa | Arrange your own bouquet">
+<meta property="og:description" content="Pick the flowers and the paper, watch the bouquet grow, write its card, and we deliver it today.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/katibeh-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css?v=fabdf04b">
+<link rel="stylesheet" href="css/style.css?v=129904b1">
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order</a>
+
+<!-- 1. The bouquet / الباقة -->
+<header class="hero" id="top">
+  <div class="wrap hero__bar"><a class="logo" href="#top">Baqa</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <div class="wrap hero__g">
+    <div class="hero__t"><h1>Arrange your own bouquet</h1>
+    <div class="occ" id="occ" role="group" aria-label="Occasion"><button type="button" data-f="peony,daisy,tulip" data-w="cream" data-line="I saw how hard you tried. Thank you." aria-pressed="false">Thanks</button><button type="button" data-f="peony,daisy,berry" data-w="blush" data-line="Welcome to the smallest one in the house." aria-pressed="false">Baby</button><button type="button" data-f="rose,daisy" data-w="night" data-line="I was wrong. Let the flowers speak first." aria-pressed="false">Sorry</button><button type="button" data-f="rose,tulip,peony" data-w="cream" data-line="No occasion. Just because it is you." aria-pressed="true">Love</button></div></div>
+    <div class="bq"><div class="bq__s" id="bq"><img id="base" src="img/cream.webp" width="1300" height="1500" alt="A bouquet wrapped in paper with a bow" fetchpriority="high"><img class="lay" data-l="berry" src="img/berry.webp" width="1300" height="1500" alt=""><img class="lay on" data-l="tulip" src="img/tulip.webp" width="1300" height="1500" alt=""><img class="lay on" data-l="peony" src="img/peony.webp" width="1300" height="1500" alt=""><img class="lay on" data-l="rose" src="img/rose.webp" width="1300" height="1500" alt=""><img class="lay" data-l="daisy" src="img/daisy.webp" width="1300" height="1500" alt=""></div></div>
+    <div class="ctl">
+      <fieldset form="f"><legend class="three">Three stems of each</legend><ul class="pick"><li><label><input type="checkbox" form="f" name="daisy" value="Daisies" data-label="Flowers" data-k="daisy"><span><img src="img/i-daisy.webp" width="640" height="640" alt=""><b>Daisies</b><small><i data-p="daisy">21</i> SAR</small></span></label></li><li><label><input type="checkbox" form="f" name="rose" value="Roses" data-label="Flowers" data-k="rose" checked><span><img src="img/i-rose.webp" width="640" height="640" alt=""><b>Roses</b><small><i data-p="rose">42</i> SAR</small></span></label></li><li><label><input type="checkbox" form="f" name="peony" value="Peonies" data-label="Flowers" data-k="peony" checked><span><img src="img/i-peony.webp" width="640" height="640" alt=""><b>Peonies</b><small><i data-p="peony">54</i> SAR</small></span></label></li><li><label><input type="checkbox" form="f" name="tulip" value="Tulips" data-label="Flowers" data-k="tulip" checked><span><img src="img/i-tulip.webp" width="640" height="640" alt=""><b>Tulips</b><small><i data-p="tulip">36</i> SAR</small></span></label></li><li><label><input type="checkbox" form="f" name="berry" value="Berries" data-label="Flowers" data-k="berry"><span><img src="img/i-berry.webp" width="640" height="640" alt=""><b>Berries</b><small><i data-p="berry">24</i> SAR</small></span></label></li></ul></fieldset>
+      <div class="row"><fieldset class="paper" form="f"><legend>Paper</legend><label style="--c:#FFE9C9"><input type="radio" form="f" name="wrap" value="Vanilla paper" data-w="cream" data-label="Paper" checked><span><b class="sr">Vanilla paper</b></span></label><label style="--c:#FFB9CB"><input type="radio" form="f" name="wrap" value="Pink paper" data-w="blush" data-label="Paper"><span><b class="sr">Pink paper</b></span></label><label style="--c:#25346E"><input type="radio" form="f" name="wrap" value="Navy paper" data-w="night" data-label="Paper"><span><b class="sr">Navy paper</b></span></label></fieldset><p class="tot" role="status"><b data-total>177</b> SAR<small>with paper and delivery</small></p></div>
+      <a class="btn" href="#order" data-hide-bar>Who is it for?</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 2. The card / البطاقة -->
+<section class="wrap note" aria-labelledby="n-h">
+  <div class="card" aria-hidden="true"><p id="line">No occasion. Just because it is you.</p><b id="sign"></b><img class="card__f" id="card-f" src="img/i-rose.webp" width="640" height="640" alt=""></div>
+  <div class="note__t"><h2 id="n-h">What does the card say?</h2>
+    <div class="field"><label for="msg">Write it as you would say it</label><textarea id="msg" name="msg" form="f" rows="3" maxlength="120" data-label="Card">No occasion. Just because it is you.</textarea></div>
+    <div class="field"><label for="from">Signed</label><input id="from" name="from" form="f" type="text" maxlength="24" placeholder="Or leave it unsigned" data-label="Signed"></div>
+    <p>We write it by hand and never put the price in the bouquet.</p></div>
+</section>
+
+<!-- 3. Make it last / لتعيش أطول -->
+<section class="care" aria-labelledby="c-h">
+  <div class="care__p"><img src="img/table.webp" width="1700" height="1100" loading="lazy" alt="Rose, tulip and daisy stems on a blue table with scissors and ribbon"></div>
+  <div class="wrap care__t"><h2 id="c-h">To make it last</h2>
+  <dl><div><dt>Cut at an angle</dt><dd>Two centimetres off each stem before it goes in water.</dd></div><div><dt>Fresh water</dt><dd>Every two days, and cool in summer.</dd></div><div><dt>Away from fruit</dt><dd>Bananas and apples make flowers fade sooner.</dd></div></dl></div>
+</section>
+
+<!-- 4. The order / الطلب -->
+<section class="wrap end" id="order" aria-labelledby="o-h">
+  <form id="f" data-order="I would like a bouquet" data-hide-bar>
+    <h2 id="o-h">Who is it for?</h2>
+    <div class="end__g">
+      <div class="field"><label for="to">Recipient's name</label><input id="to" name="to" type="text" required data-label="To" data-err="Write the name"></div>
+      <div class="field"><label for="area">Area and street</label><input id="area" name="area" type="text" required data-label="Address" data-err="Write the area and street"></div>
+      <div class="field"><label for="tel">Recipient's phone</label><input id="tel" name="tel" type="tel" inputmode="tel" class="ltr" required data-label="Phone" data-err="Write the phone number"></div>
+      <div class="field"><label for="on">Day</label><input id="on" name="on" type="date" required data-label="Day" data-err="Choose the day"></div>
+      <fieldset class="time"><legend>Time</legend><label><input type="radio" name="time" value="Morning" data-t="0" data-label="Time"><span>10 to 1</span></label><label><input type="radio" name="time" value="Evening" data-t="1" data-label="Time" checked><span>6 to 9</span></label></fieldset>
+    </div>
+    <input type="hidden" name="total" id="f-t" data-label="Total">
+    <div class="end__b"><span class="pk" id="pk" aria-hidden="true"><img src="img/i-rose.webp" width="640" height="640" loading="lazy" alt=""><img src="img/i-peony.webp" width="640" height="640" loading="lazy" alt=""><img src="img/i-tulip.webp" width="640" height="640" loading="lazy" alt=""></span><p><b data-total>177</b> SAR <small>with paper and delivery</small></p><button class="btn" type="submit">Send the bouquet</button></div>
+    <p class="hint" id="today">Orders before 6 pm arrive today.</p>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">Baqa</b><p>Commercial registration and address go here</p></footer>
+<div class="bar"><a class="btn" href="#order">Send it,&nbsp;<span data-total>177</span> SAR</a></div>
+
+<script src="js/config.js?v=3fabde2b"></script>
+<script src="js/base.js?v=803d9750"></script>
+<script src="js/app.js?v=af1cc53f"></script>
+</body>
+</html>
