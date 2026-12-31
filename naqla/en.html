@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naqla | Moving, with a clear price</title>
+<meta name="description" content="Add your things to the truck, pick the floors, and see an estimate before you call.">
+<meta name="theme-color" content="#D9CDFF">
+<meta property="og:title" content="Naqla | Moving, with a clear price">
+<meta property="og:description" content="Add your things to the truck, pick the floors, and see an estimate before you call.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fustat-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css?v=fabdf04b">
+<link rel="stylesheet" href="css/style.css?v=0ca86585">
+</head>
+<body>
+<a class="skip" href="#order">Skip to the price</a>
+
+<!-- 1. The truck fills up / الشاحنة تمتلئ -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">Naqla</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <div class="wrap hero__t"><h1>What are we moving?</h1></div>
+  <div class="tr" id="tr" role="img" aria-label="An orange truck with an open side, holding the things you picked"><img src="img/truck.webp" width="1800" height="1150" alt="" fetchpriority="high"><img data-l="bed" class=on src="img/bed.webp" width="1800" height="1150" alt=""><img data-l="tv" src="img/tv.webp" width="1800" height="1150" alt=""><img data-l="fridge" class=on src="img/fridge.webp" width="1800" height="1150" alt=""><img data-l="washer" src="img/washer.webp" width="1800" height="1150" alt=""><img data-l="table" src="img/table.webp" width="1800" height="1150" alt=""><img data-l="sofa" class=on src="img/sofa.webp" width="1800" height="1150" alt=""><img data-l="x1" class=on src="img/x1.webp" width="1800" height="1150" alt=""><img data-l="x2" src="img/x2.webp" width="1800" height="1150" alt=""><img data-l="x3" src="img/x3.webp" width="1800" height="1150" alt=""><img data-l="plant" src="img/plant.webp" width="1800" height="1150" alt=""></div>
+  <p class="full"><span class="full__b"><i id="fill"></i></span><b id="load" role="status">Truck 43% full</b><a class="now" href="#order"><span data-total>690</span> SAR</a></p>
+  <ul class="wrap items" id="items"><li data-i="bed" data-n="1" class=has><button type="button" class="add"><b>Bed</b><small>1</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /> <path d="M12 4v6" /> <path d="M2 18h20" /></svg></span></button><button type="button" class="less" aria-label="Less: Bed"><i aria-hidden="true">−</i></button></li><li data-i="sofa" data-n="1" class=has><button type="button" class="add"><b>Sofa</b><small>1</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M4 18v2" /> <path d="M20 18v2" /> <path d="M12 4v9" /></svg></span></button><button type="button" class="less" aria-label="Less: Sofa"><i aria-hidden="true">−</i></button></li><li data-i="fridge" data-n="1" class=has><button type="button" class="add"><b>Fridge</b><small>1</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" /> <path d="M5 10h14" /> <path d="M15 7v6" /></svg></span></button><button type="button" class="less" aria-label="Less: Fridge"><i aria-hidden="true">−</i></button></li><li data-i="washer" data-n="0"><button type="button" class="add"><b>Washer</b><small>Add</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3" /> <path d="M17 6h.01" /> <rect width="18" height="20" x="3" y="2" rx="2" /> <circle cx="12" cy="13" r="5" /> <path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5" /></svg></span></button><button type="button" class="less" aria-label="Less: Washer"><i aria-hidden="true">−</i></button></li><li data-i="tv" data-n="0"><button type="button" class="add"><b>TV</b><small>Add</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2-5 5-5-5" /> <rect width="20" height="15" x="2" y="7" rx="2" /></svg></span></button><button type="button" class="less" aria-label="Less: TV"><i aria-hidden="true">−</i></button></li><li data-i="table" data-n="0"><button type="button" class="add"><b>Table</b><small>Add</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="4" rx="2"/><path d="M5.5 11v8M18.5 11v8"/></svg></span></button><button type="button" class="less" aria-label="Less: Table"><i aria-hidden="true">−</i></button></li><li data-i="plant" data-n="0"><button type="button" class="add"><b>Plant</b><small>Add</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></svg></span></button><button type="button" class="less" aria-label="Less: Plant"><i aria-hidden="true">−</i></button></li><li data-i="box" data-n="5" class=has><button type="button" class="add"><b>Boxes</b><small>5</small><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg></span></button><button type="button" class="less" aria-label="Less: Boxes"><i aria-hidden="true">−</i></button></li></ul>
+</header>
+
+<main>
+<!-- 2. Two buildings / من عمارة إلى عمارة -->
+<section class="wrap way" aria-labelledby="w-h">
+  <h2 id="w-h">Which floor to which floor?</h2>
+  <div class="way__g"><fieldset class="house house--from"><legend>From</legend><div class="fl"><label><input type="radio" name="from" value="0"><span>Ground<i></i><i></i></span></label><label><input type="radio" name="from" value="1"><span>First<i></i><i></i></span></label><label><input type="radio" name="from" value="2"><span>Second<i></i><i></i></span></label><label><input type="radio" name="from" value="3" checked><span>Third<i></i><i></i></span></label><label><input type="radio" name="from" value="4"><span>Fourth<i></i><i></i></span></label><label><input type="radio" name="from" value="5"><span>Fifth<i></i><i></i></span></label></div><label class="lift"><input type="checkbox" id="lift-from"><span>Has a lift</span></label></fieldset><svg class="road" viewBox="0 0 200 90" aria-hidden="true"><path d="M8 74C50 74 50 18 100 18s50 56 92 56" fill="none" stroke="#24123F" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 17"/></svg><fieldset class="house house--to"><legend>To</legend><div class="fl"><label><input type="radio" name="to" value="0"><span>Ground<i></i><i></i></span></label><label><input type="radio" name="to" value="1" checked><span>First<i></i><i></i></span></label><label><input type="radio" name="to" value="2"><span>Second<i></i><i></i></span></label><label><input type="radio" name="to" value="3"><span>Third<i></i><i></i></span></label><label><input type="radio" name="to" value="4"><span>Fourth<i></i><i></i></span></label><label><input type="radio" name="to" value="5"><span>Fifth<i></i><i></i></span></label></div><label class="lift"><input type="checkbox" id="lift-to" checked><span>Has a lift</span></label></fieldset></div>
+</section>
+
+<!-- 3. What comes with us / ما يأتي معنا -->
+<section class="kit" aria-labelledby="k-h">
+  <div class="kit__p"><img src="img/team.webp" width="1700" height="1150" loading="lazy" alt="A hand trolley with three cartons, rolled blankets, tape and a tool box"></div>
+  <div class="kit__t"><h2 id="k-h">Want an extra hand?</h2>
+    <div class="adds"><label><input type="checkbox" form="f" name="pack" value="Yes" data-add="pack" data-label="Packing"><span><b>We pack for you</b><small>Cartons, bubble wrap and tape</small><em dir="ltr">+<i data-c="pack">250</i></em></span></label><label><input type="checkbox" form="f" name="fix" value="Yes" data-add="fix" data-label="Taking apart and rebuilding"><span><b>We take apart and rebuild</b><small>Beds, wardrobes and curtains</small><em dir="ltr">+<i data-c="fix">180</i></em></span></label></div>
+  </div>
+</section>
+
+<!-- 4. The price / السعر -->
+<section class="wrap end" id="order" aria-labelledby="o-h">
+  <form id="f" data-order="I would like to move my things" data-hide-bar>
+    <div class="bill"><h2 id="o-h">Your estimate</h2><p class="sum"><b data-total>690</b> SAR</p><ul id="lines"><li><span>A truck and two people</span><b>300</b></li><li><span>Your things</span><b>270</b></li><li><span>Floors with no lift</span><b>120</b></li></ul><p class="note">The final price comes after a free visit, or photos from you.</p></div>
+    <div class="who">
+      <input type="hidden" name="items" id="f-i" data-label="Things"><input type="hidden" name="way" id="f-w" data-label="Floors"><input type="hidden" name="total" id="f-t" data-label="Estimate">
+      <div class="field"><label for="a">Moving from</label><input id="a" name="a" type="text" required data-label="From" data-err="Write the area and city"></div>
+      <div class="field"><label for="b">Moving to</label><input id="b" name="b" type="text" required data-label="To" data-err="Write the area and city"></div>
+      <div class="field"><label for="day">Moving day</label><input id="day" name="day" type="date" required data-label="Day" data-err="Pick a day after today"></div>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required data-label="Name" data-err="Write your name"></div>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+      <p class="tip">We reply to confirm the day. Nothing to pay now.</p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">Naqla</b><p>Riyadh, daily, 8 am to 10 pm</p><a class="lang" href="#order" data-wa="I have a question about a move">Ask us on WhatsApp</a><p>Registration and transport licence numbers go here</p></footer>
+<div class="bar"><a class="btn" href="#order">Estimate <span data-total>690</span> SAR</a></div>
+
+<script src="js/config.js?v=8f270f6d"></script>
+<script src="js/base.js?v=803d9750"></script>
+<script src="js/app.js?v=25c1f458"></script>
+</body>
+</html>
