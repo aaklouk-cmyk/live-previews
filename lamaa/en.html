@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lamaa | Car care at your door</title>
+<meta name="description" content="Press the part of the car you want cleaned, see the price and the time, and book on WhatsApp.">
+<meta name="theme-color" content="#121417">
+<meta property="og:title" content="Lamaa | Car care at your door">
+<meta property="og:description" content="Press the part of the car you want cleaned, see the price and the time, and book on WhatsApp.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/changa-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+
+<!-- 1. The car / السيارة -->
+<header class="hero" id="top">
+  <div class="wrap hero__bar"><a class="logo" href="#top">Lamaa</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <div class="wrap hero__t"><h1>We come to you and make your car shine</h1><p>Tap the parts you want done.</p></div>
+  <div class="car" id="car">
+    <picture><source media="(min-width:760px)" srcset="img/sedan.webp" width="2000" height="1100" id="car-d"><img id="car-m" src="img/sedan-m.webp" width="1100" height="1000" alt="A white car in a dark studio" fetchpriority="high"></picture>
+    <button type="button" class="dot" data-part="body" data-suv="33.7,53.5" data-sedan="33.8,60.7" data-sedan-m="28.6,51.5" data-suv-m="28.5,46.2" style="--x:28.6%;--y:51.5%;--X:33.8%;--Y:60.7%" aria-pressed="true"><i></i><span>Body</span></button><button type="button" class="dot" data-part="wheel" data-suv="64.7,72.7" data-sedan="64.7,72.7" data-sedan-m="66.4,60.2" data-suv-m="66.4,60.2" style="--x:66.4%;--y:60.2%;--X:64.7%;--Y:72.7%" aria-pressed="true"><i></i><span>Wheels</span></button><button type="button" class="dot" data-part="glass" data-suv="58.8,35.2" data-sedan="58.7,42.6" data-sedan-m="59.1,38.0" data-suv-m="59.1,32.5" style="--x:59.1%;--y:38.0%;--X:58.7%;--Y:42.6%" aria-pressed="false"><i></i><span>Glass</span></button><button type="button" class="dot" data-part="seat" data-suv="41.0,37.1" data-sedan="41.1,44.4" data-sedan-m="37.5,39.3" data-suv-m="37.4,33.9" style="--x:37.5%;--y:39.3%;--X:41.1%;--Y:44.4%" aria-pressed="false"><i></i><span>Cabin</span></button><button type="button" class="dot" data-part="engine" data-suv="75.5,47.3" data-sedan="75.4,54.9" data-sedan-m="79.4,47.1" data-suv-m="79.6,41.4" style="--x:79.4%;--y:47.1%;--X:75.4%;--Y:54.9%" aria-pressed="false"><i></i><span>Engine bay</span></button>
+  </div>
+</header>
+
+<main>
+<!-- 2. The ticket / الفاتورة -->
+<section class="wrap ticket" aria-labelledby="t-h">
+  <div class="ticket__l">
+    <h2 class="sr" id="t-h">Parts and price</h2>
+    <fieldset class="kind"><legend class="sr">Car size</legend><label><input type="radio" name="kind" value="sedan" data-name="Small car" checked><span>Small</span></label><label><input type="radio" name="kind" value="suv" data-name="Large car"><span>Large or SUV</span></label></fieldset>
+    <ul class="rows">
+      <li><label><input type="checkbox" value="body" data-name="Body" checked><span class="row"><b>Body</b><small>Foam wash and dry</small><strong><span data-price="body">60</span> SAR</strong></span></label></li>
+      <li><label><input type="checkbox" value="wheel" data-name="Wheels" checked><span class="row"><b>Wheels</b><small>Rims and tyres</small><strong><span data-price="wheel">25</span> SAR</strong></span></label></li>
+      <li><label><input type="checkbox" value="glass" data-name="Glass"><span class="row"><b>Glass</b><small>Inside and out, plus a rain repellent coat</small><strong><span data-price="glass">35</span> SAR</strong></span></label></li>
+      <li><label><input type="checkbox" value="seat" data-name="Cabin"><span class="row"><b>Cabin</b><small>Vacuum, seats and dashboard</small><strong><span data-price="seat">90</span> SAR</strong></span></label></li>
+      <li><label><input type="checkbox" value="engine" data-name="Engine bay"><span class="row"><b>Engine bay</b><small>Dry steam clean</small><strong><span data-price="engine">70</span> SAR</strong></span></label></li>
+    </ul>
+  </div>
+  <div class="total" role="status" data-hide-bar>
+    <p class="total__l" id="t-list"><span>Body</span><span>Wheels</span></p>
+    <p class="total__p"><b data-total>85</b> SAR</p>
+    <p class="total__m"><b data-min>50</b> minutes at your door</p>
+    <a class="btn" href="#book">Choose a time</a>
+  </div>
+</section>
+
+<!-- 3. How we work / كيف نشتغل -->
+<section class="how" aria-labelledby="h-h">
+  <div class="how__p"><img src="img/foam.webp" width="1500" height="1200" loading="lazy" alt="Thick foam on the front of a white car and a lime sponge"></div>
+  <div class="how__t">
+    <h2 id="h-h">Foam first, then hands</h2>
+    <ol>
+      <li><b>We foam</b> the car and wait five minutes while the dust lifts off the paint.</li>
+      <li><b>We wash</b> with a soft mitt from the roof down, using two buckets.</li>
+      <li><b>We dry</b> with a clean towel for each car, so grit from one car never reaches yours.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. What we bring / معنا كل شيء -->
+<section class="kit" aria-labelledby="k-h">
+  <div class="kit__t"><h2 id="k-h">We bring water and power</h2><p>We carry a tank, a generator and neutral products that do not harm paint. All we need is a shaded spot, and the key if you choose the cabin.</p></div>
+  <div class="kit__p"><img src="img/kit.webp" width="1600" height="1100" loading="lazy" alt="Black and white cleaning bottles, a bucket of foam and towels on a lime ground"></div>
+</section>
+
+<!-- 5. Booking / الحجز -->
+<section class="wrap book" id="book" aria-labelledby="b-h">
+  <div class="book__t"><h2 id="b-h">When and where?</h2><p>We work every day from 7 am to 11 pm. Choose a window and we confirm the arrival time on WhatsApp. You pay after you see the car.</p></div>
+  <form data-order="I would like to book a car clean" data-hide-bar id="send">
+    <input type="hidden" name="car" id="f-car" data-label="Car"><input type="hidden" name="parts" id="f-parts" data-label="Parts"><input type="hidden" name="total" id="f-total" data-label="Total">
+    <p class="mini" id="mini">Body, Wheels</p>
+    <div class="two"><div class="field"><label for="day">Day</label><input id="day" name="day" type="date" required data-label="Day" data-err="Pick a day"></div>
+    <div class="field"><label for="hour">Time</label><select id="hour" name="hour" data-label="Time"><option>7 to 10 am</option><option>1 to 4 pm</option><option selected>5 to 8 pm</option><option>8 to 11 pm</option></select></div></div>
+    <div class="field"><label for="area">Area</label><input id="area" name="area" type="text" required data-label="Area" data-err="Write the area"></div>
+    <div class="field"><label for="model">Car model and colour (optional)</label><input id="model" name="model" type="text" data-label="Model"></div>
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required data-label="Name" data-err="Write your name"></div>
+    <button class="btn" type="submit">Book on WhatsApp<span data-if>, <span data-total>85</span> SAR</span></button>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><p>Commercial registration or freelance licence number and VAT number go here</p><b class="foot__w" aria-hidden="true">Lamaa</b></footer>
+<div class="bar"><a class="btn" href="#book"><span data-if>Book <span data-total>85</span> SAR</span><span data-none hidden>Choose a part of the car</span></a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

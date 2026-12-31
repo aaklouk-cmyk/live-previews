@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bunn | Coffee roastery</title>
+<meta name="description" content="Put your finger on the taste you like and see the coffee that fits, then choose the grind and order on WhatsApp.">
+<meta name="theme-color" content="#FFD98A">
+<meta property="og:title" content="Bunn | Coffee roastery">
+<meta property="og:description" content="Put your finger on the taste you like and see the coffee that fits, then choose the grind and order on WhatsApp.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/noto-kufi-arabic-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order</a>
+
+<!-- 1. The taste map / خريطة الطعم -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">Bunn</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <h1 class="wrap">Find your taste</h1>
+  <p class="wrap hint">Tap a taste you like and we send you that bag</p>
+  <div class="map" id="map" role="group" aria-label="Taste map: from fruit to nuts and from light to dark">
+    <span class="ax ax--t" aria-hidden="true">Light</span><span class="ax ax--b" aria-hidden="true">Dark</span><span class="ax ax--s" aria-hidden="true">Fruit</span><span class="ax ax--e" aria-hidden="true">Nuts</span>
+    <button type="button" class="dot" data-c="b1" data-name="Limona" data-from="Ethiopia" data-notes="Jasmine, lemon, tea" data-col="#F2A900" style="--x:16%;--y:30%;--c:#F2A900" aria-pressed="false"><i></i><span>Limona</span></button><button type="button" class="dot" data-c="b2" data-name="Mishmish" data-from="Colombia" data-notes="Apricot, honey, orange" data-col="#FF6B4A" style="--x:50%;--y:38%;--c:#FF6B4A" aria-pressed="true"><i></i><span>Mishmish</span></button><button type="button" class="dot" data-c="b3" data-name="Toota" data-from="Kenya" data-notes="Blackberry, hibiscus" data-col="#E23B6D" style="--x:22%;--y:64%;--c:#E23B6D" aria-pressed="false"><i></i><span>Toota</span></button><button type="button" class="dot" data-c="b4" data-name="Banafsaj" data-from="Guatemala" data-notes="Milk chocolate, hazelnut" data-col="#7A3FF2" style="--x:82%;--y:36%;--c:#7A3FF2" aria-pressed="false"><i></i><span>Banafsaj</span></button><button type="button" class="dot" data-c="b5" data-name="Hayl" data-from="Yemen" data-notes="Cardamom, raisin, wood" data-col="#1E7A5A" style="--x:54%;--y:74%;--c:#1E7A5A" aria-pressed="false"><i></i><span>Hayl</span></button><button type="button" class="dot" data-c="b6" data-name="Jamr" data-from="Brazil" data-notes="Cocoa, roasted walnut" data-col="#5B2A1A" style="--x:82%;--y:82%;--c:#5B2A1A" aria-pressed="false"><i></i><span>Jamr</span></button>
+    <div class="bag" id="bag" style="--x:50%;--y:38%;--c:#FF6B4A"><img id="bag-i" src="img/b2.webp" width="900" height="1250" alt="" fetchpriority="high"><p class="lbl" aria-hidden="true"><b data-n>Mishmish</b><span data-o>Colombia</span></p></div>
+  </div>
+</header>
+
+<main>
+<!-- 2. The coffee you landed on / القهوة التي وقفت عليها -->
+<section class="pickd" id="order" aria-labelledby="o-h">
+  <form class="wrap card" data-order="I would like coffee" data-hide-bar>
+    <div class="card__n" role="status"><h2 id="o-h" data-n>Mishmish</h2><p data-o>Colombia</p><p class="n3" data-t><span>apricot</span><span>honey</span><span>orange</span></p></div>
+    <input type="hidden" name="coffee" id="f-c" data-label="Coffee">
+    <div class="card__o">
+      <fieldset class="chips"><legend>How do you make it?</legend><label><input type="radio" name="grind" value="Whole beans" data-label="Grind"><span>Beans</span></label><label><input type="radio" name="grind" value="Filter" data-label="Grind" data-r="0" checked><span>Filter</span></label><label><input type="radio" name="grind" value="Espresso" data-label="Grind" data-r="1"><span>Espresso</span></label><label><input type="radio" name="grind" value="Arabic coffee" data-label="Grind" data-r="2"><span>Arabic</span></label></fieldset>
+      <fieldset class="chips"><legend>How much?</legend><label><input type="radio" name="size" value="250 g" data-size="1" data-label="Weight" checked><span>250 g</span></label><label><input type="radio" name="size" value="1 kg" data-size="kilo" data-label="Weight"><span>1 kg</span></label></fieldset>
+      <fieldset class="chips"><legend>How many bags?</legend><label><input type="radio" name="bags" value="1" data-label="Bags" checked><span>1</span></label><label><input type="radio" name="bags" value="2" data-label="Bags"><span>2</span></label><label><input type="radio" name="bags" value="3" data-label="Bags"><span>3</span></label><label><input type="radio" name="bags" value="4" data-label="Bags"><span>4</span></label></fieldset>
+      <fieldset class="chips"><legend>How often?</legend><label><input type="radio" name="often" value="Once" data-often="1" data-label="How often" checked><span>Once</span></label><label><input type="radio" name="often" value="Every two weeks" data-often="repeat" data-label="How often"><span>Every 2 weeks</span></label><label><input type="radio" name="often" value="Every month" data-often="repeat" data-label="How often"><span>Monthly</span></label></fieldset>
+      <p class="off" id="off">Regular orders cost 10% less, and one message stops them.</p>
+    </div>
+    <div class="card__f">
+      <p class="sum"><b><span data-total>62</span> <small>SAR</small></b></p><p class="off">Delivery is added by city</p>
+      <input type="hidden" name="total" id="f-t" data-label="Price">
+      <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" required data-label="City" data-err="Write the city"></div>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required data-label="Name" data-err="Write your name"></div>
+      <button class="btn" type="submit">Order on WhatsApp</button>
+    </div>
+  </form>
+</section>
+
+<!-- 3. The recipe / الوصفة -->
+<section class="brew" aria-labelledby="b-h">
+  <div class="brew__p"><img src="img/brew.webp" width="1600" height="1200" loading="lazy" alt="A red dripper over a coffee server beside a pink bag, beans and a cup"></div>
+  <div class="brew__t">
+    <h2 id="b-h">How we make it</h2>
+    <div class="tabs" role="group" aria-label="Brewing method"><button type="button" data-m="0" aria-pressed="true">Filter</button><button type="button" data-m="1" aria-pressed="false">Espresso</button><button type="button" data-m="2" aria-pressed="false">Dallah</button></div>
+    <div class="rec" aria-live="polite">
+      <dl class="on"><div><dt>Coffee</dt><dd>18 <small>g</small></dd></div><div><dt>Water</dt><dd>300 <small>ml</small></dd></div><div><dt>Water temp</dt><dd><span class="ltr">93°</span></dd></div><div><dt>Time</dt><dd>3:00</dd></div></dl>
+      <dl><div><dt>Coffee</dt><dd>18 <small>g</small></dd></div><div><dt>In the cup</dt><dd>36 <small>g</small></dd></div><div><dt>Water temp</dt><dd><span class="ltr">92°</span></dd></div><div><dt>Time</dt><dd>0:28</dd></div></dl>
+      <dl><div><dt>Coffee</dt><dd>30 <small>g</small></dd></div><div><dt>Water</dt><dd>500 <small>ml</small></dd></div><div><dt>Cardamom</dt><dd>5 <small>g</small></dd></div><div><dt>Time</dt><dd>12:00</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The roast day / يوم التحميص -->
+<section class="day" aria-labelledby="d-h">
+  <div class="day__c"><h2 id="d-h">Roasted Tuesday, in your cup by Friday</h2><p>We ship the same day and write the roast date on every bag. If yours arrives older than a week, we replace it.</p></div>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">Bunn</b><p>Commercial and VAT numbers go here</p></footer>
+<div class="bar"><a class="btn" href="#order"><span data-n>Mishmish</span>, <span data-total>62</span> SAR</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

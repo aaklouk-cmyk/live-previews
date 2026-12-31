@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بُنّ | محمصة قهوة</title>
+<meta name="description" content="ضع إصبعك على الطعم الذي تحبه، وتظهر القهوة التي تناسبك، ثم اختر الطحن واطلب على واتساب.">
+<meta name="theme-color" content="#FFD98A">
+<meta property="og:title" content="بُنّ | محمصة قهوة">
+<meta property="og:description" content="ضع إصبعك على الطعم الذي تحبه، وتظهر القهوة التي تناسبك، ثم اختر الطحن واطلب على واتساب.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/noto-kufi-arabic-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#order">إلى الطلب</a>
+
+<!-- 1. The taste map / خريطة الطعم -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">بُنّ</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+  <h1 class="wrap">أين ذوقك؟</h1>
+  <p class="wrap hint">اضغط على طعم تحبه، ويصلك كيسه</p>
+  <div class="map" id="map" role="group" aria-label="خريطة الطعم: من الفاكهة إلى المكسرات، ومن الفاتح إلى الغامق">
+    <span class="ax ax--t" aria-hidden="true">فاتح</span><span class="ax ax--b" aria-hidden="true">غامق</span><span class="ax ax--s" aria-hidden="true">فاكهة</span><span class="ax ax--e" aria-hidden="true">مكسرات</span>
+    <button type="button" class="dot" data-c="b1" data-name="ليمونة" data-from="إثيوبيا" data-notes="ياسمين وليمون وشاي" data-col="#F2A900" style="--x:16%;--y:30%;--c:#F2A900" aria-pressed="false"><i></i><span>ليمونة</span></button><button type="button" class="dot" data-c="b2" data-name="مشمش" data-from="كولومبيا" data-notes="مشمش وعسل وبرتقال" data-col="#FF6B4A" style="--x:50%;--y:38%;--c:#FF6B4A" aria-pressed="true"><i></i><span>مشمش</span></button><button type="button" class="dot" data-c="b3" data-name="توتة" data-from="كينيا" data-notes="توت أسود وكركديه" data-col="#E23B6D" style="--x:22%;--y:64%;--c:#E23B6D" aria-pressed="false"><i></i><span>توتة</span></button><button type="button" class="dot" data-c="b4" data-name="بنفسج" data-from="غواتيمالا" data-notes="شوكولاتة بالحليب وبندق" data-col="#7A3FF2" style="--x:82%;--y:36%;--c:#7A3FF2" aria-pressed="false"><i></i><span>بنفسج</span></button><button type="button" class="dot" data-c="b5" data-name="هيل" data-from="اليمن" data-notes="هيل وزبيب وخشب" data-col="#1E7A5A" style="--x:54%;--y:74%;--c:#1E7A5A" aria-pressed="false"><i></i><span>هيل</span></button><button type="button" class="dot" data-c="b6" data-name="جمر" data-from="البرازيل" data-notes="كاكاو وجوز محمّص" data-col="#5B2A1A" style="--x:82%;--y:82%;--c:#5B2A1A" aria-pressed="false"><i></i><span>جمر</span></button>
+    <div class="bag" id="bag" style="--x:50%;--y:38%;--c:#FF6B4A"><img id="bag-i" src="img/b2.webp" width="900" height="1250" alt="" fetchpriority="high"><p class="lbl" aria-hidden="true"><b data-n>مشمش</b><span data-o>كولومبيا</span></p></div>
+  </div>
+</header>
+
+<main>
+<!-- 2. The coffee you landed on / القهوة التي وقفت عليها -->
+<section class="pickd" id="order" aria-labelledby="o-h">
+  <form class="wrap card" data-order="أريد قهوة" data-hide-bar>
+    <div class="card__n" role="status"><h2 id="o-h" data-n>مشمش</h2><p data-o>كولومبيا</p><p class="n3" data-t><span>مشمش</span><span>عسل</span><span>برتقال</span></p></div>
+    <input type="hidden" name="coffee" id="f-c" data-label="القهوة">
+    <div class="card__o">
+      <fieldset class="chips"><legend>كيف تحضّرها؟</legend><label><input type="radio" name="grind" value="حبوب كاملة" data-label="الطحن"><span>حبوب</span></label><label><input type="radio" name="grind" value="فلتر" data-label="الطحن" data-r="0" checked><span>فلتر</span></label><label><input type="radio" name="grind" value="إسبريسو" data-label="الطحن" data-r="1"><span>إسبريسو</span></label><label><input type="radio" name="grind" value="قهوة عربية" data-label="الطحن" data-r="2"><span>عربية</span></label></fieldset>
+      <fieldset class="chips"><legend>كم؟</legend><label><input type="radio" name="size" value="250 غرام" data-size="1" data-label="الوزن" checked><span>250 غرام</span></label><label><input type="radio" name="size" value="كيلو" data-size="kilo" data-label="الوزن"><span>كيلو</span></label></fieldset>
+      <fieldset class="chips"><legend>كم كيسًا؟</legend><label><input type="radio" name="bags" value="1" data-label="الأكياس" checked><span>1</span></label><label><input type="radio" name="bags" value="2" data-label="الأكياس"><span>2</span></label><label><input type="radio" name="bags" value="3" data-label="الأكياس"><span>3</span></label><label><input type="radio" name="bags" value="4" data-label="الأكياس"><span>4</span></label></fieldset>
+      <fieldset class="chips"><legend>كم مرة؟</legend><label><input type="radio" name="often" value="مرة واحدة" data-often="1" data-label="التكرار" checked><span>مرة</span></label><label><input type="radio" name="often" value="كل أسبوعين" data-often="repeat" data-label="التكرار"><span>كل أسبوعين</span></label><label><input type="radio" name="often" value="كل شهر" data-often="repeat" data-label="التكرار"><span>كل شهر</span></label></fieldset>
+      <p class="off" id="off">الطلب المتكرر أقل بـ 10%، وتوقفه برسالة.</p>
+    </div>
+    <div class="card__f">
+      <p class="sum"><b><span data-total>62</span> <small>ر.س</small></b></p><p class="off">التوصيل يُضاف حسب مدينتك</p>
+      <input type="hidden" name="total" id="f-t" data-label="السعر">
+      <div class="field"><label for="city">المدينة</label><input id="city" name="city" type="text" autocomplete="address-level2" required data-label="المدينة" data-err="اكتب المدينة"></div>
+      <div class="field"><label for="name">اسمك</label><input id="name" name="name" type="text" autocomplete="name" required data-label="الاسم" data-err="اكتب اسمك"></div>
+      <button class="btn" type="submit">اطلب على واتساب</button>
+    </div>
+  </form>
+</section>
+
+<!-- 3. The recipe / الوصفة -->
+<section class="brew" aria-labelledby="b-h">
+  <div class="brew__p"><img src="img/brew.webp" width="1600" height="1200" loading="lazy" alt="قمع تقطير أحمر فوق إبريق قهوة، وبجانبه كيس وردي وحبوب وفنجان"></div>
+  <div class="brew__t">
+    <h2 id="b-h">وصفتنا لها</h2>
+    <div class="tabs" role="group" aria-label="طريقة التحضير"><button type="button" data-m="0" aria-pressed="true">فلتر</button><button type="button" data-m="1" aria-pressed="false">إسبريسو</button><button type="button" data-m="2" aria-pressed="false">دلّة</button></div>
+    <div class="rec" aria-live="polite">
+      <dl class="on"><div><dt>بن</dt><dd>18 <small>غم</small></dd></div><div><dt>ماء</dt><dd>300 <small>مل</small></dd></div><div><dt>حرارة الماء</dt><dd><span class="ltr">93°</span></dd></div><div><dt>وقت</dt><dd>3:00</dd></div></dl>
+      <dl><div><dt>بن</dt><dd>18 <small>غم</small></dd></div><div><dt>في الفنجان</dt><dd>36 <small>غم</small></dd></div><div><dt>حرارة الماء</dt><dd><span class="ltr">92°</span></dd></div><div><dt>وقت</dt><dd>0:28</dd></div></dl>
+      <dl><div><dt>بن</dt><dd>30 <small>غم</small></dd></div><div><dt>ماء</dt><dd>500 <small>مل</small></dd></div><div><dt>هيل</dt><dd>5 <small>غم</small></dd></div><div><dt>وقت</dt><dd>12:00</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The roast day / يوم التحميص -->
+<section class="day" aria-labelledby="d-h">
+  <div class="day__c"><h2 id="d-h">نحمّصها الثلاثاء، وتشربها الجمعة</h2><p>نشحن في اليوم نفسه، وتاريخ التحميص مكتوب على كل كيس. إن وصلتك أقدم من أسبوع نبدّلها.</p></div>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">بُنّ</b><p>السجل التجاري والرقم الضريبي يُكتبان هنا</p></footer>
+<div class="bar"><a class="btn" href="#order"><span data-n>مشمش</span>، <span data-total>62</span> ر.س</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

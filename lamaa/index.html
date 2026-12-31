@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لمعة | تلميع سيارات عند بابك</title>
+<meta name="description" content="اضغط على الجزء الذي تريد تنظيفه في السيارة، وشاهد السعر والوقت، واحجز على واتساب.">
+<meta name="theme-color" content="#121417">
+<meta property="og:title" content="لمعة | تلميع سيارات عند بابك">
+<meta property="og:description" content="اضغط على الجزء الذي تريد تنظيفه في السيارة، وشاهد السعر والوقت، واحجز على واتساب.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/changa-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#book">إلى الحجز</a>
+
+<!-- 1. The car / السيارة -->
+<header class="hero" id="top">
+  <div class="wrap hero__bar"><a class="logo" href="#top">لمعة</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+  <div class="wrap hero__t"><h1>نجيك للبيت ونلمّعها</h1><p>اضغط على الجزء الذي تريده.</p></div>
+  <div class="car" id="car">
+    <picture><source media="(min-width:760px)" srcset="img/sedan.webp" width="2000" height="1100" id="car-d"><img id="car-m" src="img/sedan-m.webp" width="1100" height="1000" alt="سيارة بيضاء في استوديو داكن" fetchpriority="high"></picture>
+    <button type="button" class="dot" data-part="body" data-suv="33.7,53.5" data-sedan="33.8,60.7" data-sedan-m="28.6,51.5" data-suv-m="28.5,46.2" style="--x:28.6%;--y:51.5%;--X:33.8%;--Y:60.7%" aria-pressed="true"><i></i><span>الهيكل</span></button><button type="button" class="dot" data-part="wheel" data-suv="64.7,72.7" data-sedan="64.7,72.7" data-sedan-m="66.4,60.2" data-suv-m="66.4,60.2" style="--x:66.4%;--y:60.2%;--X:64.7%;--Y:72.7%" aria-pressed="true"><i></i><span>العجلات</span></button><button type="button" class="dot" data-part="glass" data-suv="58.8,35.2" data-sedan="58.7,42.6" data-sedan-m="59.1,38.0" data-suv-m="59.1,32.5" style="--x:59.1%;--y:38.0%;--X:58.7%;--Y:42.6%" aria-pressed="false"><i></i><span>الزجاج</span></button><button type="button" class="dot" data-part="seat" data-suv="41.0,37.1" data-sedan="41.1,44.4" data-sedan-m="37.5,39.3" data-suv-m="37.4,33.9" style="--x:37.5%;--y:39.3%;--X:41.1%;--Y:44.4%" aria-pressed="false"><i></i><span>الداخلية</span></button><button type="button" class="dot" data-part="engine" data-suv="75.5,47.3" data-sedan="75.4,54.9" data-sedan-m="79.4,47.1" data-suv-m="79.6,41.4" style="--x:79.4%;--y:47.1%;--X:75.4%;--Y:54.9%" aria-pressed="false"><i></i><span>المحرّك</span></button>
+  </div>
+</header>
+
+<main>
+<!-- 2. The ticket / الفاتورة -->
+<section class="wrap ticket" aria-labelledby="t-h">
+  <div class="ticket__l">
+    <h2 class="sr" id="t-h">الأجزاء والسعر</h2>
+    <fieldset class="kind"><legend class="sr">حجم السيارة</legend><label><input type="radio" name="kind" value="sedan" data-name="سيارة صغيرة" checked><span>صغيرة</span></label><label><input type="radio" name="kind" value="suv" data-name="سيارة كبيرة"><span>كبيرة أو جيب</span></label></fieldset>
+    <ul class="rows">
+      <li><label><input type="checkbox" value="body" data-name="الهيكل" checked><span class="row"><b>الهيكل</b><small>غسيل رغوة وتجفيف</small><strong><span data-price="body">60</span> ر.س</strong></span></label></li>
+      <li><label><input type="checkbox" value="wheel" data-name="العجلات" checked><span class="row"><b>العجلات</b><small>جنوط وإطارات</small><strong><span data-price="wheel">25</span> ر.س</strong></span></label></li>
+      <li><label><input type="checkbox" value="glass" data-name="الزجاج"><span class="row"><b>الزجاج</b><small>من الداخل والخارج، وطبقة ضد المطر</small><strong><span data-price="glass">35</span> ر.س</strong></span></label></li>
+      <li><label><input type="checkbox" value="seat" data-name="الداخلية"><span class="row"><b>الداخلية</b><small>شفط ومراتب وطبلون</small><strong><span data-price="seat">90</span> ر.س</strong></span></label></li>
+      <li><label><input type="checkbox" value="engine" data-name="المحرّك"><span class="row"><b>المحرّك</b><small>تنظيف جاف بالبخار</small><strong><span data-price="engine">70</span> ر.س</strong></span></label></li>
+    </ul>
+  </div>
+  <div class="total" role="status" data-hide-bar>
+    <p class="total__l" id="t-list"><span>الهيكل</span><span>العجلات</span></p>
+    <p class="total__p"><b data-total>85</b> ر.س</p>
+    <p class="total__m"><b data-min>50</b> دقيقة عند بابك</p>
+    <a class="btn" href="#book">اختر الموعد</a>
+  </div>
+</section>
+
+<!-- 3. How we work / كيف نشتغل -->
+<section class="how" aria-labelledby="h-h">
+  <div class="how__p"><img src="img/foam.webp" width="1500" height="1200" loading="lazy" alt="رغوة كثيفة على مقدمة سيارة بيضاء وإسفنجة ليمونية"></div>
+  <div class="how__t">
+    <h2 id="h-h">الرغوة أولًا، ثم اليد</h2>
+    <ol>
+      <li><b>نرشّ</b> الرغوة ونتركها خمس دقائق ترفع الغبار عن الطلاء.</li>
+      <li><b>نغسل</b> بقفاز ناعم، من السقف إلى الأسفل، وبسطلين منفصلين.</li>
+      <li><b>نجفّف</b> بفوطة نظيفة لكل سيارة، فلا ينتقل غبار سيارة إلى أخرى.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. What we bring / معنا كل شيء -->
+<section class="kit" aria-labelledby="k-h">
+  <div class="kit__t"><h2 id="k-h">الماء والكهرباء علينا</h2><p>معنا خزان ومولّد ومواد متعادلة لا تؤذي الطلاء. نحتاج فقط موقفًا في الظل، ومفتاح السيارة إن اخترت الداخلية.</p></div>
+  <div class="kit__p"><img src="img/kit.webp" width="1600" height="1100" loading="lazy" alt="عبوات تنظيف سوداء وبيضاء وسطل رغوة وفوط على أرض ليمونية"></div>
+</section>
+
+<!-- 5. Booking / الحجز -->
+<section class="wrap book" id="book" aria-labelledby="b-h">
+  <div class="book__t"><h2 id="b-h">متى ووين؟</h2><p>نعمل كل يوم من 7 صباحًا إلى 11 مساءً. اختر الفترة، ونؤكد لك ساعة الوصول على واتساب. الدفع بعد أن ترى السيارة.</p></div>
+  <form data-order="أريد حجز تلميع للسيارة" data-hide-bar id="send">
+    <input type="hidden" name="car" id="f-car" data-label="السيارة"><input type="hidden" name="parts" id="f-parts" data-label="الأجزاء"><input type="hidden" name="total" id="f-total" data-label="المجموع">
+    <p class="mini" id="mini">الهيكل، العجلات</p>
+    <div class="two"><div class="field"><label for="day">اليوم</label><input id="day" name="day" type="date" required data-label="اليوم" data-err="اختر يومًا"></div>
+    <div class="field"><label for="hour">الوقت</label><select id="hour" name="hour" data-label="الوقت"><option>7 إلى 10 صباحًا</option><option>1 إلى 4 بعد الظهر</option><option selected>5 إلى 8 مساءً</option><option>8 إلى 11 مساءً</option></select></div></div>
+    <div class="field"><label for="area">الحي</label><input id="area" name="area" type="text" required data-label="الحي" data-err="اكتب الحي"></div>
+    <div class="field"><label for="model">نوع السيارة ولونها (اختياري)</label><input id="model" name="model" type="text" data-label="النوع"></div>
+    <div class="field"><label for="name">اسمك</label><input id="name" name="name" type="text" autocomplete="name" required data-label="الاسم" data-err="اكتب اسمك"></div>
+    <button class="btn" type="submit">احجز على واتساب<span data-if>، <span data-total>85</span> ر.س</span></button>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><p>السجل التجاري أو وثيقة العمل الحر والرقم الضريبي تُكتب هنا</p><b class="foot__w" aria-hidden="true">لمعة</b></footer>
+<div class="bar"><a class="btn" href="#book"><span data-if>احجز <span data-total>85</span> ر.س</span><span data-none hidden>اختر جزءًا من السيارة</span></a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

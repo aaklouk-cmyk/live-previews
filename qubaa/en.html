@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qubaa | A graduation stole with your name</title>
+<meta name="description" content="Type your name and see it stitched on the graduation stole, choose its colour and lettering, and order for yourself or your class.">
+<meta name="theme-color" content="#8EC8FF">
+<meta property="og:title" content="Qubaa | A graduation stole with your name">
+<meta property="og:description" content="Type your name and see it stitched on the graduation stole, choose its colour and lettering, and order for yourself or your class.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/marhey-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order</a>
+<form data-order="I would like a graduation stole" id="all">
+
+<!-- 1. Write your name / اكتب اسمك -->
+<header class="hero" id="top" data-hide-bar>
+  <picture class="sky"><source media="(min-width:760px)" srcset="img/sky.webp" width="2000" height="900"><img src="img/sky-m.webp" width="1100" height="1100" alt="" fetchpriority="high"></picture>
+  <div class="wrap hero__bar"><a class="logo" href="#top">Qubaa</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <div class="wrap hero__g">
+    <h1>You made it. Wear your name on your stole</h1>
+    <div class="stole" id="stole" data-font="modern"><img id="pic" src="img/navy.webp" width="1000" height="1300" alt="A navy graduation stole with gold edges and fringe"><b class="th th--a" id="t-a" aria-hidden="true">Noura</b><b class="th th--b" id="t-b" style="--fit:.54" aria-hidden="true">Class of 2027</b></div>
+    <div class="make">
+      <div class="two"><div class="field"><label for="on">Name</label><input id="on" name="on" type="text" maxlength="18" value="Noura" autocomplete="off" required data-label="Name on the stole" data-err="Write the name we will stitch"></div>
+      <div class="field"><label for="line">Other side</label><input id="line" name="line" type="text" maxlength="18" value="Class of 2027" autocomplete="off" data-label="Other side"></div></div>
+      <fieldset class="cols"><legend class="sr">Colour</legend><label style="--c:#1F2F7A"><input type="radio" name="colour" value="navy" data-name="Navy" checked><span>Navy</span></label><label style="--c:#8A1E3A"><input type="radio" name="colour" value="wine" data-name="Wine"><span>Wine</span></label><label style="--c:#0F6B50"><input type="radio" name="colour" value="green" data-name="Green"><span>Green</span></label><label style="--c:#1B1B20"><input type="radio" name="colour" value="black" data-name="Black"><span>Black</span></label></fieldset>
+      <fieldset class="scr"><legend class="sr">Lettering</legend><label><input type="radio" name="font" value="modern" data-name="Modern" checked><span class="f-modern">Modern</span></label><label><input type="radio" name="font" value="ruqaa" data-name="Ruqaa"><span class="f-ruqaa">Ruqaa</span></label><label><input type="radio" name="font" value="kufi" data-name="Kufi"><span class="f-kufi">Kufi</span></label></fieldset>
+      <input type="hidden" name="c" id="f-c" data-label="Colour"><input type="hidden" name="f" id="f-f" data-label="Lettering">
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 2. What comes with it / معه -->
+<section class="sets" aria-labelledby="s-h">
+  <div class="sets__p"><img src="img/set.webp" width="1600" height="1150" loading="lazy" alt="A navy cap, a diploma tied with red ribbon, a folded stole and flowers on yellow"></div>
+  <div class="sets__t">
+    <h2 id="s-h">On its own or boxed</h2>
+    <fieldset class="pick"><legend class="sr">Set</legend>
+      <label><input type="radio" name="set" value="stole" data-name="The stole" checked><span><b>The stole</b><small>Stitched on both ends</small><strong><span data-set="stole">120</span> <small>SAR</small></strong></span></label>
+      <label><input type="radio" name="set" value="cap" data-name="Stole and cap"><span><b>Stole and cap</b><small>One cap size that adjusts</small><strong><span data-set="cap">190</span> <small>SAR</small></strong></span></label>
+      <label><input type="radio" name="set" value="box" data-name="The gift box"><span><b>The gift box</b><small>Stole, cap, diploma tube and flowers</small><strong><span data-set="box">290</span> <small>SAR</small></strong></span></label>
+    </fieldset>
+    <input type="hidden" name="s" id="f-s" data-label="Set">
+  </div>
+</section>
+
+<!-- 3. With the class / مع الدفعة -->
+<section class="wrap group" aria-labelledby="g-h">
+  <div class="group__t"><h2 id="g-h">The more of you, the less each pays</h2>
+    <div class="count"><div class="count__h"><label for="n">How many?</label><span class="qty"><button type="button" data-q="-1" aria-label="One fewer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button><output id="n-out" for="n">1</output><button type="button" data-q="1" aria-label="One more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button></span></div><input id="n" name="n" type="range" min="1" max="60" value="1" data-label="Pieces"></div>
+    <ul class="tiers" id="tiers"><li>From 10<b>108 <small>SAR</small></b></li><li>From 25<b>96 <small>SAR</small></b></li><li>From 40<b>86 <small>SAR</small></b></li></ul>
+    <p class="each" role="status"><b><span id="each">120</span> <small>SAR each</small></b><span id="save">The discount starts at 10 pieces</span></p>
+    <p>Every piece can carry a different name. Send us the list after you order.</p>
+  </div>
+  <div class="crowd" id="crowd" aria-hidden="true"><i class=on><svg fill="#1F2F7A" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i><i><svg fill="#B9C4E4" viewBox="0 0 32 24" width="32" height="24"><path d="M16 2 31 9 16 16 1 9Z"/><path d="M7 13v5c0 2 4 4 9 4s9-2 9-4v-5l-9 4Z"/></svg></i></div>
+</section>
+
+<!-- 4. Order / الطلب -->
+<section class="order" id="order" aria-labelledby="o-h" data-hide-bar>
+  <div class="wrap order__g">
+    <div><h2 id="o-h">When is the ceremony?</h2><p class="due" id="due" role="status">Enter the date and we tell you the last day to order.</p></div>
+    <div class="order__f">
+      <div class="field"><label for="date">Ceremony date</label><input id="date" name="date" type="date" required data-label="Ceremony" data-err="Pick the ceremony date"></div>
+      <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" required data-label="City" data-err="Write the city"></div>
+      <input type="hidden" name="total" id="f-t" data-label="Total">
+      <p class="sum"><span>Total</span><b><span data-total>120</span> <small>SAR</small></b></p>
+      <button class="btn" type="submit">Order on WhatsApp</button>
+      <p class="hint">We send you a picture of the stitching before we start. Pieces with a name cannot be returned.</p>
+    </div>
+  </div>
+</section>
+</main>
+</form>
+
+<footer class="foot wrap"><b class="logo">Qubaa</b><p>Commercial and VAT numbers go here</p></footer>
+<div class="bar"><a class="btn" href="#order">Order <span data-total>120</span> SAR</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
