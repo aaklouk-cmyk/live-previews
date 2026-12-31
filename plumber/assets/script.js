@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -61,7 +62,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   function put(id){[].forEach.call(job.options,function(o){if(o.dataset.id===id)o.selected=true})}
   function show(){var t=[month.value&&month.dataset.label+': '+month.value,sumf.value&&sumf.dataset.label+': '+sumf.value].filter(Boolean).join('. ');note.textContent=t;note.hidden=!t}
   d.querySelectorAll('[data-put]').forEach(function(a){a.addEventListener('click',function(){if(/^tel:/.test(a.getAttribute('href')))return;
-    if(a.dataset.put==='job'){put(pick().value);month.value='';sumf.value=$('sum').textContent.replace(/\s+/g,' ').trim()+', '+est.querySelector('input:checked').parentNode.querySelector('b').textContent}
+    if(a.dataset.put==='job'){put(pick().value);month.value='';sumf.value=$('sum').textContent.replace(/\s+/g,' ').trim()+SITE.and+est.querySelector('input:checked').parentNode.querySelector('b').textContent}
     else{put('boiler');month.value=$('fin-m').textContent;sumf.value=''}show()})});
   job.addEventListener('change',function(){month.value='';sumf.value='';show()});
   /* a slot can be picked only when the shop is open for at least an hour of it: Saturday ends at half past twelve */

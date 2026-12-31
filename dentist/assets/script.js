@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -42,10 +43,10 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   var d=document,M=SITE.msg,$=function(i){return d.getElementById(i)},teeth=[].slice.call(d.querySelectorAll('.t')),areas=[].slice.call(d.querySelectorAll('[data-area]')),pic=d.querySelector('.map-pic');
   /* 36 = area 3 (lower left), sixth tooth from the middle */
   function name(n){var q=+n[0],t=M.teeth[n[1]-1],f=t.f?1:0;return M.name.replace('{n}',t.n).replace('{j}',M.jaw[q>2?1:0][f]).replace('{s}',M.side[q===1||q===4?0:1][f])}
-  function show(num,title,does,say){$('hit-n').textContent=num;$('hit-t').textContent=title;$('hit-sr').textContent=(num?num+', ':'')+title;$('hit-d').textContent=does;$('hit-s').textContent=say}
+  function show(num,title,does,say){$('hit-n').textContent=num;$('hit-t').textContent=title;$('hit-sr').textContent=(num?num+SITE.and:'')+title;$('hit-d').textContent=does;$('hit-s').textContent=say}
   function clear(){areas.forEach(function(a){a.setAttribute('aria-pressed','false')});pic.removeAttribute('data-gum');teeth.forEach(function(t){t.classList.remove('z')})}
   function pick(t,focus){clear();teeth.forEach(function(x){x.setAttribute('aria-checked',String(x===t));x.setAttribute('tabindex',x===t?'0':'-1')});var n=t.dataset.t,w=name(n);show(n,w,M.teeth[n[1]-1].d,M.say.replace('#',n).replace('%',w));if(focus)t.focus()}
-  teeth.forEach(function(t,i){t.setAttribute('aria-label',t.dataset.t+', '+name(t.dataset.t));t.addEventListener('click',function(){pick(t)});
+  teeth.forEach(function(t,i){t.setAttribute('aria-label',t.dataset.t+SITE.and+name(t.dataset.t));t.addEventListener('click',function(){pick(t)});
     /* the list runs once around the mouth: 18 to 28, then 38 to 48. Left and right follow the picture, up and down change jaw */
     t.addEventListener('keydown',function(e){var up=i<16,k=e.key,j=-1;if(k==='ArrowRight')j=up?(i+1)%16:(i===16?31:i-1);else if(k==='ArrowLeft')j=up?(i+15)%16:(i===31?16:i+1);else if(k==='ArrowUp'||k==='ArrowDown')j=31-i;else if(k==='Home')j=0;else if(k==='End')j=31;else if(k==='Enter'||k===' '){e.preventDefault();pick(t);return}
       if(j>-1){e.preventDefault();pick(teeth[j],true)}})});

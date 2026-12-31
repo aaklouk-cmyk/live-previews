@@ -159,7 +159,7 @@ input:focus-visible~.bottle{outline:3px solid var(--ink);outline-offset:4px;bord
 /* scene: pinned */
 .scene[data-scroll]{--long:480vh}
 [data-scroll] .scene-stage{display:block;padding:0}
-[data-scroll] h2#scene-t{position:absolute;top:clamp(92px,13vh,132px);inset-inline-start:max(var(--pad),calc(50vw - 680px));max-width:7.4em;font-size:clamp(30px,min(4.2vw,7svh),62px);margin:0}
+[data-scroll] h2#scene-t{position:absolute;z-index:2;animation-name:title;top:clamp(92px,13vh,132px);inset-inline-start:max(var(--pad),calc(50vw - 680px));max-width:7.4em;font-size:clamp(30px,min(4.2vw,7svh),62px);margin:0}
 [data-scroll] .scene-art{position:absolute;min-height:0;top:84px;height:calc(100svh - 180px);inset-inline-end:max(var(--pad),calc(50vw - 640px));width:max(calc((100svh - 180px)*.56),min(46vw,calc((100svh - 180px)*.88)))}
 [data-scroll] :is(.held,.tips,.old){display:block}
 [data-scroll] .steps{position:absolute;bottom:128px;inset-inline-start:max(var(--pad),calc(50vw - 680px));width:min(44vw,600px);height:0;display:block;padding:0}
@@ -169,6 +169,8 @@ input:focus-visible~.bottle{outline:3px solid var(--ink);outline-offset:4px;bord
 [data-scroll] .clock{position:absolute;inset-inline:0;bottom:0;height:96px;display:block;padding:20px max(var(--pad),calc(50vw - 680px)) 0;background:var(--green);color:var(--white);border-radius:30px 30px 0 0}
 .track{position:relative;height:28px;border-radius:14px;background:#ffffff2e;overflow:hidden}
 .track i{position:absolute;inset:0;border-radius:14px;background:var(--shade);box-shadow:inset 0 6px 0 -2px #ffffff40;transform-origin:left;animation-name:clock}[dir=rtl] .track i{transform-origin:right}
+/* the title waits until the polish above has run past it */
+@keyframes title{0%,5%{opacity:0}10%,100%{opacity:1}}
 @keyframes clock{from{transform:scaleX(.012)}to{transform:none}}
 .marks{display:flex}[dir=rtl] .marks,[dir=rtl] .track{direction:rtl}.marks span{flex:var(--m);text-align:center;font-weight:600;font-size:17px;border-inline-start:3px solid var(--green);margin-top:-28px;padding-top:36px;position:relative}.marks span:first-child{border-color:transparent}
 [data-scroll] .held{animation-name:held}

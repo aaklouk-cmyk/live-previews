@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -47,7 +48,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   function pick(s,v){if(v)[].some.call(s.options,function(o){if(o.value===v){s.value=v;return true}})}
   function fill(t){ /* t: a lesson from the timetable */
     if(t.a)check('who','age',t.a);check('what','c',t.c);$('#lev').selectedIndex=0;pick($('#lev'),t.lv);if(t.d)pick($('#day'),t.d);if(t.w)check('time','w',t.w);
-    week();cls.value=t.d?t.n+(t.lv?' '+t.lv:'')+', '+t.d+' '+t.t:'';chosen.hidden=!t.d;$('b',chosen).textContent=cls.value}
+    week();cls.value=t.d?t.n+(t.lv?' '+t.lv:'')+SITE.and+t.d+' '+t.t:'';chosen.hidden=!t.d;$('b',chosen).textContent=cls.value}
   /* the form only offers what the week holds: who, then what, then level and day, then time. A choice above switches off what has no lesson below it */
   var all=$$('.t').map(function(b){return b.dataset}),sep=SITE.lang==='ar'?'، ':', ';
   function ticked(name){return $('input[name="'+name+'"]:checked',form)}

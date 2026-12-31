@@ -127,7 +127,7 @@ main>.hero{--hh:min(900px,100svh);margin:0;border-radius:0;display:grid;grid-tem
 .then-gas{display:none}#s-gas:checked~.then-gas{display:flex}#s-gas:checked~.then-me{display:none}
 .mainv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 34px;margin-top:16px;padding:30px;border-radius:var(--r2);background:var(--ink2);align-items:end}
 .mainv-t{align-self:center}.mainv-t h3{font-size:44px;line-height:1;margin-bottom:10px}
-figcaption b{display:block;font:700 22px/1.2 var(--valve);color:var(--lime)}.mainv figure{display:grid;gap:12px}
+figcaption b{display:block;font:700 22px/1.2 var(--valve);color:var(--lime)}.mainv figure{display:grid;gap:12px}.mainv svg{overflow:visible}
 .spots{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}.spots li{--th:150px;display:grid;grid-template-columns:var(--th) minmax(0,1fr);gap:16px;align-items:center;font-weight:700;line-height:1.3}
 [dir=rtl] .spots li{grid-template-columns:minmax(0,1fr) var(--th)}[dir=rtl] .spots li svg{order:1}
 .lever g,.spin g{animation:lever 5s ease-in-out infinite}.spin .art{animation:none}

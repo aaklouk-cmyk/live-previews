@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -59,7 +60,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
     var t=[M.note[sp][age==='young'?1:0]];if(age==='young'&&sp==='dog')t.unshift(M.note.dog[0]);if(age==='old')t.push(M.noteOld);t.push(sp==='dog'&&kg===2&&age!=='young'?M.noteBig:M.noteKg);
     notes.textContent='';t.forEach(function(x){var e=d.createElement('p');e.textContent=x;notes.appendChild(e)});key.hidden=!p.season}
   who.addEventListener('change',draw);draw();
-  d.getElementById('use').addEventListener('click',function(){var sp=val('y-sp'),age=val('y-age'),txt=[label('y-age').firstChild.textContent.trim(),label('y-kg').textContent].join(', '),pl=d.getElementById('planned');
+  d.getElementById('use').addEventListener('click',function(){var sp=val('y-sp'),age=val('y-age'),txt=[label('y-age').firstChild.textContent.trim(),label('y-kg').textContent].join(SITE.and),pl=d.getElementById('planned');
     ask.querySelector('[name=species][data-id='+sp+']').checked=true;ask.querySelector('[name=reason][data-id='+(age==='young'?'first':'check')+']').checked=true;hurry();bands();
     d.getElementById('plan').value=txt;pl.hidden=false;pl.lastElementChild.textContent=txt;d.getElementById('richiesta').scrollIntoView();d.getElementById('pet').focus({preventScroll:true})});
   /* a time of day can be picked only on a day when the clinic is open at that time: the cat hour on Tuesday and Thursday */

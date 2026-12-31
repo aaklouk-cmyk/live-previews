@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -48,7 +49,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   /* half hours */
   var f=$('richiesta'),box=[].slice.call(f.querySelectorAll('.slot input')),halves=$('halves');
   function sum(){var h=0,p=0;box.forEach(function(b){if(b.checked){h+=+b.dataset.h;p+=+b.dataset.price}});var t=M.dur[h]||(h*30+' '+M.min),m=p+' '+SITE.cur;
-    $('dur').textContent=t;$('sum').textContent=m;$('total').value=h?m+', '+t:'';halves.textContent='';for(var i=0;i<Math.max(4,h);i++){var n=d.createElement('i');if(i<h)n.className='f';halves.appendChild(n)}colour();return h}
+    $('dur').textContent=t;$('sum').textContent=m;$('total').value=h?m+SITE.and+t:'';halves.textContent='';for(var i=0;i<Math.max(4,h);i++){var n=d.createElement('i');if(i<h)n.className='f';halves.appendChild(n)}colour();return h}
   /* the colour goes in the message only when a nail gets polish */
   function colour(){var on=box.some(function(b){return b.checked&&b.dataset.polish!==undefined});$('sum-shade').hidden=!on;all('input[name=shade]').forEach(function(r){if(on)r.setAttribute('form','richiesta');else r.removeAttribute('form')})}
   f.addEventListener('change',function(e){if(e.target.closest('.slot')){sum();$('note').textContent=note}});
@@ -57,7 +58,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   /* only the times of day when the studio is open on the chosen day, cut to its hours */
   var day=$('day'),bands=[].slice.call(f.querySelectorAll('input[name=band]')),mins=function(s){s=s.split(':');return s[0]*60+ +s[1]};
   function times(){var H=SITE.hours[+day.options[day.selectedIndex].dataset.i]||[];bands.forEach(function(r){var b=r.dataset.h.split('-'),best=null;H.forEach(function(s){var a=mins(s[0])>mins(b[0])?s[0]:b[0],z=mins(s[1])<mins(b[1])?s[1]:b[1];if(mins(z)-mins(a)>=30)best=a+'-'+z});
-    r.closest('label').hidden=!best;if(!best)r.checked=false;else{r.value=r.dataset.n+', '+best;r.nextElementSibling.querySelector('small').textContent=best}})}
+    r.closest('label').hidden=!best;if(!best)r.checked=false;else{r.value=r.dataset.n+SITE.and+best;r.nextElementSibling.querySelector('small').textContent=best}})}
   day.addEventListener('change',times);
   /* voucher */
   var g=$('buono');function gift(){[['g-to','g-to-o'],['g-from','g-from-o']].forEach(function(x){var o=$(x[1]);o.textContent=$(x[0]).value.trim()||o.dataset.any});var w=g.querySelector('input[name=worth]:checked');if(w)$('g-v').textContent=w.value}
@@ -65,5 +66,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   /* week drawn to scale, in half hours */
   var H=SITE.hours,half=function(s){s=s.split(':');return s[0]*2+s[1]/30},a=99,z=0;H.forEach(function(x){x.forEach(function(s){a=Math.min(a,half(s[0]));z=Math.max(z,half(s[1]))})});
   if(z>a){var ol=$('days');ol.style.setProperty('--rows',z-a);ol.classList.add('drawn');all('#days li').forEach(function(li,i){if(!H[i].length)return;var b=li.querySelector('.day-b');b.textContent='';H[i].forEach(function(s){var e=d.createElement('b'),x=d.createElement('span'),y=d.createElement('span');e.className='ltr';var span=(half(s[0])-a+1)+' / '+(half(s[1])-a+1);e.style.gridRow=span;e.style.setProperty('--c',span);x.textContent=s[0];y.textContent=s[1];e.appendChild(x);e.appendChild(y);b.appendChild(e)})})}
+  /* the phone bar waits while the hero, the scene or the request is on screen */
+  var bar=$('bar'),seen=new Set();if('IntersectionObserver' in window){var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting)seen.add(x.target);else seen.delete(x.target)});bar.toggleAttribute('data-off',seen.size>0)},{rootMargin:'-12% 0px -12% 0px'});all('.hero,.scene,.ask').forEach(function(x){io.observe(x)})}
   sync();addEventListener('pageshow',function(e){if(e.persisted)sync()});
 })();

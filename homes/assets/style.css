@@ -66,6 +66,7 @@ fieldset{min-width:0}legend{font-weight:700;font-size:17px;padding:0;margin-bott
 :is(.seg,.chips) input:focus-visible+span{outline:3px solid var(--night);outline-offset:3px;box-shadow:0 0 0 3px var(--white)}
 /* header */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(8px,1.4vw,22px);height:var(--bar);padding:0 6px 0 10px;margin:0;background:var(--n2);color:var(--white)}
+.top::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--g)*-1);background:var(--n2)}
 [dir=rtl] .top{padding:0 10px 0 6px}
 .logo{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700;letter-spacing:-.04em;text-decoration:none;min-height:44px}
 .mark{width:36px;height:36px;flex:none}.mk-w,.mk-v{fill:none;stroke:var(--mk,var(--white));stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mk-v{stroke:var(--n2);stroke-width:3.5}.mk-l{fill:var(--sprout)}

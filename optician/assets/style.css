@@ -120,25 +120,26 @@ h3{font-size:1.3rem;line-height:1.22;font-weight:750}
 [data-scroll] .optic{position:absolute;inset:0;width:auto;height:auto;align-self:stretch}
 [data-scroll] :is(.world,.tester,.lens,.see-1,.see-2){display:block}
 [data-scroll] .exam-stage h2,[data-scroll] .steps{position:absolute;inset-inline-start:max(var(--pad),calc(50vw - 720px));width:min(34vw,34rem)}
-[data-scroll] .exam-stage h2{--t:clamp(2.2rem,min(4.6vw,9svh),4.6rem);top:calc(84px + 5svh)}
+[data-scroll] .exam-stage h2{z-index:3;--t:clamp(2.2rem,min(4.6vw,9svh),4.6rem);top:calc(84px + 5svh)}
 [data-scroll] .steps{display:block;bottom:9svh;height:44svh}
 [data-scroll] .step{position:absolute;inset-inline:0;bottom:0;border-radius:var(--r)}
 [data-scroll] .step h3{font-size:clamp(1.5rem,min(2.6vw,5.4svh),2.7rem);line-height:1.1;margin:.2em 0 .35em}[dir=rtl] [data-scroll] .step h3{line-height:1.25}
+[dir=rtl] .lens-1{--l1:-230%}
 .tester{animation-name:trial}.see-1{animation-name:see1}.see-2{animation-name:see2}.see-3{animation-name:see3}.lens-1{animation-name:lens1}.lens-2{animation-name:lens2}.lens-3{animation-name:lens3}.chosen{animation-name:chosen}
 .s1{animation-name:s1}.s2{animation-name:s2}.s3{animation-name:s3}.s4{animation-name:s4}.s5{animation-name:s5}
 @keyframes trial{0%,3%{transform:translateY(-140%)}14%,80%{transform:none}89%,100%{transform:translateY(-150%)}}
 @keyframes see1{0%,26.500%{opacity:0}28.500%,100%{opacity:1}}
 @keyframes see2{0%,45.500%{opacity:0}47.500%,100%{opacity:1}}
 @keyframes see3{0%,64.500%{opacity:0}66.500%,100%{opacity:1}}
-@keyframes lens1{0%,18%{transform:translate(400%,-60%) rotate(80deg)}27%,80%{transform:translate(0,0) rotate(-42deg)}89%,100%{transform:translate(0,-210%) rotate(-42deg)}}
+@keyframes lens1{0%,18%{transform:translate(var(--l1,400%),-60%) rotate(80deg)}27%,80%{transform:translate(0,0) rotate(-42deg)}89%,100%{transform:translate(0,-210%) rotate(-42deg)}}
 @keyframes lens2{0%,37%{transform:translate(-30%,-230%) rotate(-80deg)}46%,80%{transform:translate(0,0) rotate(42deg)}89%,100%{transform:translate(0,-210%) rotate(42deg)}}
 @keyframes lens3{0%,56%{transform:translate(30%,-230%) rotate(var(--r3,0deg))}65%,80%{transform:translate(0,0) rotate(var(--r3,0deg))}89%,100%{transform:translate(0,-210%) rotate(var(--r3,0deg))}}
 @keyframes chosen{0%,85%{opacity:0;transform:scale(1.18)}91%,100%{opacity:1;transform:none}}
-@keyframes s1{0%,16%{opacity:1;transform:none}18.500%,100%{opacity:0;transform:translateY(-24px)}}
-@keyframes s2{0%,18.500%{opacity:0;transform:translateY(24px)}21%,35%{opacity:1;transform:none}37.500%,100%{opacity:0;transform:translateY(-24px)}}
-@keyframes s3{0%,37.500%{opacity:0;transform:translateY(24px)}40%,54%{opacity:1;transform:none}56.500%,100%{opacity:0;transform:translateY(-24px)}}
-@keyframes s4{0%,56.500%{opacity:0;transform:translateY(24px)}59%,78%{opacity:1;transform:none}80.500%,100%{opacity:0;transform:translateY(-24px)}}
-@keyframes s5{0%,83%{opacity:0;transform:translateY(24px)}87%,100%{opacity:1;transform:none}}
+@keyframes s1{0%,16.5%{opacity:1;transform:none}18.500%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes s2{0%,17%{opacity:0;transform:translateY(16px)}19.5%,35.5%{opacity:1;transform:none}37.5%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes s3{0%,36%{opacity:0;transform:translateY(16px)}38.5%,54.5%{opacity:1;transform:none}56.5%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes s4{0%,55%{opacity:0;transform:translateY(16px)}57.5%,78.5%{opacity:1;transform:none}80.5%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes s5{0%,80%{opacity:0;transform:translateY(16px)}83.5%,100%{opacity:1;transform:none}}
 /* the check: price, what to bring, the law */
 .check{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr;gap:var(--gap);max-width:1640px;margin:calc(var(--R)*-1) auto 0;padding-top:0}
 .check>div{border-radius:var(--R);padding:clamp(28px,3.4vw,54px) clamp(22px,3vw,48px);background:var(--cyan)}

@@ -353,7 +353,7 @@ address{margin:20px 0;font-style:normal;font-size:21px;line-height:1.35}address 
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:block;margin-bottom:20px}
 .field input,.field select{width:100%;min-height:54px;padding:0 16px;border:2.5px solid #6B7086;border-radius:14px;background:var(--white);appearance:none;-webkit-appearance:none}
-.field select{background:conic-gradient(from 135deg at 50% 100%,var(--wine) 90deg,transparent 0) calc(100% - 18px) 50%/16px 9px no-repeat,var(--white);transform:none}
+.field select{background:conic-gradient(from -45deg at 50% 100%,var(--wine) 90deg,transparent 0) calc(100% - 18px) 50%/16px 9px no-repeat,var(--white);transform:none}
 [dir=rtl] .field select{background-position:18px 50%,0 0}
 .form .btn{width:100%}.note{margin-top:14px;font-size:16px;color:var(--grey)}
 

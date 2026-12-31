@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -40,7 +41,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
 /* pizzeria: filter, order, table plan, one pizza up close */
 (function(){
   var d=document,M=SITE.msg,sep=SITE.lang==='ar'?'، ':', ',$=function(i){return d.getElementById(i)},all=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
-  function money(n){var s=n.toFixed(2);return M.money.before+s.replace('.',M.money.sep)+M.money.after}
+  function money(n){var s=M.money.whole&&n%1===0?String(n):n.toFixed(2);return M.money.before+s.replace('.',M.money.sep)+M.money.after}
   all('[data-p]').forEach(function(e){e.textContent=money(+String(e.dataset.p).replace(',','.'))});
   /* the menu */
   var pies=all('.pz').map(function(li){return{li:li,id:li.dataset.id,price:+li.dataset.price,a:li.dataset.a.trim().split(/\s+/),k:li.dataset.k.trim().split(/\s+/),n:li.querySelector('h3').textContent,q:0}});

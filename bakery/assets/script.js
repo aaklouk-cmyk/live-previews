@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -44,7 +45,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   function min(s){s=s.split(':');return s[0]*60+ +s[1]}
   function pair(s){return words(s).map(function(x){return x.split(':').map(Number)})}
   function last(list,n){return list.filter(function(x){return n>=x[0]}).pop()[1]}
-  function money(v,cents){return M.money[0]+(cents?v.toFixed(2).replace('.',M.money[1]):Math.round(v))+M.money[2]}
+  function money(v,cents){return M.money[0]+(cents&&!(M.whole&&v%1===0)?v.toFixed(2).replace('.',M.money[1]):Math.round(v))+M.money[2]}
   /* the clock on the bakery's wall, whatever the visitor's time zone: kept as a UTC date */
   var g={};new Intl.DateTimeFormat('en-GB',{timeZone:SITE.tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){g[x.type]=x.value});
   var now=new Date(Date.UTC(g.year,g.month-1,g.day,g.hour%24,g.minute)),day=function(t){return (t.getUTCDay()+6)%7},mins=now.getUTCHours()*60+now.getUTCMinutes();

@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -45,7 +46,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   var day=d.getElementById('day'),bands=[].slice.call(d.querySelectorAll('input[name=band]')),mins=function(s){s=s.split(':');return s[0]*60+ +s[1]};
   function times(){var i=day.options[day.selectedIndex].dataset.i,H=i===undefined?null:SITE.hours[+i]||[];bands.forEach(function(r){var b=r.dataset.h.split('-'),best=H?null:r.dataset.h;
     (H||[]).forEach(function(s){var a=mins(s[0])>mins(b[0])?s[0]:b[0],z=mins(s[1])<mins(b[1])?s[1]:b[1];if(mins(z)-mins(a)>=60)best=a+'-'+z});
-    r.closest('label').hidden=!best;if(!best)r.checked=false;else{r.value=r.dataset.n+', '+best;r.nextElementSibling.querySelector('small').textContent=best}})}
+    r.closest('label').hidden=!best;if(!best)r.checked=false;else{r.value=r.dataset.n+SITE.and+best;r.nextElementSibling.querySelector('small').textContent=best}})}
   day.addEventListener('change',times);times();addEventListener('pageshow',times);
   /* on a phone the answer opens below the two figures: bring it up after a tap */
   d.querySelector('.tool-grid').addEventListener('click',function(e){var l=e.target.closest('label');if(!l||innerWidth>700)return;

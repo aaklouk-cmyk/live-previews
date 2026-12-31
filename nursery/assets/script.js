@@ -1,5 +1,6 @@
 /* kit: scroll driver, open-now, menu, WhatsApp request. No library. */
 var SITE=JSON.parse(document.getElementById('site').textContent);
+SITE.and=SITE.lang==='ar'?'\u060c ':', ';
 (function(){
   var d=document,list=[].slice.call(d.querySelectorAll('[data-scrolly]')),calm=matchMedia('(prefers-reduced-motion: reduce)');
   var native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('animation-range: contain')),on=false,busy=false;
@@ -51,7 +52,7 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
     fee.textContent=g.dataset.fees.split(',')[order.indexOf(p.value)]+' '+SITE.cur;return{g:g,plan:p.parentNode.querySelector('span').textContent.replace(/\s+/g,' ').trim()}}
   tool.addEventListener('change',show);show();
   /* "ask for a visit" takes the choice along */
-  $('carry').addEventListener('click',function(){var s=show(),v=s.plan+', '+fee.textContent+' '+SITE.msg.month;$('f-age').value=s.g.dataset.name;$('f-plan').value=v;$('chosen').textContent=SITE.msg.chosen+' '+s.g.dataset.name+', '+v;$('chosen').hidden=false});
+  $('carry').addEventListener('click',function(){var s=show(),v=s.plan+SITE.and+fee.textContent+' '+SITE.msg.month;$('f-age').value=s.g.dataset.name;$('f-plan').value=v;$('chosen').textContent=SITE.msg.chosen+' '+s.g.dataset.name+SITE.and+v;$('chosen').hidden=false});
   $('f-age').addEventListener('change',function(){$('f-plan').value='';$('chosen').hidden=true});
   /* phone: the bar steps aside while the hero, which has the same button, or the pinned day fills the screen */
   var bar=d.querySelector('.bar'),day=d.querySelector('.day'),seen=[];
