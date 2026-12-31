@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قسمة | قسّم الفاتورة قبل القهوة</title>
+<meta name="description" content="جرّب التطبيق في الصفحة نفسها: اختر الشخص، اضغط على طبقه، وشاهد كم على كل واحد.">
+<meta name="theme-color" content="#FFA3CA">
+<meta property="og:title" content="قسمة | قسّم الفاتورة قبل القهوة">
+<meta property="og:description" content="جرّب التطبيق في الصفحة نفسها: اختر الشخص، اضغط على طبقه، وشاهد كم على كل واحد.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css?v=fabdf04b">
+<link rel="stylesheet" href="css/style.css?v=c717737d">
+</head>
+<body>
+<a class="skip" href="#get">إلى التنزيل</a>
+
+<!-- 1. The table and the live app / الطاولة والتطبيق -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="hero__p"><picture><source media="(max-width:759px)" srcset="img/table-m.webp"><img src="img/table.webp" width="2200" height="1300" alt="" fetchpriority="high"></picture></div>
+  <div class="wrap hero__bar"><a class="logo" href="#top">قسمة</a><a class="dl" href="#get">نزّله</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+  <h1 class="wrap"><span>من طلب البيتزا؟<small>قسمة تحسب كم على كل واحد</small></span></h1>
+  <div class="app" id="app">
+    <p class="app__h">اختر شخصًا، ثم اضغط على ما أكله</p>
+    <div class="ppl" role="group" aria-label="الأشخاص" id="people"><button type="button" data-p="n" style="--c:#FF6A3D;--t:#2B0F04" aria-pressed="true"><b aria-hidden="true">ن</b><span>نورة</span></button><button type="button" data-p="s" style="--c:#2F62F5;--t:#FFFFFF" aria-pressed="false"><b aria-hidden="true">س</b><span>سعد</span></button><button type="button" data-p="r" style="--c:#157F4E;--t:#FFFFFF" aria-pressed="false"><b aria-hidden="true">ر</b><span>ريم</span></button></div>
+    <ul class="rows"><li><button type="button" class="row" data-i="pizza" aria-pressed="true"><img src="img/pizza.webp" width="420" height="420" alt=""><span class="row__n">بيتزا<small>54 ر.س</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04">ن</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF">س</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF">ر</i></span></button></li><li><button type="button" class="row" data-i="burger" aria-pressed="false"><img src="img/burger.webp" width="420" height="420" alt=""><span class="row__n">برغر<small>38 ر.س</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04" hidden>ن</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF">س</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF" hidden>ر</i></span></button></li><li><button type="button" class="row" data-i="salad" aria-pressed="false"><img src="img/salad.webp" width="420" height="420" alt=""><span class="row__n">سلطة<small>28 ر.س</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04" hidden>ن</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF" hidden>س</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF">ر</i></span></button></li><li><button type="button" class="row" data-i="fries" aria-pressed="true"><img src="img/fries.webp" width="420" height="420" alt=""><span class="row__n">بطاطس<small>18 ر.س</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04">ن</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF">س</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF" hidden>ر</i></span></button></li><li><button type="button" class="row" data-i="cola" aria-pressed="true"><img src="img/cola.webp" width="420" height="420" alt=""><span class="row__n">مشروب<small>12 ر.س</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04">ن</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF" hidden>س</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF" hidden>ر</i></span></button></li></ul>
+    <p class="bill" id="bill" role="status">الفاتورة 150 ر.س، ومعها رسوم خدمة 10%</p>
+    <p class="owe" role="status" id="owe" style="--c:#FF6A3D;--t:#2B0F04"><span data-who>على نورة</span><b><span data-owe>42.90</span> <small>ر.س</small></b></p>
+  </div>
+</header>
+
+<main>
+<!-- 2. The bill splits / الفاتورة تنقسم -->
+<section class="split" aria-labelledby="s-h">
+  <div class="wrap"><h2 id="s-h">كل واحد تصله ورقته</h2><p class="lead">هذه أرقام طاولتك فوق. غيّرها وراقبها.</p>
+  <ul class="slips"><li class="slip" data-s="n" style="--c:#FF6A3D;--t:#2B0F04"><h3>نورة</h3><ul><li><img src="img/pizza.webp" width="420" height="420" alt=""><span>بيتزا</span><span>18</span></li><li><img src="img/fries.webp" width="420" height="420" alt=""><span>بطاطس</span><span>9</span></li><li><img src="img/cola.webp" width="420" height="420" alt=""><span>مشروب</span><span>12</span></li><li><span>رسوم خدمة</span><span>3.90</span></li></ul><p><b>42.90</b> ر.س</p></li><li class="slip" data-s="s" style="--c:#2F62F5;--t:#FFFFFF"><h3>سعد</h3><ul><li><img src="img/pizza.webp" width="420" height="420" alt=""><span>بيتزا</span><span>18</span></li><li><img src="img/burger.webp" width="420" height="420" alt=""><span>برغر</span><span>38</span></li><li><img src="img/fries.webp" width="420" height="420" alt=""><span>بطاطس</span><span>9</span></li><li><span>رسوم خدمة</span><span>6.50</span></li></ul><p><b>71.50</b> ر.س</p></li><li class="slip" data-s="r" style="--c:#157F4E;--t:#FFFFFF"><h3>ريم</h3><ul><li><img src="img/pizza.webp" width="420" height="420" alt=""><span>بيتزا</span><span>18</span></li><li><img src="img/salad.webp" width="420" height="420" alt=""><span>سلطة</span><span>28</span></li><li><span>رسوم خدمة</span><span>4.60</span></li></ul><p><b>50.60</b> ر.س</p></li></ul></div>
+</section>
+
+<!-- 3. How the bill gets in / كيف تدخل الفاتورة -->
+<section class="scan" aria-labelledby="c-h"><div class="scan__p"><img src="img/table-m.webp" width="1200" height="1600" loading="lazy" alt="طاولة عليها بيتزا وبرغر ومشروب"><p class="paper" aria-hidden="true"><b>الفاتورة</b><span>بيتزا<i>54</i></span><span>برغر<i>38</i></span><span>سلطة<i>28</i></span><span>بطاطس<i>18</i></span><span>مشروب<i>12</i></span></p></div>
+  <div class="scan__t"><h2 id="c-h">صوّر الورقة، والباقي علينا</h2><p>يقرأ التطبيق الأطباق والأسعار من الصورة. راجعها، ثم أرسل الرابط لمن معك على الطاولة.</p></div>
+</section>
+
+<!-- 4. Plans / الباقات -->
+<section class="wrap plan" aria-labelledby="p-h">
+  <h2 id="p-h">مجاني لأغلب الناس</h2>
+  <div class="plan__g"><div class="plan__a"><h3>ثلاث فواتير في الشهر</h3><p class="n">0 <small>ر.س</small></p><p>كل المزايا، ومن دون إعلانات.</p></div>
+  <div class="plan__b"><h3>فواتير بلا حدود</h3><p class="n">9 <small>ر.س في الشهر</small></p><p>يدفعها واحد منكم وتكفي الجميع.</p></div></div>
+</section>
+
+<!-- 5. Download / التنزيل -->
+<section class="get" id="get" aria-labelledby="g-h" data-hide-bar>
+  <h2 id="g-h">الفاتورة القادمة عليك؟</h2>
+  <div class="get__b"><a class="btn" data-app="ios" href="#">نزّله للآيفون</a><a class="btn btn--w" data-app="android" href="#">نزّله للأندرويد</a></div>
+  <p>لا يطلب رقمك ولا حسابك البنكي. الأصدقاء يفتحون ورقتهم من رابط، دون تنزيل.</p>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">قسمة</b><p>رابط الخصوصية وبريد الدعم يُكتبان هنا</p></footer>
+<div class="bar"><a class="btn" href="#get">نزّل قسمة</a></div>
+
+<script src="js/config.js?v=b501bced"></script>
+<script src="js/base.js?v=803d9750"></script>
+<script src="js/app.js?v=a86b411f"></script>
+</body>
+</html>

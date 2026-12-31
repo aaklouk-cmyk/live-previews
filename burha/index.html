@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بُرهة | عطر يتغيّر مع الساعة</title>
+<meta name="description" content="حرّك الساعة لترى رائحة العطر عند الرشة، وبعد ساعة، وبعد ست ساعات، ثم اطلب عيّنة أو زجاجة.">
+<meta name="theme-color" content="#FFD62B">
+<meta property="og:title" content="بُرهة | عطر يتغيّر مع الساعة">
+<meta property="og:description" content="حرّك الساعة لترى رائحة العطر عند الرشة، وبعد ساعة، وبعد ست ساعات، ثم اطلب عيّنة أو زجاجة.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gulzar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css?v=fabdf04b">
+<link rel="stylesheet" href="css/style.css?v=e28b41f8">
+</head>
+<body>
+<a class="skip" href="#order">إلى الطلب</a>
+
+<!-- 1. The clock changes the scene / الساعة تغيّر المشهد -->
+<header class="hero" id="top" data-hide-bar data-stage="t0">
+  <div class="ph" aria-hidden="true"><img class="on" data-p="t0" src="img/t0.webp" width="2000" height="1300" alt="" fetchpriority=high><img class="" data-p="t1" src="img/t1.webp" width="2000" height="1300" alt=""><img class="" data-p="t6" src="img/t6.webp" width="2000" height="1300" alt=""></div>
+  <div class="wrap hero__bar"><a class="logo" href="#top">بُرهة</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+  <div class="wrap hero__t"><h1>عطر له ثلاث روائح</h1></div>
+  <div class="wrap hero__b">
+    <div class="clock"><p class="when" id="when">عند الرشة</p><div class="note" role="status"><p data-n="t0">برغموت، أوراق ليمون، فلفل وردي</p><p data-n="t1" hidden>ورد طائفي، زعفران</p><p data-n="t6" hidden>عود، عنبر</p></div><label class="sr" for="hour">كم ساعة بعد الرشة؟</label><input id="hour" type="range" min="0" max="12" step="1" value="0"><div class="tabs" role="group" aria-label="مراحل العطر"><button type="button" data-t="t0" data-h="0" aria-pressed="true">أول رشة</button><button type="button" data-t="t1" data-h="1" aria-pressed="false">بعد ساعة</button><button type="button" data-t="t6" data-h="6" aria-pressed="false">بعد 6 ساعات</button></div></div>
+  </div>
+</header>
+
+<main>
+<!-- 2. How long each note stays / كم تبقى كل نوتة -->
+<section class="wrap long" aria-labelledby="l-h">
+  <h2 id="l-h">يبقى 12 ساعة</h2>
+  <p class="lead">على الجلد، برشّتين. على الشماغ والعباية أطول.</p>
+  <div class="chart" id="chart" data-now="عند الرشة"><ol class="bars"><li class=short style="--c:#F6E04A;--t:#2A2400;--a:0.000%;--w:16.667%"><span><b>برغموت</b></span></li><li class=short style="--c:#FF9FB4;--t:#3A0A18;--a:0.000%;--w:25.000%"><span><b>فلفل وردي</b></span></li><li style="--c:#D81E56;--t:#FFFFFF;--a:8.333%;--w:50.000%"><span><b>ورد طائفي</b></span></li><li style="--c:#FF8A2A;--t:#3A1500;--a:8.333%;--w:41.667%"><span><b>زعفران</b></span></li><li style="--c:#A84E10;--t:#FFFFFF;--a:33.333%;--w:66.667%"><span><b>عنبر</b></span></li><li style="--c:#431310;--t:#FFFFFF;--a:41.667%;--w:58.333%"><span><b>عود</b></span></li></ol><p class="axis" aria-hidden="true"><span style="--p:0%">الرشة</span><span style="--p:25%">3</span><span style="--p:50%">6</span><span style="--p:75%">9</span><span>12 ساعة</span></p></div>
+</section>
+
+<!-- 3. Smell it first / شمّه أولًا -->
+<section class="try" aria-labelledby="t-h">
+  <div class="try__p"><img src="img/open.webp" width="1700" height="1150" loading="lazy" alt="علبة فيها زجاجة العطر، وبجانبها عيّنة صغيرة منفصلة"></div>
+  <div class="try__t"><h2 id="t-h">افتح الصغيرة أولًا</h2>
+  <p>مع كل زجاجة عيّنة 2 مل. جرّبها يومًا كاملًا. إن لم تعجبك، أرجع الزجاجة مغلقة خلال أسبوع.</p></div>
+</section>
+
+<!-- 4. The order / الطلب -->
+<section class="wrap order" id="order" aria-labelledby="o-h">
+  <form data-order="أريد عطر بُرهة" data-hide-bar>
+    <h2 id="o-h">أي حجم؟</h2>
+    <div class="sizes" role="radiogroup" aria-labelledby="o-h"><label><input type="radio" name="size" value="عيّنة 2 مل" data-s="sample" data-label="الحجم"><span><img class="vial" src="img/s-sample.webp" width="640" height="640" loading="lazy" alt=""><b>عيّنة</b><small>2 مل</small><em><span data-v="sample">25</span> ر.س</em></span></label><label><input type="radio" name="size" value="50 مل" data-s="50" data-label="الحجم" checked><span><img class="vial" src="img/s-50.webp" width="640" height="640" loading="lazy" alt=""><b>50 مل</b><small>نحو 500 رشة</small><em><span data-v="50">290</span> ر.س</em></span></label><label><input type="radio" name="size" value="100 مل" data-s="100" data-label="الحجم"><span><img class="vial" src="img/s-100.webp" width="640" height="640" loading="lazy" alt=""><b>100 مل</b><small>نحو 1,000 رشة</small><em><span data-v="100">420</span> ر.س</em></span></label></div>
+    <input type="hidden" name="total" id="f-t" value="290 ر.س" data-label="السعر">
+    <p class="gift"><label><input type="checkbox" name="gift" value="نعم" data-label="تغليف هدية"><span>هدية؟ نغلّفها ونخفي السعر</span></label></p>
+    <div class="fields"><div class="field"><label for="name">اسمك</label><input id="name" name="name" type="text" autocomplete="name" required data-label="الاسم" data-err="اكتب اسمك"></div>
+    <div class="field"><label for="city">مدينتك</label><input id="city" name="city" type="text" autocomplete="address-level2" required data-label="المدينة" data-err="اكتب المدينة"></div>
+    <button class="btn" type="submit">اطلبه،&nbsp;<span data-price>290</span> ر.س</button></div>
+    <p class="ship">التوصيل خلال يومين داخل المدن الكبرى، مجاني مع الزجاجة.</p>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">بُرهة</b><p>السجل التجاري والرقم الضريبي يُكتبان هنا</p></footer>
+<div class="bar"><a class="btn" href="#order">اطلبه،&nbsp;<span data-price>290</span> ر.س</a></div>
+
+<script src="js/config.js?v=d6719a7f"></script>
+<script src="js/base.js?v=803d9750"></script>
+<script src="js/app.js?v=8e765fc3"></script>
+</body>
+</html>

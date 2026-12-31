@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qisma | Split the bill before coffee</title>
+<meta name="description" content="Try the app on the page itself: pick a person, tap what they ate and see what each one owes.">
+<meta name="theme-color" content="#FFA3CA">
+<meta property="og:title" content="Qisma | Split the bill before coffee">
+<meta property="og:description" content="Try the app on the page itself: pick a person, tap what they ate and see what each one owes.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css?v=fabdf04b">
+<link rel="stylesheet" href="css/style.css?v=c717737d">
+</head>
+<body>
+<a class="skip" href="#get">Skip to download</a>
+
+<!-- 1. The table and the live app / الطاولة والتطبيق -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="hero__p"><picture><source media="(max-width:759px)" srcset="img/table-m.webp"><img src="img/table.webp" width="2200" height="1300" alt="" fetchpriority="high"></picture></div>
+  <div class="wrap hero__bar"><a class="logo" href="#top">Qisma</a><a class="dl" href="#get">Get it</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <h1 class="wrap"><span>Who had the pizza?<small>Qisma works out what each of you owes</small></span></h1>
+  <div class="app" id="app">
+    <p class="app__h">Pick a person, then tap what they ate</p>
+    <div class="ppl" role="group" aria-label="People" id="people"><button type="button" data-p="n" style="--c:#FF6A3D;--t:#2B0F04" aria-pressed="true"><b aria-hidden="true">N</b><span>Noura</span></button><button type="button" data-p="s" style="--c:#2F62F5;--t:#FFFFFF" aria-pressed="false"><b aria-hidden="true">S</b><span>Saad</span></button><button type="button" data-p="r" style="--c:#157F4E;--t:#FFFFFF" aria-pressed="false"><b aria-hidden="true">R</b><span>Reem</span></button></div>
+    <ul class="rows"><li><button type="button" class="row" data-i="pizza" aria-pressed="true"><img src="img/pizza.webp" width="420" height="420" alt=""><span class="row__n">Pizza<small>54 SAR</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04">N</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF">S</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF">R</i></span></button></li><li><button type="button" class="row" data-i="burger" aria-pressed="false"><img src="img/burger.webp" width="420" height="420" alt=""><span class="row__n">Burger<small>38 SAR</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04" hidden>N</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF">S</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF" hidden>R</i></span></button></li><li><button type="button" class="row" data-i="salad" aria-pressed="false"><img src="img/salad.webp" width="420" height="420" alt=""><span class="row__n">Salad<small>28 SAR</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04" hidden>N</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF" hidden>S</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF">R</i></span></button></li><li><button type="button" class="row" data-i="fries" aria-pressed="true"><img src="img/fries.webp" width="420" height="420" alt=""><span class="row__n">Fries<small>18 SAR</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04">N</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF">S</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF" hidden>R</i></span></button></li><li><button type="button" class="row" data-i="cola" aria-pressed="true"><img src="img/cola.webp" width="420" height="420" alt=""><span class="row__n">Drink<small>12 SAR</small></span><span class="row__d"><i data-d="n" style="--c:#FF6A3D;--t:#2B0F04">N</i><i data-d="s" style="--c:#2F62F5;--t:#FFFFFF" hidden>S</i><i data-d="r" style="--c:#157F4E;--t:#FFFFFF" hidden>R</i></span></button></li></ul>
+    <p class="bill" id="bill" role="status">Bill 150 SAR, plus a 10% tip</p>
+    <p class="owe" role="status" id="owe" style="--c:#FF6A3D;--t:#2B0F04"><span data-who>Noura owes</span><b><span data-owe>42.90</span> <small>SAR</small></b></p>
+  </div>
+</header>
+
+<main>
+<!-- 2. The bill splits / الفاتورة تنقسم -->
+<section class="split" aria-labelledby="s-h">
+  <div class="wrap"><h2 id="s-h">Everyone gets their own slip</h2><p class="lead">These are the numbers from your table above. Change them and watch.</p>
+  <ul class="slips"><li class="slip" data-s="n" style="--c:#FF6A3D;--t:#2B0F04"><h3>Noura</h3><ul><li><img src="img/pizza.webp" width="420" height="420" alt=""><span>Pizza</span><span>18</span></li><li><img src="img/fries.webp" width="420" height="420" alt=""><span>Fries</span><span>9</span></li><li><img src="img/cola.webp" width="420" height="420" alt=""><span>Drink</span><span>12</span></li><li><span>Tip</span><span>3.90</span></li></ul><p><b>42.90</b> SAR</p></li><li class="slip" data-s="s" style="--c:#2F62F5;--t:#FFFFFF"><h3>Saad</h3><ul><li><img src="img/pizza.webp" width="420" height="420" alt=""><span>Pizza</span><span>18</span></li><li><img src="img/burger.webp" width="420" height="420" alt=""><span>Burger</span><span>38</span></li><li><img src="img/fries.webp" width="420" height="420" alt=""><span>Fries</span><span>9</span></li><li><span>Tip</span><span>6.50</span></li></ul><p><b>71.50</b> SAR</p></li><li class="slip" data-s="r" style="--c:#157F4E;--t:#FFFFFF"><h3>Reem</h3><ul><li><img src="img/pizza.webp" width="420" height="420" alt=""><span>Pizza</span><span>18</span></li><li><img src="img/salad.webp" width="420" height="420" alt=""><span>Salad</span><span>28</span></li><li><span>Tip</span><span>4.60</span></li></ul><p><b>50.60</b> SAR</p></li></ul></div>
+</section>
+
+<!-- 3. How the bill gets in / كيف تدخل الفاتورة -->
+<section class="scan" aria-labelledby="c-h"><div class="scan__p"><img src="img/table-m.webp" width="1200" height="1600" loading="lazy" alt="A table with pizza, a burger and a drink"><p class="paper" aria-hidden="true"><b>Bill</b><span>Pizza<i>54</i></span><span>Burger<i>38</i></span><span>Salad<i>28</i></span><span>Fries<i>18</i></span><span>Drink<i>12</i></span></p></div>
+  <div class="scan__t"><h2 id="c-h">Snap the bill, we do the rest</h2><p>The app reads the dishes and prices from your photo. Check them, then send the link round the table.</p></div>
+</section>
+
+<!-- 4. Plans / الباقات -->
+<section class="wrap plan" aria-labelledby="p-h">
+  <h2 id="p-h">Free for most people</h2>
+  <div class="plan__g"><div class="plan__a"><h3>Three bills a month</h3><p class="n">0 <small>SAR</small></p><p>Every feature, and no ads.</p></div>
+  <div class="plan__b"><h3>Unlimited bills</h3><p class="n">9 <small>SAR a month</small></p><p>One friend pays and it covers the group.</p></div></div>
+</section>
+
+<!-- 5. Download / التنزيل -->
+<section class="get" id="get" aria-labelledby="g-h" data-hide-bar>
+  <h2 id="g-h">Is the next bill on you?</h2>
+  <div class="get__b"><a class="btn" data-app="ios" href="#">Get it for iPhone</a><a class="btn btn--w" data-app="android" href="#">Get it for Android</a></div>
+  <p>It never asks for your number or your bank. Friends open their slip from a link, with nothing to install.</p>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">Qisma</b><p>Privacy link and support email go here</p></footer>
+<div class="bar"><a class="btn" href="#get">Get Qisma</a></div>
+
+<script src="js/config.js?v=b501bced"></script>
+<script src="js/base.js?v=803d9750"></script>
+<script src="js/app.js?v=a86b411f"></script>
+</body>
+</html>
