@@ -23,6 +23,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 [data-scroll] [data-k]{animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both}
 [data-scroll=native] [data-k]{animation-timeline:--s;animation-range:contain 0% contain 100%}
 [data-scroll=js] [data-k]{animation-play-state:paused;animation-delay:calc(var(--p,0) * -1s)}
+label:has(>input:disabled){opacity:.45}
 
 /* fonts */
 @font-face{font-family:Kufi;src:url(fonts/reem-kufi-arabic-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}

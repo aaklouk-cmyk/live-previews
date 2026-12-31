@@ -23,6 +23,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 [data-scroll] [data-k]{animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both}
 [data-scroll=native] [data-k]{animation-timeline:--s;animation-range:contain 0% contain 100%}
 [data-scroll=js] [data-k]{animation-play-state:paused;animation-delay:calc(var(--p,0) * -1s)}
+label:has(>input:disabled){opacity:.45}
 
 /* fonts */
 @font-face{font-family:Title;src:url(fonts/newsreader-title-latin.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2010-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
