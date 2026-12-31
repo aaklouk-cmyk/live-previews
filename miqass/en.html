@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miqass | Book your chair</title>
+<meta name="description" content="Pick the barber by his chair, choose what you want and the hour, and send the booking on WhatsApp.">
+<meta name="theme-color" content="#14352B">
+<meta property="og:title" content="Miqass | Book your chair">
+<meta property="og:description" content="Pick the barber by his chair, choose what you want and the hour, and send the booking on WhatsApp.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to services</a>
+<form data-order="I would like to book" id="book">
+
+<!-- 1. The chairs / الكراسي -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">Miqass</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <h1 class="wrap">Pick your chair</h1>
+  <fieldset class="shop"><legend class="sr">Barber</legend>
+    <picture><source media="(min-width:760px)" srcset="img/shop.webp" width="2000" height="1000"><img src="img/shop-m.webp" width="1100" height="1100" alt="A barbershop with a green wall and three chairs: red, ivory and amber" fetchpriority="high"></picture>
+    <span class="glow" id="glow" aria-hidden="true"></span>
+    <label class="chair" style="--x:17%"><input type="radio" name="barber" value="salem" checked><span>Salem</span></label><label class="chair" style="--x:50%"><input type="radio" name="barber" value="fahd"><span>Fahd</span></label><label class="chair" style="--x:83%"><input type="radio" name="barber" value="yasser"><span>Yasser</span></label>
+  </fieldset>
+  <p class="wrap who" role="status"><b id="w-name">Salem</b> <span id="w-for">Fades and short cuts</span> <span class="who__h" id="w-h">1 pm to 9 pm</span></p>
+  <input type="hidden" name="who" id="f-who" data-label="Barber">
+</header>
+
+<main>
+<!-- 2. The board / لوح الأسعار -->
+<section class="wrap board" id="board" aria-labelledby="s-h">
+  <h2 id="s-h">What will it be?</h2>
+  <div class="board__b"><ul><li><label><input type="checkbox" name="s_cut" value="Haircut" data-s="cut" data-label="Service" checked><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>Haircut <small><span data-min="cut">30</span> min</small></b><strong data-pr="cut">50</strong></span></label></li><li><label><input type="checkbox" name="s_beard" value="Beard and razor" data-s="beard" data-label="Service"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>Beard and razor <small><span data-min="beard">25</span> min</small></b><strong data-pr="beard">35</strong></span></label></li><li><label><input type="checkbox" name="s_kid" value="Child haircut" data-s="kid" data-label="Service"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>Child haircut <small><span data-min="kid">25</span> min</small></b><strong data-pr="kid">35</strong></span></label></li><li><label><input type="checkbox" name="s_face" value="Face clean" data-s="face" data-label="Service"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>Face clean <small><span data-min="face">30</span> min</small></b><strong data-pr="face">60</strong></span></label></li><li><label><input type="checkbox" name="s_dye" value="Beard colour" data-s="dye" data-label="Service"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>Beard colour <small><span data-min="dye">40</span> min</small></b><strong data-pr="dye">70</strong></span></label></li></ul><p>Prices in SAR</p></div>
+</section>
+
+<!-- 3. Day and hour, and the ticket / اليوم والساعة والتذكرة -->
+<section class="wrap when" id="when" aria-labelledby="w-t" data-hide-bar>
+  <div class="when__t">
+    <h2 id="w-t">When?</h2>
+    <fieldset class="days"><legend>Day</legend><div id="days"><label><input type="radio" name="d" value="1" checked><span>Today</span></label><label><input type="radio" name="d" value="2"><span>Tomorrow</span></label><label><input type="radio" name="d" value="3"><span>Friday</span></label><label><input type="radio" name="d" value="4"><span>Saturday</span></label><label><input type="radio" name="d" value="5" disabled><span>Sunday</span></label><label><input type="radio" name="d" value="6"><span>Monday</span></label></div></fieldset>
+    <fieldset class="hours"><legend>Hour (pm)</legend><div id="hours"><label><input type="radio" name="hour" value="13"><span>1</span></label><label><input type="radio" name="hour" value="14"><span>2</span></label><label><input type="radio" name="hour" value="15"><span>3</span></label><label><input type="radio" name="hour" value="16"><span>4</span></label><label><input type="radio" name="hour" value="17" checked><span>5</span></label><label><input type="radio" name="hour" value="18"><span>6</span></label><label><input type="radio" name="hour" value="19"><span>7</span></label><label><input type="radio" name="hour" value="20"><span>8</span></label></div></fieldset>
+    <p class="none" id="none" hidden>No hour fits on this day. Try another day.</p>
+    <input type="hidden" name="day" id="f-day" data-label="Day"><input type="hidden" name="time" id="f-time" data-label="Hour">
+  </div>
+  <div class="ticket">
+    <p class="ticket__w"><b id="t-who">Salem</b><span id="t-when">Today, 5 pm</span></p>
+    <ul id="t-list"><li><span>Haircut</span><span>50</span></li></ul>
+    <p class="ticket__s"><span id="t-min">30 min</span><b><span id="t-sum">50</span> <small>SAR</small></b></p>
+    <input type="hidden" name="card" id="f-card" data-label="Extra"><input type="hidden" name="sum" id="f-sum" data-label="Total">
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required data-label="Name" data-err="Write your name"></div>
+    <button class="btn" type="submit">Book on WhatsApp</button>
+    <p class="ticket__n">It is booked once we reply. Pay at the shop.</p>
+  </div>
+</section>
+
+<!-- 4. The month card / بطاقة الشهر -->
+<section class="pass" aria-labelledby="p-h">
+  <div class="pass__c"><p class="pass__n">Miqass</p><div class="holes" aria-hidden="true"><i><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><i>2</i><i>3</i><i>4</i></div><p>Four haircuts, good for 60 days</p></div>
+  <div class="pass__t"><h2 id="p-h">Four cuts for <span data-pass>175</span></h2><p>Instead of <span data-four>200</span> SAR. For you or anyone you like, and we punch it each visit.</p><button type="button" class="btn btn--l" id="add">Add the card to my booking</button></div>
+</section>
+
+<!-- 5. Tools / الأدوات -->
+<section class="tools" aria-labelledby="c-h">
+  <div class="tools__p"><img src="img/tools.webp" width="1400" height="1100" loading="lazy" alt="Scissors, an amber comb, a shaving brush and a foam bowl on green"></div>
+  <div class="tools__t"><h2 id="c-h">A new blade, in front of you</h2><p>We open the blade at the chair and throw it away after you. Scissors and combs are sterilised between customers, and towels are washed after every use.</p></div>
+</section>
+
+<!-- 6. Hours / الدوام -->
+<section class="wrap open" aria-labelledby="h-h">
+  <h2 id="h-h">1 pm to<br>midnight</h2>
+  <p>Every day, and until 3 am on Eid nights. Walk in without a booking if a chair is free.</p>
+</section>
+</main>
+</form>
+
+<footer class="foot"><div class="wrap"><b class="logo">Miqass</b><span>Write your address and map link here</span></div></footer>
+<div class="bar"><a class="btn" href="#when"><span id="b-sum">Book: Salem, 50 SAR</span></a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

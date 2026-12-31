@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقصّ | احجز كرسيك</title>
+<meta name="description" content="اختر الحلاق من كرسيه، وحدّد ما تريد والساعة، وأرسل الحجز على واتساب.">
+<meta name="theme-color" content="#14352B">
+<meta property="og:title" content="مقصّ | احجز كرسيك">
+<meta property="og:description" content="اختر الحلاق من كرسيه، وحدّد ما تريد والساعة، وأرسل الحجز على واتساب.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#board">إلى الخدمات</a>
+<form data-order="أريد حجز موعد" id="book">
+
+<!-- 1. The chairs / الكراسي -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">مقصّ</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+  <h1 class="wrap">اختر كرسيك</h1>
+  <fieldset class="shop"><legend class="sr">الحلاق</legend>
+    <picture><source media="(min-width:760px)" srcset="img/shop.webp" width="2000" height="1000"><img src="img/shop-m.webp" width="1100" height="1100" alt="محل حلاقة بجدار أخضر وثلاثة كراسي: أحمر وعاجي وعسلي" fetchpriority="high"></picture>
+    <span class="glow" id="glow" aria-hidden="true"></span>
+    <label class="chair" style="--x:17%"><input type="radio" name="barber" value="salem" checked><span>سالم</span></label><label class="chair" style="--x:50%"><input type="radio" name="barber" value="fahd"><span>فهد</span></label><label class="chair" style="--x:83%"><input type="radio" name="barber" value="yasser"><span>ياسر</span></label>
+  </fieldset>
+  <p class="wrap who" role="status"><b id="w-name">سالم</b> <span id="w-for">التدريج والقصّات القصيرة</span> <span class="who__h" id="w-h">من 1 ظهرًا إلى 9 مساءً</span></p>
+  <input type="hidden" name="who" id="f-who" data-label="الحلاق">
+</header>
+
+<main>
+<!-- 2. The board / لوح الأسعار -->
+<section class="wrap board" id="board" aria-labelledby="s-h">
+  <h2 id="s-h">ماذا نعمل لك؟</h2>
+  <div class="board__b"><ul><li><label><input type="checkbox" name="s_cut" value="قص شعر" data-s="cut" data-label="الخدمة" checked><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>قص شعر <small><span data-min="cut">30</span> دقيقة</small></b><strong data-pr="cut">50</strong></span></label></li><li><label><input type="checkbox" name="s_beard" value="لحية وموس" data-s="beard" data-label="الخدمة"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>لحية وموس <small><span data-min="beard">25</span> دقيقة</small></b><strong data-pr="beard">35</strong></span></label></li><li><label><input type="checkbox" name="s_kid" value="قص للأطفال" data-s="kid" data-label="الخدمة"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>قص للأطفال <small><span data-min="kid">25</span> دقيقة</small></b><strong data-pr="kid">35</strong></span></label></li><li><label><input type="checkbox" name="s_face" value="تنظيف بشرة" data-s="face" data-label="الخدمة"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>تنظيف بشرة <small><span data-min="face">30</span> دقيقة</small></b><strong data-pr="face">60</strong></span></label></li><li><label><input type="checkbox" name="s_dye" value="صبغة لحية" data-s="dye" data-label="الخدمة"><span class="row"><i class="tick"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><b>صبغة لحية <small><span data-min="dye">40</span> دقيقة</small></b><strong data-pr="dye">70</strong></span></label></li></ul><p>الأسعار بالريال السعودي</p></div>
+</section>
+
+<!-- 3. Day and hour, and the ticket / اليوم والساعة والتذكرة -->
+<section class="wrap when" id="when" aria-labelledby="w-t" data-hide-bar>
+  <div class="when__t">
+    <h2 id="w-t">متى تجلس؟</h2>
+    <fieldset class="days"><legend>اليوم</legend><div id="days"><label><input type="radio" name="d" value="1" checked><span>اليوم</span></label><label><input type="radio" name="d" value="2"><span>غدًا</span></label><label><input type="radio" name="d" value="3"><span>الجمعة</span></label><label><input type="radio" name="d" value="4"><span>السبت</span></label><label><input type="radio" name="d" value="5" disabled><span>الأحد</span></label><label><input type="radio" name="d" value="6"><span>الإثنين</span></label></div></fieldset>
+    <fieldset class="hours"><legend>الساعة</legend><div id="hours"><label><input type="radio" name="hour" value="13"><span>1</span></label><label><input type="radio" name="hour" value="14"><span>2</span></label><label><input type="radio" name="hour" value="15"><span>3</span></label><label><input type="radio" name="hour" value="16"><span>4</span></label><label><input type="radio" name="hour" value="17" checked><span>5</span></label><label><input type="radio" name="hour" value="18"><span>6</span></label><label><input type="radio" name="hour" value="19"><span>7</span></label><label><input type="radio" name="hour" value="20"><span>8</span></label></div></fieldset>
+    <p class="none" id="none" hidden>لا توجد ساعة تكفي في هذا اليوم. جرّب يومًا آخر.</p>
+    <input type="hidden" name="day" id="f-day" data-label="اليوم"><input type="hidden" name="time" id="f-time" data-label="الساعة">
+  </div>
+  <div class="ticket">
+    <p class="ticket__w"><b id="t-who">سالم</b><span id="t-when">اليوم، 5 مساءً</span></p>
+    <ul id="t-list"><li><span>قص شعر</span><span>50</span></li></ul>
+    <p class="ticket__s"><span id="t-min">30 دقيقة</span><b><span id="t-sum">50</span> <small>ر.س</small></b></p>
+    <input type="hidden" name="card" id="f-card" data-label="إضافة"><input type="hidden" name="sum" id="f-sum" data-label="المجموع">
+    <div class="field"><label for="name">اسمك</label><input id="name" name="name" type="text" autocomplete="name" required data-label="الاسم" data-err="اكتب اسمك"></div>
+    <button class="btn" type="submit">احجز على واتساب</button>
+    <p class="ticket__n">الموعد مؤكّد حين نرد عليك. الدفع في المحل.</p>
+  </div>
+</section>
+
+<!-- 4. The month card / بطاقة الشهر -->
+<section class="pass" aria-labelledby="p-h">
+  <div class="pass__c"><p class="pass__n">مقصّ</p><div class="holes" aria-hidden="true"><i><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></i><i>2</i><i>3</i><i>4</i></div><p>أربع قصّات، صالحة 60 يومًا</p></div>
+  <div class="pass__t"><h2 id="p-h">أربع قصّات بـ <span data-pass>175</span></h2><p>بدل <span data-four>200</span> ريال. لك أو لمن تحب، ونثقبها في كل زيارة.</p><button type="button" class="btn btn--l" id="add">أضف البطاقة إلى الحجز</button></div>
+</section>
+
+<!-- 5. Tools / الأدوات -->
+<section class="tools" aria-labelledby="c-h">
+  <div class="tools__p"><img src="img/tools.webp" width="1400" height="1100" loading="lazy" alt="مقص ومشط عسلي وفرشاة حلاقة ووعاء رغوة على خلفية خضراء"></div>
+  <div class="tools__t"><h2 id="c-h">شفرة جديدة أمامك</h2><p>نفتح الشفرة عند الكرسي ونرميها بعدك. المقص والمشط يُعقّمان بين زبون وآخر، والفوطة تُغسل بعد كل استعمال.</p></div>
+</section>
+
+<!-- 6. Hours / الدوام -->
+<section class="wrap open" aria-labelledby="h-h">
+  <h2 id="h-h">من 1 ظهرًا<br>إلى 12 ليلًا</h2>
+  <p>كل الأيام، وليالي العيد حتى 3 فجرًا. الدخول بلا موعد مفتوح إذا كان الكرسي فارغًا.</p>
+</section>
+</main>
+</form>
+
+<footer class="foot"><div class="wrap"><b class="logo">مقصّ</b><span>العنوان ورابط الموقع يُكتبان هنا</span></div></footer>
+<div class="bar"><a class="btn" href="#when"><span id="b-sum">احجز: سالم، 50 ر.س</span></a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
