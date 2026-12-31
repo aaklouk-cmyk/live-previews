@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة | برنامج عمرة بالحافلة</title>
+<meta name="description" content="تتبّع رحلة العمرة على الخريطة محطة محطة، واختر الغرفة وموعد الانطلاق، واحجز على واتساب.">
+<meta name="theme-color" content="#CFEDEA">
+<meta property="og:title" content="رحلة | برنامج عمرة بالحافلة">
+<meta property="og:description" content="تتبّع رحلة العمرة على الخريطة محطة محطة، واختر الغرفة وموعد الانطلاق، واحجز على واتساب.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/reem-kufi-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#book">إلى الحجز</a>
+
+<!-- 1. The map / الخريطة -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">رحلة</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+  <div class="wrap hero__t"><h1>من مدينتك إلى الحرم</h1><p>خمس محطات في خمسة أيام، من <span data-p="4">1,150</span> ر.س للشخص.</p></div>
+  <div class="map" id="map">
+    <picture><source media="(min-width:760px)" srcset="img/map.webp" width="2000" height="1000"><img src="img/map-m.webp" width="1080" height="1700" alt="خريطة مجسّمة: طريق من مدينتك إلى الميقات ثم مكة المكرمة ثم المدينة المنورة" fetchpriority="high"></picture>
+    <span class="bus" id="bus" aria-hidden="true"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 2 7" /> <path d="M10 6h4" /> <path d="m22 7-2-1" /> <rect width="16" height="16" x="4" y="3" rx="2" /> <path d="M4 11h16" /> <path d="M8 15h.01" /> <path d="M16 15h.01" /> <path d="M6 19v2" /> <path d="M18 21v-2" /></svg></span></span>
+    <button type="button" class="stop" data-stop="0" style="--x:53.0%;--y:22.0%;--X:14.4%;--Y:57.8%" aria-pressed="false"><i>1</i><span>الانطلاق</span></button><button type="button" class="stop" data-stop="1" style="--x:37.3%;--y:33.7%;--X:28.4%;--Y:67.6%" aria-pressed="false"><i>2</i><span>الميقات</span></button><button type="button" class="stop" data-stop="2" style="--x:30.2%;--y:52.7%;--X:50.0%;--Y:66.8%" aria-pressed="true"><i>3</i><span>مكة</span></button><button type="button" class="stop" data-stop="3" style="--x:46.4%;--y:68.0%;--X:68.8%;--Y:69.8%" aria-pressed="false"><i>4</i><span>المزارات</span></button><button type="button" class="stop" data-stop="4" style="--x:32.5%;--y:83.8%;--X:83.0%;--Y:56.5%" aria-pressed="false"><i>5</i><span>المدينة</span></button>
+  </div>
+  <div class="card" id="card">
+    <button type="button" class="go" data-go="-1" aria-label="المحطة السابقة"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <ol class="plan" aria-live="polite">
+      <li data-plan="0"><b>الانطلاق</b><small>الخميس 4 عصرًا</small><p>نتجمع عند نقطة الانطلاق في مدينتك. الحقائب في الأسفل، ومقعدك برقمه، والقهوة على الطريق.</p></li>
+      <li data-plan="1"><b>الميقات</b><small>الجمعة قبل الفجر</small><p>نقف ساعة ونصف للاغتسال والإحرام والصلاة. مع المجموعة مرشد ومرشدة.</p></li>
+      <li data-plan="2" class="on"><b>مكة المكرمة</b><small>الجمعة والسبت</small><p>نؤدي العمرة معًا بعد أن ترتاحوا، ثم ليلتان في فندق يبعد عن الحرم 7 دقائق مشيًا.</p></li>
+      <li data-plan="3"><b>مزارات المدينة</b><small>الأحد بعد العصر</small><p>نصل المدينة ظهرًا، ثم نزور مسجد قباء وجبل أحد، ومعنا من يشرح المكان.</p></li>
+      <li data-plan="4"><b>المدينة المنورة</b><small>ليلة الإثنين</small><p>ليلة في فندق قريب من المسجد النبوي، ونعود بعد صلاة الظهر يوم الإثنين.</p></li>
+    </ol>
+    <button type="button" class="go" data-go="1" aria-label="المحطة التالية"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></span></button>
+  </div>
+</header>
+
+<main>
+<!-- 2. In the price, and not / في السعر وعلى حسابك -->
+<section class="wrap inc" aria-labelledby="i-h">
+  <h2 id="i-h">ما يشمله السعر</h2>
+  <div class="inc__g">
+    <div class="inc__y"><img src="img/coach.webp" width="1500" height="950" loading="lazy" alt="حافلة بيضاء وفيروزية"><h3>في السعر</h3><ul><li>الحافلة ذهابًا وعودة، بمقعد محدد</li><li>ثلاث ليال في فندقين مع الفطور</li><li>مرشد للرجال ومرشدة للنساء</li><li>مساعدة في استخراج تصريح العمرة</li></ul></div>
+    <div class="inc__n"><h3>على حسابك</h3><ul><li>الغداء والعشاء</li><li>ملابس الإحرام</li><li>عربات الحرم لمن يحتاجها</li></ul></div>
+  </div>
+</section>
+
+<!-- 3. The bag / الحقيبة -->
+<section class="bag" aria-labelledby="g-h">
+  <div class="bag__p"><img src="img/bag.webp" width="1500" height="1200" loading="lazy" alt="حقيبة سفر فيروزية وفوط بيضاء وقارورة ماء ومسبحة"></div>
+  <div class="bag__t"><h2 id="g-h">حقيبة واحدة تكفي</h2><p>حتى 20 كيلو. خذ حذاءً مريحًا، ودواءك في حقيبة اليد، وهوية سارية لكل مسافر. الأولوية في المقاعد الأمامية لكبار السن، فاذكر ذلك عند الحجز.</p></div>
+</section>
+
+<!-- 4. Booking / الحجز -->
+<section class="book" id="book" aria-labelledby="b-h">
+  <form class="wrap" data-order="أريد حجز رحلة العمرة" data-hide-bar id="send">
+    <h2 id="b-h">احجز مقاعدكم</h2>
+    <div class="book__g">
+      <div>
+        <fieldset class="rooms"><legend>الغرفة</legend><label><input type="radio" name="room" value="رباعية" data-room="4" data-label="الغرفة" checked><span><b>رباعية</b><em><span data-p="4">1,150</span> ر.س للشخص</em></span></label><label><input type="radio" name="room" value="ثلاثية" data-room="3" data-label="الغرفة"><span><b>ثلاثية</b><em><span data-p="3">1,290</span> ر.س للشخص</em></span></label><label><input type="radio" name="room" value="ثنائية" data-room="2" data-label="الغرفة"><span><b>ثنائية</b><em><span data-p="2">1,590</span> ر.س للشخص</em></span></label></fieldset>
+        <fieldset class="dates"><legend>الخميس الذي تنطلقون فيه</legend><div id="dates"><label><input type="radio" name="trip" value="2027-01-14" checked><span>14 يناير</span></label><label><input type="radio" name="trip" value="2027-01-21"><span>21 يناير</span></label><label><input type="radio" name="trip" value="2027-01-28" disabled><span>28 يناير</span></label><label><input type="radio" name="trip" value="2027-04-01"><span>1 أبريل</span></label></div><p class="hint">المشطوب اكتملت مقاعده.</p></fieldset>
+      </div>
+      <div class="ask">
+        <input type="hidden" name="date" id="f-date" data-label="الانطلاق">
+        <p class="lab" id="n-l">كم شخصًا؟</p>
+        <div class="step"><button type="button" data-step="-1" aria-label="أنقص شخصًا"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button><input id="many" name="many" type="text" inputmode="numeric" value="4" aria-labelledby="n-l" data-label="العدد"><button type="button" data-step="1" aria-label="زد شخصًا"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button></div>
+        <div class="field"><label for="city">مدينة الانطلاق</label><select id="city" name="city" data-label="من"><option>الرياض</option><option>القصيم</option><option>حائل</option></select></div>
+        <div class="field"><label for="name">اسمك</label><input id="name" name="name" type="text" autocomplete="name" required data-label="الاسم" data-err="اكتب اسمك"></div>
+        <input type="hidden" name="total" id="f-total" data-label="المجموع">
+        <p class="sum"><span>المجموع</span><b><span data-total>4,600</span> <small>ر.س</small></b></p>
+        <button class="btn" type="submit">أرسل الحجز على واتساب</button>
+        <p class="hint">نثبّت المقاعد بعد دفعة 20%، وتُرد كاملة قبل الانطلاق بأسبوع.</p>
+      </div>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">رحلة</b><p>رقم ترخيص نشاط العمرة والسجل التجاري يُكتبان هنا. الخريطة رسم توضيحي.</p></footer>
+<div class="bar"><a class="btn" href="#book">احجز مقاعدكم</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
