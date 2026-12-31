@@ -8,7 +8,7 @@ var COURSE = {
 
   // Where the buy button goes. A checkout link wins; with no link, WhatsApp is used.
   checkout: "",             // "https://..."
-  whatsapp: "966500000000",             // country code first, digits only: "966500000000"
+  whatsapp: "999000000000",             // country code first, digits only: "966500000000"
 
   // A video of the first lesson that anyone may watch (YouTube, Vimeo, your own site).
   // Fill it in and a "Watch" button appears in that section. Left empty, there is no button.

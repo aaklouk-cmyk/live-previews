@@ -9,7 +9,7 @@ window.SETTINGS = {
   orderBy: "whatsapp",
 
   /* WhatsApp number, country code first, digits only. Example: "966500000000" */
-  whatsapp: "966500000000",
+  whatsapp: "999000000000",
 
   /* Checkout or product address, used when orderBy is "link".
      A checkout page does not see what the visitor typed on this page. If your store reads notes from

@@ -4,7 +4,7 @@
 var SHOP = {
   order: {
     way: "whatsapp",            // "whatsapp" or "link"
-    whatsapp: "966500000000",               // country code first, digits only: "966500000000"
+    whatsapp: "999000000000",               // country code first, digits only: "966500000000"
     link: ""                    // used when way is "link". {size} is replaced with 4, 8 or 12
   },
 
