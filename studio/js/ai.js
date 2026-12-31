@@ -1,11 +1,9 @@
-
 (function (root) {
   'use strict';
   root.HindamAI = {
     enabled: false,
     endpoint: '',
     label: ['صورة جديدة بالذكاء الاصطناعي', 'New picture with AI'],
-    
     async make(photo, ask) {
       if (!this.enabled || !this.endpoint) throw new Error('AI step is off');
       const body = new FormData(); body.append('photo', photo, 'product.png'); body.append('ask', JSON.stringify(ask));

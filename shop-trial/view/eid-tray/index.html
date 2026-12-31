@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>كم ضيف عندك العيد؟ | سَمَر</title>
+  <meta name="description" content="صندوق ضيافة للعيد على عدد ضيوفك: صينية ودلّة وفناجين. اختر العدد وشاهد الصينية تتغيّر.">
+  <meta name="theme-color" content="#0F3B2C">
+  <meta property="og:title" content="كم ضيف عندك العيد؟ | سَمَر">
+  <meta property="og:description" content="صندوق ضيافة للعيد على عدد ضيوفك: صينية ودلّة وفناجين. اختر العدد وشاهد الصينية تتغيّر.">
+  <meta property="og:image" content="images/og.jpg">
+  <link rel="alternate" hreflang="ar" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ReemKufi-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tray.css">
+  
+</head>
+<body>
+<a class="skip" href="#content">إلى المحتوى</a>
+
+<header class="mast">
+  <a class="mast__brand" href="#content" aria-label="سمر">
+    <svg viewBox="0 -4 64 70" aria-hidden="true"><path d="M2 26A30 30 0 0 1 62 26Z" fill="#C8502C"/><path d="M14 26A18 18 0 0 1 50 26Z" fill="#FBE6BE"/><path d="M23 26A9 9 0 0 1 41 26Z" fill="#5B2114"/><path d="M2 32H62A30 30 0 0 1 2 32Z" fill="#F2A91E"/></svg>
+    <b>سمر</b>
+  </a>
+  <a class="mast__lang" href="en.html" lang="en">English</a>
+</header>
+
+<main id="content">
+
+  <!-- Hero: the tray in the photo holds exactly what the chosen box holds -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="hero__photo">
+      <img src="images/tray-8.webp" srcset="images/tray-8-800.webp 800w, images/tray-8.webp 1500w" sizes="(min-width: 900px) 50vw, 100vw" width="1500" height="1500" fetchpriority="high" alt="صينية نحاسية مدوّرة من الأعلى، على حافتها فناجين قهوة وفي وسطها صحون تمر ومعمول" data-tray>
+    </figure>
+    <div class="hero__body">
+      <h1 id="hero-title">كم ضيف عندك العيد؟</h1>
+      <fieldset class="guests">
+        <legend class="hidden">عدد الضيوف</legend>
+          <!-- js/tray.js draws these again from "sizes" in js/shop-settings.js, so change them there -->
+          <div class="guests__set">
+        <label><input type="radio" name="guests" value="4"><span><b>4</b> <small>ضيوف</small></span></label>
+        <label><input type="radio" name="guests" value="8" checked><span><b>8</b> <small>ضيوف</small></span></label>
+        <label><input type="radio" name="guests" value="12"><span><b>12</b> <small>ضيفًا</small></span></label>
+          </div>
+      </fieldset>
+      <p class="chosen" aria-live="polite"><b data-of="name">صندوق العيد</b><span data-of="summary">10 فناجين، دلّة وصينية 42 سم</span></p>
+      <div class="pay">
+        <p class="cost"><span data-of="price">345</span> <small data-of="currency">ر.س</small></p>
+        <a class="action" href="#order" data-buy>اطلب الصندوق</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is in the box -->
+  <section class="block" aria-labelledby="box-title">
+    <h2 id="box-title">ماذا في الصندوق؟</h2>
+    <p>فنجال لكل ضيف، وفنجالان زيادة لمن يأتي بلا موعد.</p>
+    <ul class="contents">
+      <li><img src="images/cups-10.webp" data-pic="cups" width="1000" height="1000" loading="lazy" decoding="async" alt="علبة مفتوحة فيها فناجين بيضاء، كل فنجال في خانته"><b data-of="cups">10 فناجين</b><span>بورسلان، كل واحد في خانته</span></li>
+      <li><img src="images/pot.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="دلّة نحاسية بنقش على البطن والغطاء"><b data-of="pot">دلّة 1 لتر</b><span>نحاس، للتقديم</span></li>
+      <li><img src="images/engraving.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="حافة صينية نحاسية عليها نقش أوراق ودوائر"><b data-of="tray">صينية 42 سم</b><span>نحاس منقوش</span></li>
+      <li><img src="images/plates-4.webp" data-pic="plates" width="1000" height="1000" loading="lazy" decoding="async" alt="صحون بيضاء في وسط الصينية، فيها تمر ومعمول"><b data-of="plates">4 صحون</b><span>للحلوى في الوسط</span></li>
+    </ul>
+    <p class="serve">القهوة والتمر والمعمول في الصور اقتراح تقديم، ولا تأتي مع الصندوق.</p>
+  </section>
+
+  <!-- How to set the table -->
+  <section class="block table" aria-labelledby="table-title">
+    <img src="images/pour.webp" width="1100" height="1430" loading="lazy" decoding="async" alt="دلّة نحاسية تصبّ القهوة في فنجال أبيض">
+    <div>
+      <h2 id="table-title">على الطاولة</h2>
+      <ol class="steps">
+        <li><b>الصحون في الوسط</b><span>يصل الجميع إلى التمر من أي جهة.</span></li>
+        <li><b>الفناجين على الحافة</b><span>فنجال أمام كل ضيف، والزيادة بجانب الدلّة.</span></li>
+        <li><b>الضيافة من اليمين</b><span>ثلث الفنجال يكفي، وأول فنجال لأكبر الجالسين.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Order: size, price and the last day. Dates come from js/shop-settings.js -->
+  <section class="panel" id="order" aria-labelledby="order-title">
+    <div>
+      <h2 id="order-title" data-of="deadline">آخر يوم للطلب 4 مارس</h2>
+      <p data-of="deadline-note">الخميس حتى 6 مساءً، ويصلك قبل العيد.</p>
+      <p class="panel__left" data-of="days-left" hidden></p>
+      <dl class="terms">
+        <div><dt>التوصيل</dt><dd>مجاني</dd></div>
+        <div><dt>الرياض</dt><dd>خلال يومين</dd></div>
+        <div><dt>باقي المدن</dt><dd>من 2 إلى 4 أيام</dd></div>
+        <div><dt>الفنجال المكسور</dt><dd>نبدّله خلال 7 أيام</dd></div>
+      </dl>
+    </div>
+    <div class="panel__buy">
+      <div class="sizes" role="group" aria-label="عدد الضيوف">
+        <button type="button" data-size="4" aria-pressed="false">4 ضيوف</button>
+        <button type="button" data-size="8" aria-pressed="true">8 ضيوف</button>
+        <button type="button" data-size="12" aria-pressed="false">12 ضيفًا</button>
+      </div>
+      <div class="pay">
+        <p class="cost"><span data-of="price">345</span> <small data-of="currency">ر.س</small></p>
+        <a class="action" href="#order" data-buy>اطلب الصندوق</a>
+      </div>
+      <p class="fine">شامل ضريبة القيمة المضافة<span data-how>، ونكمل طلبك على واتساب</span></p>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="block narrow" aria-labelledby="faq-title">
+    <h2 id="faq-title">قبل أن تطلب</h2>
+    <details open><summary>ماذا لو زاد الضيوف بعد الطلب؟<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>راسلنا قبل الشحن فنبدّل المقاس، وتدفع الفرق فقط. وفي كل صندوق فنجالان زيادة أصلًا.</p></details>
+    <details><summary>هل توضع الدلّة على النار؟<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>لا، دلّة الصندوق للتقديم. اطبخ القهوة في إبريقها ثم صبّها فيها.</p></details>
+    <details><summary>هل يصلح هدية؟<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>نعم. أعطنا عنوان المستلم، والفاتورة تصلك أنت على الجوال.</p></details>
+  </section>
+</main>
+
+<footer class="end">
+  <p><b>الاستبدال والاسترجاع خلال 7 أيام.</b> <a href="#">اقرأ السياسة كاملة</a></p>
+  <p data-ask-line hidden><a href="#" data-ask>عندك سؤال؟ راسلنا</a></p>
+  <p class="fine">الأسعار شاملة ضريبة القيمة المضافة. السجل التجاري والرقم الضريبي يظهران هنا.</p>
+</footer>
+
+<aside class="dock" data-dock aria-label="اطلب الصندوق">
+  <p class="cost"><small class="dock__for" data-of="guests">8 ضيوف</small><span data-of="price">345</span> <small data-of="currency">ر.س</small></p>
+  <a class="action" href="#order" data-buy>اطلب الصندوق</a>
+</aside>
+<p class="note" role="status" data-note></p>
+
+<script src="js/shop-settings.js"></script>
+<script src="js/tray.js"></script>
+<script>if (typeof SHOP === "undefined") document.querySelector("[data-note]").textContent = "لم يُقرأ ملف الإعدادات js/shop-settings.js. راجع آخر سطر عدّلته: قد تكون سقطت فاصلة أو علامة تنصيص.";</script>
+  <script src="../../settings.js"></script>
+  <script src="../../preview-bar.js" data-id="eid-tray" data-ar="صندوق الضيافة" data-en="Guest tray page"></script>
+</body>
+</html>

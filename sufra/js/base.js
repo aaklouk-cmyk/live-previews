@@ -32,7 +32,7 @@
     $$('[required]', f).forEach(function (el) {
       var ok = el.type === 'radio' ? !!$('input[name="' + el.name + '"]:checked', f) : el.checkValidity() && el.value.trim() !== '';
       var id = (el.id || el.name) + '-err', box = el.type === 'radio' ? el.closest('fieldset') : el.parentNode, m = d.getElementById(id);
-      if (ok) { if (m) m.remove(); el.removeAttribute('aria-invalid'); return; }
+      if (ok) { if (m) { m.remove(); el.removeAttribute('aria-describedby'); } el.removeAttribute('aria-invalid'); return; }
       el.setAttribute('aria-invalid', 'true');
       if (!m) {
         m = d.createElement('span'); m.className = 'err'; m.id = id;

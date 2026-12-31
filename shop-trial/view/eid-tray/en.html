@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How many guests this Eid? | Samar</title>
+  <meta name="description" content="An Eid coffee set sized to your guests: tray, pot and cups. Pick the number and watch the tray change.">
+  <meta name="theme-color" content="#0F3B2C">
+  <meta property="og:title" content="How many guests this Eid? | Samar">
+  <meta property="og:description" content="An Eid coffee set sized to your guests: tray, pot and cups. Pick the number and watch the tray change.">
+  <meta property="og:image" content="images/og.jpg">
+  <link rel="alternate" hreflang="ar" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ReemKufi-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tray.css">
+  
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="mast">
+  <a class="mast__brand" href="#content" aria-label="Samar">
+    <svg viewBox="0 -4 64 70" aria-hidden="true"><path d="M2 26A30 30 0 0 1 62 26Z" fill="#C8502C"/><path d="M14 26A18 18 0 0 1 50 26Z" fill="#FBE6BE"/><path d="M23 26A9 9 0 0 1 41 26Z" fill="#5B2114"/><path d="M2 32H62A30 30 0 0 1 2 32Z" fill="#F2A91E"/></svg>
+    <b>Samar</b>
+  </a>
+  <a class="mast__lang" href="index.html" lang="ar">العربية</a>
+</header>
+
+<main id="content">
+
+  <!-- Hero: the tray in the photo holds exactly what the chosen box holds -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="hero__photo">
+      <img src="images/tray-8.webp" srcset="images/tray-8-800.webp 800w, images/tray-8.webp 1500w" sizes="(min-width: 900px) 50vw, 100vw" width="1500" height="1500" fetchpriority="high" alt="A round brass tray from above, coffee cups around the edge and plates of dates and maamoul in the middle" data-tray>
+    </figure>
+    <div class="hero__body">
+      <h1 id="hero-title">How many guests this Eid?</h1>
+      <fieldset class="guests">
+        <legend class="hidden">Number of guests</legend>
+          <!-- js/tray.js draws these again from "sizes" in js/shop-settings.js, so change them there -->
+          <div class="guests__set">
+        <label><input type="radio" name="guests" value="4"><span><b>4</b> <small>guests</small></span></label>
+        <label><input type="radio" name="guests" value="8" checked><span><b>8</b> <small>guests</small></span></label>
+        <label><input type="radio" name="guests" value="12"><span><b>12</b> <small>guests</small></span></label>
+          </div>
+      </fieldset>
+      <p class="chosen" aria-live="polite"><b data-of="name">The Eid box</b><span data-of="summary">10 cups, a coffee pot and a 42 cm tray</span></p>
+      <div class="pay">
+        <p class="cost"><span data-of="price">345</span> <small data-of="currency">SAR</small></p>
+        <a class="action" href="#order" data-buy>Order the box</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is in the box -->
+  <section class="block" aria-labelledby="box-title">
+    <h2 id="box-title">What comes in the box?</h2>
+    <p>A cup for every guest, and two more for whoever drops by.</p>
+    <ul class="contents">
+      <li><img src="images/cups-10.webp" data-pic="cups" width="1000" height="1000" loading="lazy" decoding="async" alt="An open box of white cups, each in its own slot"><b data-of="cups">10 cups</b><span>Porcelain, each in its own slot</span></li>
+      <li><img src="images/pot.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="A brass dallah with engraving on its body and lid"><b data-of="pot">1 litre coffee pot (dallah)</b><span>Brass, for serving</span></li>
+      <li><img src="images/engraving.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="The edge of a brass tray engraved with leaves and circles"><b data-of="tray">42 cm tray</b><span>Engraved brass</span></li>
+      <li><img src="images/plates-4.webp" data-pic="plates" width="1000" height="1000" loading="lazy" decoding="async" alt="White plates in the middle of the tray with dates and maamoul"><b data-of="plates">4 plates</b><span>For sweets in the middle</span></li>
+    </ul>
+    <p class="serve">Coffee, dates and maamoul are serving ideas and do not come with the box.</p>
+  </section>
+
+  <!-- How to set the table -->
+  <section class="block table" aria-labelledby="table-title">
+    <img src="images/pour.webp" width="1100" height="1430" loading="lazy" decoding="async" alt="A brass dallah pouring coffee into a white cup">
+    <div>
+      <h2 id="table-title">On the table</h2>
+      <ol class="steps">
+        <li><b>Plates in the middle</b><span>So everyone can reach the dates from any side.</span></li>
+        <li><b>Cups around the edge</b><span>One in front of each guest, the spare two beside the coffee pot.</span></li>
+        <li><b>Serve from the right</b><span>A third of the cup is enough. The eldest guest is served first.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Order: size, price and the last day. Dates come from js/shop-settings.js -->
+  <section class="panel" id="order" aria-labelledby="order-title">
+    <div>
+      <h2 id="order-title" data-of="deadline">Order by 4 March</h2>
+      <p data-of="deadline-note">Thursday until 6 pm, and it reaches you before Eid.</p>
+      <p class="panel__left" data-of="days-left" hidden></p>
+      <dl class="terms">
+        <div><dt>Delivery</dt><dd>Free</dd></div>
+        <div><dt>Riyadh</dt><dd>Within 2 days</dd></div>
+        <div><dt>Other cities</dt><dd>2 to 4 days</dd></div>
+        <div><dt>A broken cup</dt><dd>Replaced within 7 days</dd></div>
+      </dl>
+    </div>
+    <div class="panel__buy">
+      <div class="sizes" role="group" aria-label="Number of guests">
+        <button type="button" data-size="4" aria-pressed="false">4 guests</button>
+        <button type="button" data-size="8" aria-pressed="true">8 guests</button>
+        <button type="button" data-size="12" aria-pressed="false">12 guests</button>
+      </div>
+      <div class="pay">
+        <p class="cost"><span data-of="price">345</span> <small data-of="currency">SAR</small></p>
+        <a class="action" href="#order" data-buy>Order the box</a>
+      </div>
+      <p class="fine">VAT included<span data-how>. You finish the order on WhatsApp</span></p>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="block narrow" aria-labelledby="faq-title">
+    <h2 id="faq-title">Before you order</h2>
+    <details open><summary>What if I end up with more guests?<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Tell us before it ships and we change the size. You pay only the difference, and every box already has two spare cups.</p></details>
+    <details><summary>Can the coffee pot go on the stove?<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>No, this one is for serving. Brew the coffee in its own pot, then pour it in.</p></details>
+    <details><summary>Can I send it as a gift?<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Yes. Give us the address it goes to, and the invoice comes to your phone.</p></details>
+  </section>
+</main>
+
+<footer class="end">
+  <p><b>Exchanges and returns within 7 days.</b> <a href="#">Read the full policy</a></p>
+  <p data-ask-line hidden><a href="#" data-ask>A question? Message us</a></p>
+  <p class="fine">Prices include VAT. Your commercial registration and VAT numbers go here.</p>
+</footer>
+
+<aside class="dock" data-dock aria-label="Order the box">
+  <p class="cost"><small class="dock__for" data-of="guests">8 guests</small><span data-of="price">345</span> <small data-of="currency">SAR</small></p>
+  <a class="action" href="#order" data-buy>Order the box</a>
+</aside>
+<p class="note" role="status" data-note></p>
+
+<script src="js/shop-settings.js"></script>
+<script src="js/tray.js"></script>
+<script>if (typeof SHOP === "undefined") document.querySelector("[data-note]").textContent = "js/shop-settings.js could not be read. Check the last line you changed: a comma or a quote may be missing.";</script>
+  <script src="../../settings.js"></script>
+  <script src="../../preview-bar.js" data-id="eid-tray" data-ar="صندوق الضيافة" data-en="Guest tray page"></script>
+</body>
+</html>
