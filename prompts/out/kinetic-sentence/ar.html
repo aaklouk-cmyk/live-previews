@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ابدأ صغيراً، لكن ابدأ اليوم</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141414; }
+  body { font-family: 'Readex Pro','Segoe UI',Tahoma,sans-serif; font-variant-numeric: tabular-nums; }
+  #stage { position: fixed; display: block; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<canvas id="stage" role="img" aria-label="ابدأ صغيراً، لكن ابدأ اليوم. مشغل سدرة"></canvas>
+
+<script type="text/x-wait">
+/*
+  الكلمة الأقوى: "ابدأ" الثانية. هي الفعل الذي تعود إليه الجملة، وكل ما قبلها تمهيد لها.
+  الأحمر لا يظهر على الشاشة قبل أن تضرب هي عند 3.4.
+
+  0.00  ابدأ      طبقات
+  1.00  صغيراً،   قفزة حجم
+  1.95  لكن       دفع
+  2.80  فراغ ساكن
+  3.40  ابدأ      انقلاب، بعرض الشاشة
+  3.86  اليوم     نافذة
+  5.20  الملصق، ثابت حتى 7.6، ثم يخرج كتلة واحدة إلى الأعلى
+*/
+(function () {
+  'use strict';
+
+  var RED = '#E5392A', INK = '#141414', PAPER = '#F1F2EF';
+  var FONT = "'Readex Pro','Segoe UI',Tahoma,sans-serif";
+  var W = 1080, H = 1920, CX = 540, CY = 960, DURATION = 8;
+
+  var START = 'ابدأ', SMALL = 'صغيراً،', BUT = 'لكن', TODAY = 'اليوم';
+  var LINE1 = 'ابدأ صغيراً،', SIGN = 'مشغل سدرة';
+
+  var canvas = document.getElementById('stage');
+  var ctx = canvas.getContext('2d');
+  var sheet = document.createElement('canvas');      // لوح "النافذة" المقصوصة
+  var sctx = sheet.getContext('2d');
+  var K = 1;
+
+  /* ---------- الإيقاع: سريع في أوله، ثقيل في توقفه ---------- */
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  function out4(t, a, b) { return 1 - Math.pow(1 - clamp((t - a) / (b - a)), 4); }
+  function out5(t, a, b) { return 1 - Math.pow(1 - clamp((t - a) / (b - a)), 5); }
+
+  /* ---------- النص: قياس بحدود الحبر، ووضع بمركزه ---------- */
+  var BASE = 200, cache = {};
+  function setFont(c, size) {
+    c.font = '700 ' + size + 'px ' + FONT;
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
+    c.direction = 'rtl';
+  }
+  function met(text) {
+    if (!cache[text]) {
+      setFont(ctx, BASE);
+      var m = ctx.measureText(text);
+      var L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight;
+      var A = m.actualBoundingBoxAscent, D = m.actualBoundingBoxDescent;
+      cache[text] = { w: (L + R) / BASE, h: (A + D) / BASE, sx: (R - L) / 2 / BASE, sy: (A - D) / 2 / BASE };
+    }
+    return cache[text];
+  }
+  function sizeFor(text, width) { return width / met(text).w; }
+  function word(c, text, size, cx, cy, color) {
+    var m = met(text);
+    setFont(c, size);
+    c.fillStyle = color;
+    c.fillText(text, cx - m.sx * size, cy + m.sy * size);
+  }
+  function ground(color) { ctx.fillStyle = color; ctx.fillRect(0, 0, W, H); }
+
+  /* ---------- الملصق ---------- */
+  var poster = [], sign = {};
+  function layoutPoster() {
+    var RIGHT = 990, MAXW = 900, TOP = 270, ROOM = 1200, GAP = 46;
+    var rows = [
+      { text: LINE1, k: 1, color: INK },
+      { text: BUT, k: 1, color: INK },
+      { text: START, k: 3, color: RED },             // أكبر ثلاث مرات
+      { text: TODAY, k: 1, color: INK }
+    ];
+    var unit = sizeFor(START, MAXW) / 3;
+    unit = Math.min(unit, sizeFor(LINE1, MAXW));
+    var ink = 0;
+    rows.forEach(function (r) { ink += met(r.text).h * r.k; });
+    unit = Math.min(unit, (ROOM - GAP * 3) / ink);
+
+    var total = ink * unit + GAP * 3;
+    var y = TOP + (ROOM - total) / 2;
+    poster = rows.map(function (r) {
+      var size = unit * r.k, m = met(r.text);
+      var o = { text: r.text, color: r.color, size: size, cx: RIGHT - m.w * size / 2, cy: y + m.h * size / 2 };
+      y += m.h * size + GAP;
+      return o;
+    });
+    sign.size = 44;
+    sign.cx = RIGHT - met(SIGN).w * sign.size / 2;
+    sign.cy = 1546;                                  // فوق آخر 340 بكسل
+  }
+
+  /* ---------- 1. طبقات: ابدأ ---------- */
+  function layers(t) {
+    var size = sizeFor(START, 640);
+    var gapX = 920, gapY = met(START).h * size + 56;
+    var inn = out5(t, 0, 0.55), away = out4(t, 0.5, 0.78);
+    ground(PAPER);
+    [-1, 0, 1].forEach(function (row) {
+      var dir = row === 0 ? -1 : 1;                  // الأوسط بعكس اتجاه الصفين
+      var x = CX + dir * gapX * 2 * (1 - inn);
+      if (row !== 0) x -= dir * 1000 * away;
+      if (row !== 0 && away >= 1) return;
+      word(ctx, START, size, x, CY + row * gapY, INK);
+      word(ctx, START, size, x - dir * gapX, CY + row * gapY, INK);
+    });
+  }
+
+  /* ---------- 2 و3. قفزة حجم: صغيراً، ثم دفع: لكن ---------- */
+  var SMALL_W = W / 3, BUT_W = 940;
+  function jumpAndPush(t) {
+    ground(INK);
+    var smallSize = sizeFor(SMALL, mix(W * 1.7, SMALL_W, out5(t, 1.28, 1.56)));
+    var smallX = CX;
+
+    if (t >= 1.95) {
+      var butLeft = mix(W + 60, CX - BUT_W / 2, out4(t, 1.95, 2.42));
+      var rest = CX + SMALL_W / 2;
+      if (butLeft < rest) {                          // تلامس الكتفين ثم الدفع إلى الخارج
+        var q = (rest - butLeft) / (rest - (CX - BUT_W / 2));
+        smallX = butLeft - 100 * q * q - SMALL_W / 2;
+      }
+      var leave = out4(t, 2.62, 2.8);
+      word(ctx, BUT, sizeFor(BUT, BUT_W), butLeft + BUT_W / 2 - 1160 * leave, CY, PAPER);
+    }
+    if (smallX + SMALL_W / 2 > 0) word(ctx, SMALL, smallSize, smallX, CY, PAPER);
+  }
+
+  /* ---------- 4. انقلاب: ابدأ، الكلمة الأقوى ---------- */
+  function strike(t) {
+    ground(INK);
+    var half = H / 2 * out4(t, 3.4, 3.55);
+    ctx.fillStyle = RED;
+    ctx.fillRect(0, CY - half, W, half * 2);
+    word(ctx, START, sizeFor(START, W), CX, CY, PAPER);
+  }
+
+  /* ---------- 5. نافذة: اليوم ---------- */
+  var TODAY_W = 900;
+  function windowWord(t) {
+    var y = H * (1 - out4(t, 3.86, 4.1));
+    var size = sizeFor(TODAY, TODAY_W), half = met(TODAY).h * size / 2 + 4;
+    if (y > 0) strike(t);
+
+    // ما يمر خلف الفتحة: حبر، ثم أحمر من الأسفل، ثم حبر من اليمين
+    ctx.fillStyle = INK;
+    ctx.fillRect(0, y, W, H - y);
+    var red = out4(t, 4.3, 4.6);
+    if (red > 0) {
+      var ry = mix(CY + half, CY - half, red);
+      ctx.fillStyle = RED;
+      ctx.fillRect(0, ry, W, H - ry);
+    }
+    var back = out4(t, 4.78, 5.08);
+    if (back > 0) {
+      var bx = mix(CX + TODAY_W / 2 + 4, CX - TODAY_W / 2 - 4, back);
+      ctx.fillStyle = INK;
+      ctx.fillRect(bx, 0, W - bx, H);
+    }
+
+    // اللوح نفسه والكلمة مقصوصة منه
+    sctx.setTransform(K, 0, 0, K, 0, 0);
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.fillStyle = PAPER;
+    sctx.fillRect(0, 0, W, H);
+    sctx.globalCompositeOperation = 'destination-out';
+    word(sctx, TODAY, size, CX, CY, '#000');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(sheet, 0, Math.round(y * K));
+    ctx.setTransform(K, 0, 0, K, 0, 0);
+  }
+
+  /* ---------- الملصق الأخير ---------- */
+  function finale(t) {
+    ground(PAPER);
+    var up = -2000 * out4(t, 7.6, 7.98);
+    if (up <= -1999) return;
+    var delays = [0.12, 0.18, 0.06, 0];
+    ctx.save();
+    ctx.translate(0, up);
+    poster.forEach(function (l, i) {
+      var p = out5(t, 5.2 + delays[i], 5.56 + delays[i]);
+      if (i === 3) {                                 // "اليوم" تنتقل من مكانها إلى سطرها
+        word(ctx, l.text, mix(sizeFor(TODAY, TODAY_W), l.size, p), mix(CX, l.cx, p), mix(CY, l.cy, p), l.color);
+      } else {
+        word(ctx, l.text, l.size, l.cx + 1080 * (1 - p), l.cy, l.color);
+      }
+    });
+    word(ctx, SIGN, sign.size, sign.cx + 500 * (1 - out5(t, 5.42, 5.78)), sign.cy, INK);
+    ctx.restore();
+  }
+
+  function render(t) {
+    ctx.setTransform(K, 0, 0, K, 0, 0);
+    if (t < 1) layers(t);
+    else if (t < 2.8) jumpAndPush(t);
+    else if (t < 3.4) ground(INK);
+    else if (t < 3.86) strike(t);
+    else if (t < 5.2) windowWord(t);
+    else finale(t);
+  }
+
+  /* ---------- التشغيل والتكيف ---------- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var start = null, raf = 0, STILL = 6.6;
+
+  function resize() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.style.width = W * s + 'px';
+    canvas.style.height = H * s + 'px';
+    canvas.width = sheet.width = Math.max(1, Math.round(W * s * dpr));
+    canvas.height = sheet.height = Math.max(1, Math.round(H * s * dpr));
+    K = canvas.width / W;
+    cache = {};
+    layoutPoster();
+    if (reduced.matches) render(STILL);
+  }
+  function frame(now) {
+    if (start === null) start = now;
+    render(((now - start) / 1000) % DURATION);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    cancelAnimationFrame(raf);
+    start = null;
+    if (reduced.matches) render(STILL);
+    else raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  if (reduced.addEventListener) reduced.addEventListener('change', play);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  resize();
+  play();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

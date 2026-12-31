@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidehouse: Coffee roasted every morning</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#10231F}
+  body{position:relative}
+  /* 1080x1920 stage, scaled to the largest size that fits the window */
+  #stage{position:absolute;inset:0;margin:auto;display:block;overflow:hidden;
+    width:min(100vw,56.25vh);height:min(100vh,177.7778vw)}
+  text{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;fill:#EEF3F0}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<svg id="stage" viewBox="0 0 1080 1920" role="img" aria-label="Tidehouse. Coffee roasted every morning.">
+  <defs>
+    <clipPath id="cName"><rect id="cNameR" x="0" y="0" width="1080" height="1920"/></clipPath>
+    <clipPath id="cTag"><path id="cTagP" d="M0,0H1080V1920H0Z"/></clipPath>
+    <clipPath id="cS2"><path id="cS2a" d=""/></clipPath>
+    <clipPath id="cS3"><path id="cS3a" d=""/><path id="cS3b" d=""/></clipPath>
+  </defs>
+  <rect width="1080" height="1920" fill="#10231F"/>
+
+  <g id="nameG" clip-path="url(#cName)"><text id="name" font-weight="700">Tidehouse</text></g>
+  <g id="tagG" clip-path="url(#cTag)"><text id="tag" font-weight="400">Coffee roasted every morning</text></g>
+
+  <!-- ribbon as it arrives, folds and slides away -->
+  <g id="panel">
+    <path id="run" fill="none" stroke="#F0522B" stroke-width="170" stroke-linejoin="round" stroke-linecap="butt"/>
+    <g clip-path="url(#cS2)"><path id="s2" fill="#10231F" fill-opacity=".38"/></g>
+    <path id="p2" fill="#C04222"/>
+    <g clip-path="url(#cS3)"><path id="s3" fill="#10231F" fill-opacity=".38"/></g>
+    <path id="p3" fill="#F0522B"/>
+  </g>
+  <!-- ribbon as strip, line and final wipe -->
+  <path id="strip" fill="#F0522B"/>
+</svg>
+
+<script type="text/x-wait">
+(function(){
+  'use strict';
+  var DUR = 6, FONT = "'Readex Pro','Segoe UI',Tahoma,sans-serif";
+  var $ = function(id){ return document.getElementById(id); };
+  var el = {}; ['name','tag','nameG','tagG','cNameR','cTagP','cS2a','cS3a','cS3b','panel','run','s2','p2','s3','p3','strip']
+    .forEach(function(k){ el[k] = $(k); });
+
+  /* ---------- helpers ---------- */
+  function seg(t,a,b){ var p=(t-a)/(b-a); return p<0?0:p>1?1:p; }
+  function mix(a,b,p){ return a+(b-a)*p; }
+  function inOut(p){ return p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2; }
+  function soft(p){ return p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2; }
+  function out3(p){ return 1-Math.pow(1-p,3); }
+  function show(e,v){ e.style.display = v ? '' : 'none'; }
+  function r1(n){ return Math.round(n*100)/100; }
+
+  /* ---------- text fitting (ink edges, not advance widths) ---------- */
+  var ctx = document.createElement('canvas').getContext('2d');
+  function measure(str,weight){
+    ctx.font = weight+' 200px '+FONT;
+    var m = ctx.measureText(str);
+    return { l:m.actualBoundingBoxLeft/200, r:m.actualBoundingBoxRight/200,
+             a:m.actualBoundingBoxAscent/200, d:m.actualBoundingBoxDescent/200 };
+  }
+  var MARGIN=90, NAME_CY=875, LINE_Y=1040, LINE_H=16, LINE_W=170;
+  var mn = measure('Tidehouse',700), size = (1080-2*MARGIN)/(mn.l+mn.r);
+  var nameH = (mn.a+mn.d)*size;
+  el.name.setAttribute('font-size', r1(size));
+  el.name.setAttribute('x', r1(MARGIN+mn.l*size));
+  el.name.setAttribute('y', r1(NAME_CY+(mn.a-mn.d)/2*size));
+  var mt = measure('Coffee roasted every morning',400), ts = Math.min(58, 800/(mt.l+mt.r));
+  el.tag.setAttribute('font-size', r1(ts));
+  el.tag.setAttribute('x', r1(MARGIN+mt.l*ts));
+  el.tag.setAttribute('y', 1142);
+
+  /* ---------- ribbon geometry ---------- */
+  var W=170, H=W/2;
+  var L=90, R=970;                    // finished panel: 880 px wide
+  var Y1=NAME_CY+50, Y3=NAME_CY-50;   // lowest and highest pass of the fold
+  var WIPE=Math.max(W,nameH+34);
+
+  // one broad curve, resampled at equal arc lengths
+  var N=90, K=[], S=[];
+  (function(){
+    var P=[[-150,-80],[700,60],[1290,Y1],[560,Y1]], raw=[], len=[0], M=600, i,u,v;
+    for(i=0;i<=M;i++){ u=i/M; v=1-u;
+      raw.push([0,1].map(function(c){ return v*v*v*P[0][c]+3*v*v*u*P[1][c]+3*v*u*u*P[2][c]+u*u*u*P[3][c]; }));
+      if(i) len.push(len[i-1]+Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]));
+    }
+    var j=0;
+    for(i=0;i<=N;i++){
+      var want=len[M]*i/N; while(j<M-1&&len[j+1]<want) j++;
+      var f=(want-len[j])/(len[j+1]-len[j]);
+      K.push([mix(raw[j][0],raw[j+1][0],f),mix(raw[j][1],raw[j+1][1],f)]);
+      S.push([mix(R,L,i/N),Y1]);       // the same ribbon pulled straight
+    }
+  })();
+
+  function runPath(head,flat){
+    var n=head*N, k=Math.floor(n), f=n-k, d='', i, p;
+    function pt(i){ return [mix(K[i][0],S[i][0],flat), mix(K[i][1],S[i][1],flat)]; }
+    for(i=0;i<=k;i++){ p=pt(i); d+=(i?'L':'M')+r1(p[0])+','+r1(p[1]); }
+    if(k<N && f>.05){ var a=pt(k), b=pt(k+1); d+='L'+r1(mix(a[0],b[0],f))+','+r1(mix(a[1],b[1],f)); }
+    return d;
+  }
+  // a flap hinged on a vertical crease at x0; its free edge lifts towards the viewer mid-fold
+  function flap(x0,y0,x1,y1,lift){
+    var e=H*(1+.13*lift);
+    return 'M'+x0+','+(y0-H)+'L'+r1(x1)+','+r1(y1-e)+'L'+r1(x1)+','+r1(y1+e)+'L'+x0+','+(y0+H)+'Z';
+  }
+  function strip(x0,x1,cy,th,r,sag){
+    var t=cy-th/2, b=cy+th/2, m=(x0+x1)/2; r=Math.min(r,th/2,(x1-x0)/2);
+    var A='A'+r1(r)+','+r1(r)+' 0 0 1 ';
+    return 'M'+r1(x0+r)+','+r1(t)+'Q'+r1(m)+','+r1(t+2*sag)+' '+r1(x1-r)+','+r1(t)
+      +A+r1(x1)+','+r1(t+r)+'L'+r1(x1)+','+r1(b-r)+A+r1(x1-r)+','+r1(b)
+      +'Q'+r1(m)+','+r1(b+2*sag)+' '+r1(x0+r)+','+r1(b)
+      +A+r1(x0)+','+r1(b-r)+'L'+r1(x0)+','+r1(t+r)+A+r1(x0+r)+','+r1(t)+'Z';
+  }
+
+  /* ---------- one frame ---------- */
+  function render(t){
+    var inPanel = t>=.4 && t<3.4;
+    show(el.panel,inPanel);
+    if(inPanel){
+      var head=soft(seg(t,.4,1.8)), flat=inOut(seg(t,1.8,2.1));
+      show(el.run,head>.02);
+      el.run.setAttribute('d',runPath(head,flat));
+
+      // fold 1: crease on the left, dark back shows
+      var a=soft(seg(t,2.08,2.34)), on2=t>2.08; show(el.p2,on2); show(el.s2,on2);
+      var under='M'+L+','+(Y1-H)+'H'+R+'V'+(Y1+H)+'H'+L+'Z';
+      var d2='';
+      if(on2){
+        var l2=Math.sin(Math.PI*a), x2=mix(L,R,a), y2=mix(Y1,Y3,a);
+        d2=flap(L,Y1,x2,y2,l2);
+        el.p2.setAttribute('d',d2);
+        el.s2.setAttribute('d',flap(L,Y1+13,x2+8+34*l2,y2+13+16*l2,l2));
+        el.cS2a.setAttribute('d',under);
+      }
+      // fold 2: crease on the right, front shows again
+      var b=soft(seg(t,2.34,2.6)), on3=t>2.34; show(el.p3,on3); show(el.s3,on3);
+      if(on3){
+        var l3=Math.sin(Math.PI*b), x3=mix(R,L,b);
+        el.p3.setAttribute('d',flap(R,Y3,x3,Y3,l3));
+        el.s3.setAttribute('d',flap(R,Y3+13,x3-8-34*l3,Y3+13+16*l3,l3));
+        el.cS3a.setAttribute('d',under);
+        el.cS3b.setAttribute('d',d2);
+      }
+    }
+    // slide: the panel's left edge is the mask for the name
+    var dx=1010*Math.pow(seg(t,2.6,3.4),2.4);
+    el.panel.setAttribute('transform','translate('+r1(dx)+' 0)');
+    show(el.nameG, t>2.6 && t<5.6);
+    el.cNameR.setAttribute('width', t<3.4 ? r1(L+dx) : 1080);
+
+    var inStrip=t>=3.4; show(el.strip,inStrip);
+    show(el.tagG, t>=3.64);
+    if(inStrip){
+      var x0,x1,cy,th,r,sag=0;
+      if(t<5.4){
+        // comes back in under the name, narrows, and its tail catches up with its head
+        x0=mix(1090,MARGIN,out3(seg(t,3.4,3.7)));
+        x1=mix(1200,MARGIN+LINE_W,inOut(seg(t,3.82,4.2)));
+        th=mix(W,LINE_H,soft(seg(t,3.5,4.1)));
+        r=th/2*seg(t,3.7,3.95); cy=LINE_Y;
+      } else {
+        var g=inOut(seg(t,5.4,5.6)), f=seg(t,5.6,6);
+        x0=mix(MARGIN,-200,g); x1=mix(MARGIN+LINE_W,1280,g);
+        th=mix(LINE_H,WIPE,g); r=th/2*(1-g);
+        cy=mix(mix(LINE_Y,NAME_CY,g),2090,Math.pow(f,2.1));
+        sag=100*Math.sin(Math.PI*Math.min(1,f*.9));
+      }
+      el.strip.setAttribute('d',strip(x0,x1,cy,th,r,sag));
+      // the tagline only exists below the ribbon's lower edge
+      var bot=cy+th/2;
+      el.cTagP.setAttribute('d','M-200,'+r1(bot)+'Q540,'+r1(bot+2*sag)+' 1280,'+r1(bot)+'V2400H-200Z');
+      el.tag.setAttribute('transform','translate(0 '+r1(-84*(1-out3(seg(t,3.64,3.94))))+')');
+    }
+  }
+
+  /* ---------- loop ---------- */
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)'), raf=0, t0=null;
+  function tick(now){ if(t0===null) t0=now; render(((now-t0)/1000)%DUR); raf=requestAnimationFrame(tick); }
+  function start(){ cancelAnimationFrame(raf); t0=null; if(mq.matches) render(4.8); else raf=requestAnimationFrame(tick); }
+  if(mq.addEventListener) mq.addEventListener('change',start); else if(mq.addListener) mq.addListener(start);
+  start();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

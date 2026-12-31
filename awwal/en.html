@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Awwal | The school bag, packed</title>
+<meta name="description" content="Pack your child's bag item by item, see its weight and price, and order it with name labels.">
+<meta name="theme-color" content="#A9EFC1">
+<meta property="og:title" content="Awwal | The school bag, packed">
+<meta property="og:description" content="Pack your child's bag item by item, see its weight and price, and order it with name labels.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lemonada-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order</a>
+
+<!-- 1. The open bag / الحقيبة المفتوحة -->
+<header class="hero" id="top" data-hide-bar>
+  <div class="wrap hero__bar"><a class="logo" href="#top">Awwal</a><a class="lang" href="index.html" lang="ar" hreflang="ar">العربية</a></div>
+  <div class="wrap hero__g">
+    <h1>Pack your child's bag</h1>
+    <div class="bag"><img src="img/bag.webp" width="1200" height="1500" alt="An orange school bag open at the front with two shelves" fetchpriority="high"><img class="lay on" data-l="books" src="img/books.webp" width="1200" height="1500" alt=""><img class="lay on" data-l="bottle" src="img/bottle.webp" width="1200" height="1500" alt=""><img class="lay on" data-l="lunch" src="img/lunch.webp" width="1200" height="1500" alt=""><img class="lay on" data-l="case" src="img/case.webp" width="1200" height="1500" alt=""><img class="lay" data-l="colors" src="img/colors.webp" width="1200" height="1500" alt=""><img class="lay" data-l="shirt" src="img/shirt.webp" width="1200" height="1500" alt=""><b class="bag__n" aria-hidden="true"><span data-who>Salman</span></b></div>
+    <div class="pack">
+      <fieldset form="f"><legend>Tap to add or take out</legend><ul class="items" id="items"><li><label style="--c:#2B6BFF"><input type="checkbox" form="f" name="books" value="Notebooks" data-label="Item" data-k="books" checked><span><b>Notebooks</b><small><i data-p="books">48</i> SAR</small></span></label></li><li><label style="--c:#39C6E8"><input type="checkbox" form="f" name="bottle" value="Bottle" data-label="Item" data-k="bottle" checked><span><b>Bottle</b><small><i data-p="bottle">39</i> SAR</small></span></label></li><li><label style="--c:#19B36B"><input type="checkbox" form="f" name="lunch" value="Lunch box" data-label="Item" data-k="lunch" checked><span><b>Lunch box</b><small><i data-p="lunch">45</i> SAR</small></span></label></li><li><label style="--c:#FF8FB4"><input type="checkbox" form="f" name="case" value="Pencil case" data-label="Item" data-k="case" checked><span><b>Pencil case</b><small><i data-p="case">29</i> SAR</small></span></label></li><li><label style="--c:#FFD23C"><input type="checkbox" form="f" name="colors" value="Colours" data-label="Item" data-k="colors"><span><b>Colours</b><small><i data-p="colors">22</i> SAR</small></span></label></li><li><label style="--c:#FF6A1F"><input type="checkbox" form="f" name="shirt" value="Spare clothes" data-label="Item" data-k="shirt"><span><b>Spare clothes</b><small><i data-p="shirt">55</i> SAR</small></span></label></li></ul></fieldset>
+      <p class="tot" role="status"><b><span data-total>310</span> <small>SAR</small></b><span class="tot__k"><span data-kg>2.3</span> kg</span></p>
+      <a class="btn" href="#order">Order it packed</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 2. Is it too heavy? / هل هي ثقيلة؟ -->
+<section class="kg" aria-labelledby="k-h">
+  <div class="wrap">
+    <h2 id="k-h">Is it too heavy?</h2>
+    <div class="kg__g">
+      <div class="kg__in"><label for="kid">Your child's weight</label><p class="kg__v"><button type="button" data-step="-1" aria-label="Less"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span></button><output id="kid-o" for="kid">24</output><small>kg</small><button type="button" data-step="1" aria-label="More"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></span></button></p><input id="kid" type="range" min="14" max="60" value="24"></div>
+      <div class="meter" id="meter"><p class="meter__b" aria-hidden="true"><i style="width:calc(47.9% - 8px)"></i><u style="inset-inline-start:50%"></u></p><p class="meter__s" role="status" id="say">The bag weighs 2.3 kg. Up to 2.4 kg is fine for your child.</p><small>Common advice is to keep the bag under a tenth of the child's weight.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The labels / الملصقات -->
+<section class="wrap lab" aria-labelledby="l-h">
+  <div class="lab__t"><h2 id="l-h">Their name on everything</h2><p>Every bag comes with 12 washable labels, free.</p>
+    <div class="lab__f"><div class="field"><label for="who">Child's name</label><input id="who" name="who" form="f" type="text" maxlength="14" placeholder="Salman" data-label="Name on the labels"></div><div class="field"><label for="cls">Class</label><input id="cls" name="cls" form="f" type="text" maxlength="10" placeholder="1A" data-label="Class"></div></div></div>
+  <ul class="sheet" aria-hidden="true"><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li><li><b data-who>Salman</b><small data-cls>1A</small></li></ul>
+</section>
+
+<!-- 4. The night before / الليلة التي قبلها -->
+<section class="eve" aria-labelledby="e-h">
+  <div class="eve__p"><img src="img/gate.webp" width="1700" height="1200" loading="lazy" alt="An orange bag on a wooden bench beside yellow shoes, with a night window behind"></div>
+  <div class="eve__t"><h2 id="e-h">The night before</h2>
+  <ol><li>Try the bag on while it is full. The bottom sits at the waist, not lower.</li><li>Notebooks go closest to the back, light things in front.</li><li>Let them practise opening the lunch box and bottle on their own.</li></ol></div>
+</section>
+
+<!-- 5. The order / الطلب -->
+<section class="wrap end" id="order" aria-labelledby="o-h">
+  <form id="f" data-order="I would like the school bag" data-hide-bar>
+    <div class="end__t"><h2 id="o-h">It arrives with everything inside</h2><p id="due">Order before 15 August to have it before the first day.</p><div class="bag bag--s" aria-hidden="true"><img src="img/bag.webp" width="1200" height="1500" loading="lazy" alt=""><img class="lay on" data-l="books" src="img/books.webp" width="1200" height="1500" alt=""><img class="lay on" data-l="bottle" src="img/bottle.webp" width="1200" height="1500" alt=""><img class="lay on" data-l="lunch" src="img/lunch.webp" width="1200" height="1500" alt=""><img class="lay on" data-l="case" src="img/case.webp" width="1200" height="1500" alt=""><img class="lay" data-l="colors" src="img/colors.webp" width="1200" height="1500" alt=""><img class="lay" data-l="shirt" src="img/shirt.webp" width="1200" height="1500" alt=""><b class="bag__n"><span data-who>Salman</span></b></div></div>
+    <div class="end__f">
+      <p class="sum"><span id="cnt">The bag and 4 items</span><b><span data-total>310</span> <small>SAR</small></b></p>
+      <input type="hidden" name="total" id="f-t" data-label="Total">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required data-label="Name" data-err="Write your name"></div>
+      <div class="field"><label for="city">City and area</label><input id="city" name="city" type="text" autocomplete="address-level2" required data-label="Delivery" data-err="Write the city and area"></div>
+      <button class="btn" type="submit">Order on WhatsApp</button>
+      <p class="hint">Return any unused item within a week.</p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot wrap"><b class="logo">Awwal</b><p>Commercial registration and VAT number go here</p></footer>
+<div class="bar"><a class="btn" href="#order">Order it packed,&nbsp;<span data-total>310</span> SAR</a></div>
+
+<script src="js/config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

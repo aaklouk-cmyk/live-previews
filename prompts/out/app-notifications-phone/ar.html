@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر سدرة: طلبات اليوم</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:#F2AC22;font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;font-variant-numeric:tabular-nums;color:#15171C}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1080px;overflow:hidden;background:#FFB930}
+#note{position:absolute;right:44px;top:32px;font-size:30px;line-height:42px;color:#5C4210;white-space:nowrap}
+
+#phone{position:absolute;left:180px;top:100px;width:720px;height:1470px;border-radius:104px;background:#15171C;transform:rotate(4deg)}
+#screen{position:absolute;left:22px;top:22px;width:676px;height:1426px;border-radius:82px;background:#F3F4F1;overflow:hidden}
+
+#bar{position:absolute;left:0;top:0;width:100%;height:92px;background:#F3F4F1;z-index:200}
+#clock{position:absolute;right:58px;top:26px;font-size:34px;line-height:46px;font-weight:600}
+#cam{position:absolute;left:268px;top:28px;width:140px;height:40px;border-radius:20px;background:#15171C}
+#bat{position:absolute;left:58px;top:36px;width:54px;height:26px;border-radius:8px;border:4px solid #15171C}
+#bat i{position:absolute;left:3px;top:3px;width:26px;height:12px;border-radius:3px;background:#15171C}
+
+.layer{position:absolute;left:0;top:0;width:100%;height:100%}
+.head{position:absolute;left:0;top:104px;width:100%;text-align:center;z-index:100}
+.head p{font-size:42px;line-height:58px;color:#50545C;font-weight:500}
+.head b{display:block;font-size:210px;line-height:228px;font-weight:700}
+
+.card{position:absolute;left:26px;top:0;width:624px;height:148px;border-radius:44px;background:#FFFFFF;border:2px solid #D9DBD4;display:flex;align-items:center;gap:22px;padding:0 24px;visibility:hidden;will-change:transform}
+.logo{flex:none;width:92px;height:92px;border-radius:50%;background:#E5472F}
+.txt{flex:1;min-width:0;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font-size:36px;line-height:50px;font-weight:700}
+.top span{font-size:30px;line-height:50px;color:#666A72}
+.txt p{font-size:33px;line-height:48px;color:#2B2E35}
+
+#last{position:absolute;left:-20px;top:426px;width:760px;height:268px;border-radius:64px;background:#FFFFFF;box-shadow:0 18px 0 rgba(21,23,28,.18);padding:34px 44px;visibility:hidden;will-change:transform;white-space:nowrap}
+#last .row{display:flex;align-items:center;gap:24px}
+#last .logo{width:88px;height:88px}
+#last .row b{font-size:42px;line-height:60px;font-weight:600;color:#50545C}
+#last p{margin-top:14px;font-size:60px;line-height:92px;font-weight:700}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<div id="stage">
+  <div id="note">مشهد توضيحي</div>
+  <div id="phone">
+    <div id="screen">
+      <div class="layer" id="old">
+        <div class="head"><p>طلبات اليوم</p><b id="num">0</b></div>
+      </div>
+      <div class="layer" id="fresh">
+        <div class="head"><p>طلبات اليوم</p><b>0</b></div>
+      </div>
+      <div id="bar"><div id="clock">2:47</div><div id="cam"></div><div id="bat"><i></i></div></div>
+    </div>
+    <div id="last">
+      <div class="row"><div class="logo"></div><b>متجر سدرة</b></div>
+      <p>تذكير: لم تتغدَّ بعد</p>
+    </div>
+  </div>
+</div>
+<script type="text/x-wait">
+(function(){
+  var DUR = 9, SIX = [0.7,1.4,2.0,2.5,2.9,3.2], TOTAL = 38;
+  var H = 148, STEP = 168, TOP = 420, DROP = 484, EDGE = 13, MAXD = 22;
+  var ORDERS = ['ليان، قطعتان','سالم، 3 قطع','نورة، قطعة واحدة','فهد، كيسان','ريم، قطعتان','ماجد، 4 قطع','هند، قطعة واحدة','بدر، كيسان'];
+
+  var $ = function(id){return document.getElementById(id);};
+  var stage=$('stage'), phone=$('phone'), old=$('old'), fresh=$('fresh'), num=$('num'), last=$('last');
+
+  function clamp(x,a,b){return x<a?a:x>b?b:x;}
+  function ease(x){x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+  // نابض حقيقي بكتلة 1: يعيد التقدم من 0 إلى 1 مع تجاوز طبيعي
+  function spring(t,k,c){
+    if(t<=0) return 0;
+    var a=c/2, w=Math.sqrt(k-a*a);
+    return 1-Math.exp(-a*t)*(Math.cos(w*t)+a/w*Math.sin(w*t));
+  }
+  // هزة ذروتها 1 ثم تخمد
+  function thud(t){return t<=0?0:1.462*Math.exp(-10*t)*Math.sin(38*t);}
+
+  // جدول البطاقات: ستة بنابض ثم سيل ينتهي عند 4.58
+  var HIT = 0.174, FALL = 0.15, cards = [];
+  for(var i=0;i<TOTAL;i++){
+    var el=document.createElement('div');
+    el.className='card';
+    el.style.zIndex=i+1;
+    el.innerHTML='<div class="logo"></div><div class="txt"><div class="top"><b>متجر سدرة</b><span>قهوة مختصة</span></div><p>طلب جديد من '+ORDERS[i%ORDERS.length]+'</p></div>';
+    old.appendChild(el);
+    var land = i<6 ? SIX[i]+HIT : 3.5+1.08*Math.pow((i-6)/(TOTAL-7),0.8);
+    cards.push({
+      el:el, six:i<6, land:land,
+      start: i<6 ? SIX[i] : land-FALL,
+      rot: Math.sin(i*12.9)*0.9, dx: Math.sin(i*7.7+1)*7
+    });
+  }
+
+  function render(t){
+    var i, c, count=0, lastLand=-9, shake=0;
+    var quiet = clamp((4.6-t)/0.05,0,1);            // توقف حاد عند 4.6
+    var pack = ease((t-3.4)/0.32);
+    var wipe = ease((t-8.4)/0.55);
+    var press = 26*spring(t-5.98,140,20);
+
+    var depth=0;
+    for(i=TOTAL-1;i>=0;i--){
+      c=cards[i];
+      if(t<c.start || wipe>=1){c.el.style.visibility='hidden';continue;}
+      var own, push;
+      if(c.six){own=push=spring(t-c.start,320,24);}
+      else{var u=clamp((t-c.start)/FALL,0,1);own=u*u;push=u*u*u*u;}
+      if(t>=c.land){count++;if(c.land>lastLand)lastLand=c.land;shake+=thud(t-c.land);}
+      if(depth>MAXD+1.5){c.el.style.visibility='hidden';}
+      else{
+        var d=Math.min(depth,MAXD);
+        var y=TOP+(depth*STEP)*(1-pack)+(d*EDGE)*pack-DROP*(1-own)+press;
+        var sx=1-0.006*d*pack;
+        c.el.style.visibility='visible';
+        c.el.style.transform='translate('+(c.dx*pack).toFixed(2)+'px,'+y.toFixed(2)+'px) rotate('+(c.rot*pack).toFixed(3)+'deg) scale('+sx.toFixed(4)+',1)';
+      }
+      depth+=push;
+    }
+
+    shake=clamp(shake,-1,1)*quiet;
+    if(t>5.6) shake+=thud((t-6.02)*0.7);
+    phone.style.transform='rotate(4deg) translateY('+(6*clamp(shake,-1,1)).toFixed(2)+'px)';
+
+    num.textContent=count;
+    var kick=lastLand>0?Math.exp(-16*(t-lastLand))*quiet:0;
+    num.style.transform='scale('+(1+0.07*kick).toFixed(4)+')';
+
+    if(t>=5.6 && wipe<1){
+      var f=spring(t-5.6,90,15);
+      last.style.visibility='visible';
+      last.style.transform='translateY('+(-860*(1-f)-1000*wipe).toFixed(2)+'px)';
+    }else last.style.visibility='hidden';
+
+    old.style.transform='translateY('+(-1000*wipe).toFixed(2)+'px)';
+    fresh.style.visibility=wipe>0?'visible':'hidden';
+    fresh.style.transform='translateY('+(1000*(1-wipe)).toFixed(2)+'px)';
+  }
+
+  function fit(){
+    var s=Math.min(window.innerWidth/1080,window.innerHeight/1080);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)'), t0=null, raf=0;
+  function loop(now){
+    if(t0===null) t0=now;
+    render(((now-t0)/1000)%DUR);
+    raf=requestAnimationFrame(loop);
+  }
+  function start(){
+    cancelAnimationFrame(raf); t0=null;
+    if(mq.matches) render(8); else raf=requestAnimationFrame(loop);
+  }
+  if(mq.addEventListener) mq.addEventListener('change',start); else if(mq.addListener) mq.addListener(start);
+  start();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

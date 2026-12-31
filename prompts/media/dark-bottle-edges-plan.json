@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "الزجاجة في الوسط تمامًا",
+  "en": "Bottle, exactly in the centre"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "الكاميرا أو الهاتف بمستوى منتصف الزجاجة، على بعد 100 سم، بتقريب 2x",
+  "en": "Camera or phone level with the middle of the bottle, 100 cm away, 2x zoom"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "شريط ضوء عرضه 10 سم وطوله 40 سم، يسارًا وخلف الزجاجة قليلًا، على بعد 40 سم",
+  "en": "Strip light 10 cm wide and 40 cm tall, left and slightly behind, 40 cm away"
+ },
+ {
+  "n": 4,
+  "kind": "light",
+  "ar": "شريط ضوء مماثل على اليمين، على بعد 40 سم وبالقوة نفسها",
+  "en": "Matching strip on the right, 40 cm away, equally strong"
+ },
+ {
+  "n": 5,
+  "kind": "light",
+  "ar": "كشاف صغير من الأمام على بعد 60 سم، على الملصق فقط",
+  "en": "Small torch in front, 60 cm away, on the label only"
+ },
+ {
+  "n": 6,
+  "kind": "backdrop",
+  "ar": "قماش أسود على بعد 100 سم خلف الزجاجة",
+  "en": "Black cloth, 100 cm behind"
+ }
+]

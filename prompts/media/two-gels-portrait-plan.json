@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "الشخص، ينظر إلى الكاميرا مباشرة",
+  "en": "Person, facing the camera"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "الكاميرا أو الهاتف بمستوى العينين، على بعد 150 سم",
+  "en": "Camera or phone at eye level, 150 cm away"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء كهرماني يسار الكاميرا على بعد 70 سم، خلف خط الأذن قليلًا",
+  "en": "Amber light on camera left, 70 cm away, just behind the line of the ear"
+ },
+ {
+  "n": 4,
+  "kind": "light",
+  "ar": "ضوء سماوي يمين الكاميرا على بعد 70 سم، بالقوة نفسها",
+  "en": "Cyan light on camera right, 70 cm away, equally strong"
+ },
+ {
+  "n": 5,
+  "kind": "light",
+  "ar": "ضوء أبيض صغير فوق الرأس وخلفه على بعد 100 سم",
+  "en": "Small white light above and behind the head, 100 cm away"
+ },
+ {
+  "n": 6,
+  "kind": "backdrop",
+  "ar": "خلفية فحمية على بعد 150 سم خلف الشخص",
+  "en": "Charcoal backdrop, 150 cm behind"
+ }
+]

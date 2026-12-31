@@ -1,0 +1,26 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "المنتج في الوسط، والمكونات حوله في 16 خانة متساوية",
+  "en": "Product in the middle, ingredients around it in 16 equal cells"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "الكاميرا فوق المنتج تمامًا وموازية للسطح، عدسة 50 مم",
+  "en": "Camera straight above, parallel to the surface, 50 mm lens"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء واحد صغير وقاسٍ من الزاوية العليا اليسرى، مرتفع 25 درجة فوق السطح",
+  "en": "One small hard light from the upper left corner, 25 degrees above the surface"
+ },
+ {
+  "n": 4,
+  "kind": "backdrop",
+  "ar": "سطح مطفأ بلون واحد، والظلال نحو أسفل اليمين",
+  "en": "One flat matte colour, shadows fall to the lower right"
+ }
+]

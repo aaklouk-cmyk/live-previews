@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lisbon, living sky clock</title>
+<script type="text/x-wait">
+/* ---- Settings: change the city here ---- */
+const CITY = { name: 'Lisbon', lat: 38.72, lon: -9.14, zone: 'Europe/Lisbon' };
+const DAY_PREVIEW_SECONDS = 40;   // T key: one full day
+</script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0A1220;cursor:none}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#0A1220}
+  #sky{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+  #face{position:absolute;left:0;top:0;width:1920px;height:640px;overflow:visible;
+    font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;color:#FFF1DC;transition:color 2s linear}
+  #face.fast{transition-duration:.35s}
+  #face text{fill:currentColor}
+  #digits text,#colon{text-anchor:middle;font-weight:400;font-variant-numeric:tabular-nums}
+  #date{font-size:56px;font-weight:400}
+  @media (prefers-reduced-motion:reduce){#face{transition:none}}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<div id="stage">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <svg id="face" viewBox="0 0 1920 640" role="img" aria-label="Current time">
+    <defs>
+      <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="508">
+        <stop offset="0" stop-color="#000"/>
+        <stop offset=".055" stop-color="#fff"/>
+        <stop offset=".94" stop-color="#fff"/>
+        <stop offset="1" stop-color="#000"/>
+      </linearGradient>
+      <mask id="slot" maskUnits="userSpaceOnUse" x="0" y="58" width="1920" height="450">
+        <rect x="0" y="58" width="1920" height="450" fill="url(#fade)"/>
+      </mask>
+    </defs>
+    <g mask="url(#slot)">
+      <g id="digits"></g>
+      <text id="colon">:</text>
+    </g>
+    <text id="date" x="120" y="572"></text>
+  </svg>
+</div>
+<script type="text/x-wait">
+(() => {
+'use strict';
+const W = 1920, H = 1080, RAD = Math.PI / 180, DAY = 864e5;
+const $ = id => document.getElementById(id);
+const stage = $('stage'), canvas = $('sky'), ctx = canvas.getContext('2d'), face = $('face');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const css = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
+
+/* Mix two colours. Green never falls below both red and blue, so purple cannot appear. */
+function mix(a, b, t) {
+  const c = [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
+  c[1] = Math.max(c[1], Math.min(c[0], c[2]));
+  return c;
+}
+
+/* ---------- Sun and moon (approximate) ---------- */
+function sun(ms) {
+  const d = ms / DAY + 2440587.5 - 2451545;
+  const g = (357.529 + 0.98560028 * d) * RAD;
+  const L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * RAD;
+  const e = (23.439 - 0.00000036 * d) * RAD;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / RAD;
+  const dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const lst = (18.697374558 + 24.06570982441908 * d) * 15 + CITY.lon;
+  const ha = ((lst - ra) % 360 + 540) % 360 - 180;            // hour angle, 0 at solar noon
+  const la = CITY.lat * RAD;
+  const alt = Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha * RAD)) / RAD;
+  const c0 = (Math.sin(-0.833 * RAD) - Math.sin(la) * Math.sin(dec)) / (Math.cos(la) * Math.cos(dec));
+  const half = Math.acos(clamp(c0, -0.999, 0.999)) / RAD;     // hour angle of sunset
+  return { alt, ha, half };
+}
+const moonPhase = ms => {                                       // 0 new, .5 full
+  const x = (ms - Date.UTC(2000, 0, 6, 18, 14)) / DAY / 29.530588853;
+  return x - Math.floor(x);
+};
+
+/* ---------- Sky colours: top, two middle tones, horizon ---------- */
+const SKY_END = 900, POS = [0, .62, .84, 1];
+const NIGHT  = [[10,18,32],   [17,32,48],    [20,36,54],    [22,40,58]];     // #0A1220 .. #16283A
+const DUSK   = [[39,75,102],  [62,104,122],  [222,168,122], [242,145,90]];   // #274B66 .. #F2915A
+const GOLDEN = [[134,180,204],[185,207,196], [240,211,160], [255,208,138]];  // #86B4CC .. #FFD08A
+const DAYSKY = [[76,154,201], [157,202,224], [186,219,232], [207,231,238]];  // #4C9AC9 .. #CFE7EE
+const KEYS = [[-13, NIGHT], [-4, DUSK], [-2, DUSK], [3.5, GOLDEN], [7, GOLDEN], [15, DAYSKY]];
+
+function palette(alt) {
+  if (alt <= KEYS[0][0]) return KEYS[0][1];
+  for (let i = 1; i < KEYS.length; i++) {
+    if (alt <= KEYS[i][0]) {
+      const t = smooth(KEYS[i - 1][0], KEYS[i][0], alt);
+      return KEYS[i][1].map((c, n) => mix(KEYS[i - 1][1][n], c, t));
+    }
+  }
+  return DAYSKY;
+}
+function skyAt(pal, y) {
+  const u = clamp(y / SKY_END);
+  let i = 1;
+  while (i < 3 && u > POS[i]) i++;
+  return mix(pal[i - 1], pal[i], (u - POS[i - 1]) / (POS[i] - POS[i - 1]));
+}
+function luminance(c) {
+  const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return .2126 * r + .7152 * g + .0722 * b;
+}
+const contrast = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+
+/* ---------- Skyline, built once from fixed seeds ---------- */
+function random(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const bump = (x, c, s) => Math.exp(-Math.pow((x - c) / s, 2));
+
+function buildLayer(o) {
+  const r = random(o.seed), between = (a, b) => a + (b - a) * r();
+  const L = { body: new Path2D(), roofs: new Path2D(), light: new Path2D(), panes: new Path2D(), lamps: [] };
+  let x = -24, last = -1;
+  while (x < W + 24) {
+    const w = Math.round(between(o.w[0], o.w[1]));
+    const top = Math.round(o.ridge(x + w / 2) - between(0, o.vary));
+    const rh = Math.round(between(o.roof[0], o.roof[1]));
+    let kind = Math.floor(r() * 4);
+    if (kind === last) kind = (kind + 1) % 4;
+    last = kind;
+    L.body.rect(x, top, w + 1, H - top);
+    if (r() < .5) L.light.rect(x, top, w, H - top);
+
+    const roof = new Path2D();
+    if (kind === 0) {                       // gable
+      roof.moveTo(x - 2, top); roof.lineTo(x + w / 2, top - rh); roof.lineTo(x + w + 2, top); roof.closePath();
+    } else if (kind === 1) {                // hipped
+      roof.moveTo(x - 2, top); roof.lineTo(x + w * .24, top - rh); roof.lineTo(x + w * .76, top - rh);
+      roof.lineTo(x + w + 2, top); roof.closePath();
+    } else if (kind === 2) {                // single slope
+      roof.moveTo(x - 2, top); roof.lineTo(x + w * .12, top - rh * .9); roof.lineTo(x + w + 2, top); roof.closePath();
+    } else {                                // low parapet with an attic room
+      roof.rect(x - 1, top - 5 * o.k, w + 2, 5 * o.k + 1);
+      roof.rect(x + w * .3, top - rh * .85, w * .36, rh * .85);
+    }
+    if (r() < .6) {                         // chimney
+      const cw = 5 * o.k, cx = x + w * between(.6, .8);
+      roof.rect(cx, top - rh - 3 * o.k, cw, rh + 3 * o.k);
+      roof.rect(cx - o.k, top - rh - 4.5 * o.k, cw + 2 * o.k, 2 * o.k);
+    }
+    L.body.addPath(roof); L.roofs.addPath(roof);
+
+    const [ww, wh, gx, gy] = o.pane;
+    const cols = Math.max(1, Math.floor((w - 8 * o.k + gx) / (ww + gx)));
+    const x0 = x + (w - (cols * ww + (cols - 1) * gx)) / 2;
+    for (let row = 0; row < o.rows; row++) for (let c = 0; c < cols; c++) {
+      const px = Math.round(x0 + c * (ww + gx)), py = Math.round(top + 9 * o.k + row * (wh + gy));
+      if (py > H - 12 || r() < .16) continue;
+      L.panes.rect(px, py, ww, wh);
+      if (r() < o.lit) L.lamps.push({ x: px, y: py, w: ww, h: wh, sort: r() });
+    }
+    x += w;
+  }
+  /* One by one: every lamp has its own minute after sunset, and its own bedtime. */
+  L.lamps.sort((a, b) => a.sort - b.sort).forEach((l, i, all) => {
+    l.on = 3 + (i + r() * .8) / all.length * 145;               // minutes after sunset
+    l.late = r() < .1;                                          // the few that stay awake
+    l.off = l.late ? between(30, 150) : between(2, 105);        // before sunrise, or after midnight
+  });
+  return L;
+}
+const back = buildLayer({
+  seed: 1755, k: 1, w: [30, 56], vary: 22, roof: [13, 23], pane: [6, 9, 7, 9], rows: 9, lit: .26,
+  ridge: x => 938 - 96 * bump(x, 1290, 520) - 24 * bump(x, 260, 260)
+});
+const front = buildLayer({
+  seed: 1147, k: 1.7, w: [68, 118], vary: 34, roof: [22, 36], pane: [11, 17, 14, 17], rows: 5, lit: .3,
+  ridge: x => 1012 - 40 * bump(x, 540, 420) - 24 * bump(x, 1740, 300)
+});
+/* A small old church at the top of the hill */
+(() => {
+  const p = back.body, x = 1246, y = 846;
+  p.rect(x, y - 24, 88, 200);
+  p.moveTo(x + 18, y - 24); p.lineTo(x + 44, y - 42); p.lineTo(x + 70, y - 24); p.closePath();
+  for (const tx of [x - 4, x + 70]) {
+    p.rect(tx, y - 52, 22, 120);
+    p.moveTo(tx - 2, y - 52); p.lineTo(tx + 11, y - 74); p.lineTo(tx + 24, y - 52); p.closePath();
+  }
+})();
+
+/* Fixed stars, kept clear of the numerals */
+const stars = (() => {
+  const r = random(38), list = [];
+  while (list.length < 38) {
+    const x = 40 + r() * 1840, y = 36 + r() * 720;
+    if (x < 1520 && y < 620) continue;
+    if (list.some(s => Math.hypot(s.x - x, s.y - y) < 70)) { if (r() < .97) continue; }
+    list.push({ x, y, r: .9 + r() * r() * 1.8, a: .45 + r() * .5 });
+  }
+  return list;
+})();
+
+/* Fine neutral grain so dark gradients do not band on a TV */
+const grain = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 160;
+  const g = c.getContext('2d'), im = g.createImageData(160, 160), r = random(9);
+  for (let i = 0; i < im.data.length; i += 4) {
+    const v = r() < .5 ? 0 : 255;
+    im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = r() * 7;
+  }
+  g.putImageData(im, 0, 0);
+  return ctx.createPattern(c, 'repeat');
+})();
+
+/* ---------- Drawing ---------- */
+let quality = 1;
+function glow(x, y, r, colour, a) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, css(colour, a)); g.addColorStop(.35, css(colour, a * .42)); g.addColorStop(1, css(colour, 0));
+  ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+function drawSun(s) {
+  if (s.alt < -9) return;
+  const x = 110 + 1700 * (s.ha + s.half) / (2 * s.half), y = 940 - s.alt * 9.9;
+  const low = 1 - smooth(2, 18, s.alt), seen = smooth(-9, 0, s.alt);
+  glow(x, y, 420 + 220 * low, mix([255, 238, 196], [255, 204, 132], low), .5 * seen);
+  ctx.fillStyle = css(mix([255, 246, 214], [255, 214, 142], low));
+  ctx.beginPath(); ctx.arc(x, y, 50 + 8 * low, 0, 7); ctx.fill();
+}
+function drawMoon(s, ms) {
+  const vis = smooth(0, -6, s.alt);
+  const since = (s.ha < 0 ? s.ha + 360 : s.ha) - s.half, night = 360 - 2 * s.half;
+  if (since < 0 || since > night) return;
+  const p = since / night, x = 110 + 1700 * p, y = 940 - 285 * Math.sin(Math.PI * p), R = 44;
+  let f = moonPhase(ms);
+  const full = (1 - Math.cos(2 * Math.PI * f)) / 2;
+  ctx.globalAlpha = clamp(.25 + vis);
+  glow(x, y, 230, [214, 226, 222], .06 + .16 * full);
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = '#1C3040'; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
+  if (f > .5) { ctx.scale(-1, 1); f = 1 - f; }                 // waning: lit on the left
+  const k = Math.cos(2 * Math.PI * f);
+  ctx.fillStyle = '#F4EBD3';
+  ctx.beginPath();
+  ctx.arc(0, 0, R, -Math.PI / 2, Math.PI / 2);
+  ctx.ellipse(0, 0, Math.abs(k) * R, R, 0, Math.PI / 2, -Math.PI / 2, k > 0);
+  ctx.fill();
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function drawLayer(L, colour, tint, night, lampGlow) {
+  ctx.fillStyle = css(colour); ctx.fill(L.body);
+  ctx.fillStyle = `rgba(255,244,220,${tint})`; ctx.fill(L.light);
+  ctx.fillStyle = 'rgba(0,8,12,.16)'; ctx.fill(L.roofs); ctx.fill(L.panes);
+  if (!night) return;
+  for (const l of L.lamps) {
+    const off = l.late ? night.length - l.off : night.midnight + l.off;
+    const a = clamp(night.since - l.on) * clamp(off - night.since);
+    if (a <= 0) continue;
+    ctx.fillStyle = `rgba(255,200,107,${.13 * a})`;
+    ctx.fillRect(l.x - lampGlow, l.y - lampGlow, l.w + 2 * lampGlow, l.h + 2 * lampGlow);
+    ctx.fillStyle = `rgba(255,200,107,${a})`;                  // #FFC86B
+    ctx.fillRect(l.x, l.y, l.w, l.h);
+  }
+}
+function drawScene(ms, minutes) {
+  const s = sun(ms), pal = palette(s.alt);
+  ctx.setTransform(quality, 0, 0, quality, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, SKY_END);
+  for (let i = 0; i <= 30; i++) g.addColorStop(i / 30, css(skyAt(pal, SKY_END * i / 30)));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  const starlight = smooth(-6, -14, s.alt);
+  if (starlight > 0) for (const st of stars) {
+    ctx.fillStyle = `rgba(255,246,226,${st.a * starlight})`;
+    ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 7); ctx.fill();
+  }
+  drawSun(s);
+  const dark = Math.abs(s.ha) >= s.half;
+  if (dark) drawMoon(s, ms);
+  ctx.fillStyle = grain; ctx.fillRect(0, 0, W, SKY_END);
+
+  let night = null;
+  if (dark) {
+    const since = ((s.ha < 0 ? s.ha + 360 : s.ha) - s.half) * 4;           // one degree = four minutes
+    night = { since, length: (360 - 2 * s.half) * 4, midnight: since - (minutes < 720 ? minutes : minutes - 1440) };
+  }
+  const light = smooth(-11, 8, s.alt);
+  const far = mix(mix([12, 23, 34], [30, 52, 65], light), pal[3], .2 * light);
+  drawLayer(back, far, .035 + .02 * light, night, 2);
+  drawLayer(front, mix([6, 12, 18], [16, 32, 42], light), .03, night, 4);
+  return pal;
+}
+
+/* ---------- Numerals ---------- */
+const NS = 'http://www.w3.org/2000/svg', BASE = 470, TALL = 380, LEFT = 110;
+const digits = $('digits'), colon = $('colon'), dateLine = $('date');
+const slots = [{}, {}, {}, {}];
+(function measure() {
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = "400 1000px 'Readex Pro','Segoe UI',Tahoma,sans-serif";
+  const size = TALL / ((c.measureText('0').actualBoundingBoxAscent || 715) / 1000);  // digits really are 380 px tall
+  const wide = Math.max(...'0123456789'.split('').map(d => c.measureText(d).width)) * size / 1000;
+  const cm = c.measureText(':'), cw = cm.width * size / 1000;
+  digits.style.fontSize = colon.style.fontSize = size + 'px';
+  slots.forEach((s, i) => s.x = LEFT + wide * (i + .5) + (i > 1 ? cw : 0));
+  colon.setAttribute('x', LEFT + wide * 2 + cw / 2);
+  const mid = ((cm.actualBoundingBoxAscent || 520) - (cm.actualBoundingBoxDescent || 0)) / 2 * size / 1000;
+  colon.setAttribute('y', BASE - (TALL / 2 - mid));
+})();
+
+function setDigits(str, slide) {
+  slots.forEach((s, i) => {
+    if (s.ch === str[i]) return;
+    const old = s.el, t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', s.x); t.setAttribute('y', BASE); t.textContent = str[i];
+    digits.appendChild(t); s.el = t; s.ch = str[i];
+    if (!old) return;
+    if (slide && t.animate) {
+      const how = { duration: 600, easing: 'cubic-bezier(.3,.05,.15,1)', fill: 'both' };
+      t.animate([{ transform: 'translateY(450px)' }, { transform: 'translateY(0px)' }], how);
+      old.animate([{ transform: 'translateY(0px)' }, { transform: 'translateY(-450px)' }], how);
+      setTimeout(() => old.remove(), 620);
+    } else old.remove();
+  });
+}
+const clockFormat = new Intl.DateTimeFormat('en-GB', { timeZone: CITY.zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const dateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: CITY.zone, weekday: 'long', day: 'numeric', month: 'long' });
+const INK = [18, 34, 44], WARM = [255, 241, 220], inkL = luminance(INK), warmL = luminance(WARM);
+
+let preview = null, first = true;
+function render(ms) {
+  const part = {};
+  clockFormat.formatToParts(ms).forEach(p => part[p.type] = p.value);
+  const hh = +part.hour, mm = +part.minute, minutes = hh * 60 + mm + (ms % 60000) / 60000;
+  const pal = drawScene(ms, minutes);
+
+  /* In the fast preview the minutes step by ten, so they stay readable. */
+  const shown = preview ? Math.floor(mm / 10) * 10 : mm;
+  const text = String(hh).padStart(2, '0') + String(shown).padStart(2, '0');
+  setDigits(text, !first && !preview && !calm.matches);
+  const date = dateFormat.format(ms).replace(/,/g, '');
+  if (dateLine.textContent !== date) dateLine.textContent = date;
+  face.setAttribute('aria-label', text.slice(0, 2) + ':' + text.slice(2) + ', ' + date + ', ' + CITY.name);
+
+  /* Ink or warm white: whichever has the better worst-case contrast on the sky behind the text */
+  const behind = [90, 280, 470, 570].map(y => luminance(skyAt(pal, y)));
+  const ink = Math.min(...behind.map(l => contrast(l, inkL))), warm = Math.min(...behind.map(l => contrast(l, warmL)));
+  face.style.color = css(ink > warm ? INK : WARM);
+
+  /* 30% dimmer after 11 pm, back to full by 6 am */
+  const dim = minutes >= 720 ? smooth(1380, 1388, minutes) : 1 - smooth(350, 360, minutes);
+  face.style.opacity = (1 - .3 * dim).toFixed(3);
+
+  /* A figure of eight, 24 px across, once every ten minutes */
+  if (calm.matches) face.style.transform = 'none';
+  else {
+    const a = (Date.now() % 600000) / 600000 * 2 * Math.PI;
+    face.style.transform = `translate(${(12 * Math.sin(a)).toFixed(2)}px,${(6 * Math.sin(2 * a)).toFixed(2)}px)`;
+  }
+  first = false;
+}
+
+/* ---------- Running ---------- */
+function tick() {
+  if (!preview) render(Date.now());
+  setTimeout(tick, 1005 - Date.now() % 1000);
+}
+function endPreview() { preview = null; face.classList.remove('fast'); render(Date.now()); }
+function frame(now) {
+  if (!preview) return;
+  if (preview.t0 === null) preview.t0 = now;
+  const k = (now - preview.t0) / (DAY_PREVIEW_SECONDS * 1000);
+  if (k >= 1) return endPreview();
+  render(preview.from + k * DAY);
+  requestAnimationFrame(frame);
+}
+addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.code !== 'KeyT' && e.key.toLowerCase() !== 't')) return;
+  if (calm.matches) return;
+  if (preview) return endPreview();
+  preview = { from: Date.now(), t0: null };
+  face.classList.add('fast');
+  requestAnimationFrame(frame);
+});
+function fit() {
+  const k = Math.min(innerWidth / W, innerHeight / H);
+  stage.style.transform = `translate(${(innerWidth - W * k) / 2}px,${(innerHeight - H * k) / 2}px) scale(${k})`;
+  quality = clamp(k * (devicePixelRatio || 1), 1, 2);
+  canvas.width = Math.round(W * quality); canvas.height = Math.round(H * quality);
+  if (!preview) render(Date.now());
+}
+addEventListener('resize', fit);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !preview) render(Date.now()); });
+if (calm.addEventListener) calm.addEventListener('change', () => preview ? endPreview() : render(Date.now()));
+fit();
+tick();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

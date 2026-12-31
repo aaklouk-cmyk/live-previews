@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="t" font-family="'Readex Pro','Segoe UI',Tahoma,sans-serif">
+  <title id="t">بطاقة عيد الفطر: عيدكم مبارك، من عائلة نسمة</title>
+  <defs>
+    <!-- المربع الوحيد: نصف قطره 575، أي نصف ضلعه 406.6 -->
+    <rect id="square" x="-406.6" y="-406.6" width="813.2" height="813.2"/>
+
+    <!-- النجمة الثمانية: مربعان بينهما 45 درجة -->
+    <g id="star">
+      <use href="#square" transform="rotate(0)"/>
+      <use href="#square" transform="rotate(45)"/>
+    </g>
+
+    <!-- امتداد أضلاع المربع نفسه -->
+    <path id="sides" fill="none" d="M-1600 -406.6H1600M-1600 406.6H1600M-406.6 -1600V1600M406.6 -1600V1600"/>
+
+    <!-- فتحة كل ورقة: أصغر من التي فوقها ومدارة 7.5 درجات -->
+    <mask id="hole1" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540)"/>
+    </mask>
+    <mask id="hole2" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(7.5) scale(.852)"/>
+    </mask>
+    <mask id="hole3" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(15) scale(.717)"/>
+    </mask>
+    <mask id="hole4" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(22.5) scale(.592)"/>
+    </mask>
+    <mask id="hole5" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(30) scale(.479)"/>
+    </mask>
+    <mask id="hole6" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(37.5) scale(.376)"/>
+    </mask>
+
+    <!-- ظل قصير إلى أسفل اليسار -->
+    <filter id="drop" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470" color-interpolation-filters="sRGB">
+      <feDropShadow dx="-7" dy="9" stdDeviation="5" flood-color="#0C2C22" flood-opacity=".42"/>
+    </filter>
+  </defs>
+
+  <!-- العمق المضيء -->
+  <rect width="1080" height="1350" fill="#FFE3A3"/>
+
+  <!-- الرمز: هلال رفيع مقصوص، 148 بكسل -->
+  <g filter="url(#drop)">
+    <path transform="translate(536 540)" fill="#1F5A46" d="M9.5 -73.4A74 74 0 1 1 -67.8 29.6A66 66 0 1 0 9.5 -73.4Z"/>
+  </g>
+
+  <!-- الورقات من الأعمق إلى الأمامية. الظل على المجموعة الخارجية حتى يتبع حافة الفتحة -->
+  <g filter="url(#drop)"><g mask="url(#hole6)"><rect x="-60" y="-60" width="1200" height="1470" fill="#D6D292"/></g></g>
+  <g filter="url(#drop)"><g mask="url(#hole5)"><rect x="-60" y="-60" width="1200" height="1470" fill="#ACBC80"/></g></g>
+  <g filter="url(#drop)"><g mask="url(#hole4)"><rect x="-60" y="-60" width="1200" height="1470" fill="#83A370"/></g></g>
+  <g filter="url(#drop)"><g mask="url(#hole3)"><rect x="-60" y="-60" width="1200" height="1470" fill="#5D8961"/></g></g>
+  <g filter="url(#drop)"><g mask="url(#hole2)"><rect x="-60" y="-60" width="1200" height="1470" fill="#3C7153"/></g></g>
+  <g filter="url(#drop)">
+    <g mask="url(#hole1)">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#1F5A46"/>
+      <!-- الشبكة: امتداد أضلاع مربعات النجمة الأولى ثم الثانية -->
+      <g stroke="#6FA488">
+        <g stroke-width="2" stroke-opacity=".55">
+          <use href="#sides" transform="translate(540 540) rotate(0)"/>
+          <use href="#sides" transform="translate(540 540) rotate(45)"/>
+        </g>
+        <g stroke-width="1.6" stroke-opacity=".3">
+          <use href="#sides" transform="translate(540 540) rotate(7.5) scale(.852)"/>
+          <use href="#sides" transform="translate(540 540) rotate(52.5) scale(.852)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- التهنئة -->
+  <text x="990" y="1232" direction="rtl" text-anchor="start" font-size="120" font-weight="700" fill="#FFF4DC">عيدكم مبارك</text>
+  <text x="990" y="1304" direction="rtl" text-anchor="start" font-size="42" font-weight="400" fill="#FFF4DC">من عائلة نسمة</text>
+</svg>

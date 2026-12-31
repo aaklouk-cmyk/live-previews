@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "الوجه، ينظر إلى الكاميرا مباشرة",
+  "en": "Face, looking straight at the camera"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "الكاميرا أو الهاتف بمستوى العينين، على بعد 100 سم، بتقريب 2x",
+  "en": "Camera or phone at eye level, 100 cm away, 2x zoom"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء ناعم عرضه 50 سم أمام الوجه وفوقه، على بعد 60 سم ومائل 45 درجة",
+  "en": "Soft light 50 cm wide, in front of and above the face, 60 cm away, tilted 45 degrees"
+ },
+ {
+  "n": 4,
+  "kind": "card",
+  "ar": "لوح أبيض أفقي تحت الذقن بمسافة 40 سم",
+  "en": "White board held flat, 40 cm below the chin"
+ },
+ {
+  "n": 5,
+  "kind": "backdrop",
+  "ar": "خلفية رمادية فاتحة على بعد 150 سم خلف الوجه",
+  "en": "Light grey backdrop, 150 cm behind"
+ }
+]

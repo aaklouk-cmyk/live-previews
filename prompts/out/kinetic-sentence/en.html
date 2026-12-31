@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start small, but start today</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#141414}
+  #stage{position:absolute;inset:0;margin:auto;display:block;overflow:hidden;
+    width:min(100vw,56.25vh);height:min(100vh,177.7778vw)}
+  text{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;font-weight:700;font-size:100px}
+  .red{fill:#E5392A}.ink{fill:#141414}.off{fill:#F1F2EF}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<svg id="stage" viewBox="0 0 1080 1920" role="img" aria-label="Start small, but start today. Sunday Notes.">
+  <defs><clipPath id="hole"><text id="wBut">but</text></clipPath></defs>
+
+  <!-- 1 + 2: scale jump, then push -->
+  <g id="A">
+    <rect class="red" width="1080" height="1920"/>
+    <text id="wStart" class="off">Start</text>
+    <text id="wSmall" class="ink">small,</text>
+  </g>
+
+  <!-- 3: window. An ink plate with the word cut out of it -->
+  <g id="B">
+    <rect class="ink" width="1080" height="1920"/>
+    <g clip-path="url(#hole)">
+      <rect class="off" width="1080" height="1920"/>
+      <rect id="slab" class="red" width="1080" height="1920"/>
+    </g>
+  </g>
+
+  <!-- 4: the hit, then the ground flips behind it -->
+  <g id="C">
+    <rect class="off" width="1080" height="1920"/>
+    <rect id="flip" class="red" width="1080" height="1920"/>
+    <text id="wHit" class="ink">start</text>
+  </g>
+
+  <!-- 5: rows -->
+  <g id="D">
+    <rect id="dBase" class="off" width="1080" height="1920"/>
+    <g id="r1"><rect class="off" width="1080" height="641"/></g>
+    <g id="r0"><rect class="red" width="1080" height="641"/></g>
+    <g id="r2"><rect class="ink" width="1080" height="641"/></g>
+  </g>
+
+  <!-- poster -->
+  <g id="P">
+    <rect class="off" width="1080" height="1921"/>
+    <text id="pStart" class="red">start</text>
+    <text id="pLine1" class="ink">Start small,</text>
+    <text id="pBut" class="ink">but</text>
+    <text id="pToday" class="ink">today</text>
+    <text id="pSign" class="ink">Sunday Notes</text>
+  </g>
+</svg>
+
+<script type="text/x-wait">
+(function(){
+  'use strict';
+  /* Strongest word: the second "start". Everything before it builds up to it,
+     and "today" is the word that remains after the hit.
+     One move per word: Start = scale jump, small = push, but = window, start = flip, today = rows. */
+  var DUR=8, FONT="'Readex Pro','Segoe UI',Tahoma,sans-serif", NS='http://www.w3.org/2000/svg';
+  var $=function(id){ return document.getElementById(id); };
+  function seg(t,a,b){ var p=(t-a)/(b-a); return p<0?0:p>1?1:p; }
+  function mix(a,b,p){ return a+(b-a)*p; }
+  // fast start, heavy stop
+  function hit(p){ return p>=1?1:(1-Math.pow(2,-9*p))/(1-Math.pow(2,-9)); }
+  function out4(p){ return 1-Math.pow(1-p,4); }
+  function show(e,v){ e.style.display=v?'':'none'; }
+  function n2(n){ return Math.round(n*1000)/1000; }
+
+  var ctx=document.createElement('canvas').getContext('2d');
+  function ink(s){ ctx.font='700 100px '+FONT; var m=ctx.measureText(s);
+    var o={l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent};
+    o.w=o.l+o.r; return o; }
+  // place a word by the left edge of its ink and its baseline; k = font size / 100
+  function put(e,m,left,base,k){ e.setAttribute('transform','translate('+n2(left+m.l*k)+' '+n2(base)+') scale('+n2(k)+')'); }
+  function mid(m,cy,k){ return cy+(m.a-m.d)/2*k; }
+
+  var CY=930;
+  var mStart=ink('Start'), mSmall=ink('small,'), mBut=ink('but'), mHit=ink('start'),
+      mToday=ink('today'), mLine1=ink('Start small,'), mSign=ink('Sunday Notes');
+
+  /* window word */
+  var kBut=960/mBut.w; put($('wBut'),mBut,60,mid(mBut,CY,kBut),kBut);
+
+  /* rows: three words per row, one screen apart, so only one is whole at rest */
+  var kT=930/mToday.w, rows=[$('r0'),$('r1'),$('r2')], tiles=[[],[],[]], cls=['ink','ink','off'];
+  rows.forEach(function(g,i){
+    g.firstElementChild.setAttribute('y',640*i);
+    [-1,0,1].forEach(function(j){
+      var x=document.createElementNS(NS,'text'); x.textContent='today'; x.setAttribute('class',cls[i]);
+      g.appendChild(x); tiles[i].push(x);
+    });
+  });
+  function rowBase(i){ return mid(mToday,640*i+320,kT); }
+
+  /* poster layout: tight lines from one left edge, strongest word exactly 3x */
+  var PX=60, kBig=960/mHit.w, kS=kBig/3, GAP=44, y=470, base={};
+  y+=mLine1.a*kS; base.l1=y;
+  y+=GAP+mBut.a*kS; base.but=y;
+  y+=GAP+mHit.a*kBig; base.big=y;
+  y+=GAP+mToday.a*kS; base.today=y;
+  var kSign=.46, SIGN_Y=1540;
+
+  function render(t){
+    /* ---- 0 to 1.7 ---- */
+    var A=t<1.72 || t>=7.6; show($('A'),A);
+    show($('wStart'),t<1.4); show($('wSmall'),t>=1&&t<1.72);
+    if(t<1.72){
+      var w=t<.5 ? mix(2700,1900,hit(seg(t,0,.2))) : mix(1900,360,hit(seg(t,.5,.74)));
+      var k=w/mStart.w, sx=1, left=540-w/2;
+      var kSm=900/mSmall.w, L=mix(1150,90,hit(seg(t,1,1.3)));
+      if(t>=1){
+        var touch=720+22, over=Math.max(0,touch-L);          // how far it has been shoved
+        left=360-over*1.5;                                    // it leaves faster than its pusher
+        sx=1-.16*Math.sin(Math.PI*Math.min(1,over/260));      // the shoulder squeezes it
+        put($('wSmall'),mSmall,L,mid(mSmall,CY,kSm),kSm);
+      }
+      $('wStart').setAttribute('transform','translate('+n2(left+mStart.l*k*sx)+' '+n2(mid(mStart,CY,k))+') scale('+n2(k*sx)+' '+n2(k)+')');
+    }
+
+    /* ---- 1.5 to 3.4, completely still from 2.8 ---- */
+    show($('B'),t>=1.5&&t<3.4);
+    $('B').setAttribute('transform','translate(0 '+n2(-1920*(1-hit(seg(t,1.5,1.72))))+')');
+    var s=t<2.5 ? mix(-1080,-540,hit(seg(t,2,2.28))) : mix(-540,0,hit(seg(t,2.5,2.78)));
+    $('slab').setAttribute('x',n2(s));
+
+    /* ---- 3.4 to 4.0 ---- */
+    show($('C'),t>=3.4&&t<4.06);
+    var kH=1080/mHit.w*mix(1.35,1,hit(seg(t,3.4,3.54)));
+    put($('wHit'),mHit,540-mHit.w*kH/2,mid(mHit,CY,kH),kH);
+    $('flip').setAttribute('y',n2(1920*(1-hit(seg(t,3.6,3.78)))));
+
+    /* ---- 3.8 to 5.2 ---- */
+    show($('D'),t>=3.8&&t<5.2); show($('dBase'),t>=4.06);
+    if(t>=3.8&&t<5.2){
+      var e=1080*(1-hit(seg(t,3.8,4.04))), o=1080*(1-out4(seg(t,4.15,4.65))), q=hit(seg(t,4.7,4.98));
+      rows.forEach(function(g,i){
+        var dir=i===1?-1:1;                                   // outer rows run left, middle row runs right
+        g.setAttribute('transform','translate('+n2(dir*e-(i===1?0:1100*q))+' 0)');
+        show(g,i===1||q<1);
+        tiles[i].forEach(function(x,j){
+          put(x,mToday,75+dir*o+1080*(j-1),rowBase(i),kT);
+          show(x,j===1||t<4.7);
+        });
+      });
+    }
+
+    /* ---- 5.2 to 8 ---- */
+    show($('P'),t>=5.2);
+    $('P').setAttribute('transform','translate(0 '+n2(-1925*out4(seg(t,7.6,7.98)))+')');
+    if(t>=5.2){
+      var a=hit(seg(t,5.2,5.52));
+      put($('pToday'),mToday,mix(75,PX,a),mix(rowBase(1),base.today,a),mix(kT,kS,a));
+      put($('pStart'),mHit,mix(-1150,PX,hit(seg(t,5.3,5.62))),base.big,kBig);
+      put($('pBut'),mBut,mix(1150,PX,hit(seg(t,5.45,5.77))),base.but,kS);
+      put($('pLine1'),mLine1,mix(-1150,PX,hit(seg(t,5.6,5.92))),base.l1,kS);
+      put($('pSign'),mSign,mix(-600,PX,hit(seg(t,5.75,6.05))),SIGN_Y,kSign);
+    }
+  }
+
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)'), raf=0, t0=null;
+  function tick(now){ if(t0===null) t0=now; render(((now-t0)/1000)%DUR); raf=requestAnimationFrame(tick); }
+  function start(){ cancelAnimationFrame(raf); t0=null; if(mq.matches) render(7); else raf=requestAnimationFrame(tick); }
+  if(mq.addEventListener) mq.addEventListener('change',start); else if(mq.addListener) mq.addListener(start);
+  start();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="t d" font-family="'Readex Pro','Segoe UI',Tahoma,sans-serif">
+  <title id="t">Shakshuka for 4 people</title>
+  <desc id="d">Fry onion and pepper in oil for 8 minutes, stir in garlic and spices for 2, simmer tomatoes for 12, add eggs, cover and scatter parsley for 6. 28 minutes in total.</desc>
+
+  <rect width="1080" height="1350" fill="#F4EFE3"/>
+
+  <!-- The path: two bends, ending under the plate -->
+  <path d="M70 320H880A120 120 0 0 1 880 560H170A90 90 0 0 0 80 650V995A90 90 0 0 0 170 1085H700" fill="none" stroke="#E3B34C" stroke-width="84" stroke-linecap="round"/>
+
+  <!-- Title -->
+  <g fill="#26190F" text-anchor="end">
+    <text x="1020" y="140" font-size="130" font-weight="700">Shakshuka</text>
+    <text x="1020" y="200" font-size="40">Serves 4 people</text>
+  </g>
+
+  <!-- INGREDIENTS -->
+  <!-- Olive oil: bottle and three drops -->
+  <g transform="translate(130 320)">
+    <rect x="-37" y="-82" width="30" height="20" rx="5" fill="#8A5A33"/>
+    <path d="M-34 -68h24v28c0 14 20 18 20 40v62a14 14 0 0 1-14 14h-36a14 14 0 0 1-14-14v-62c0-22 20-26 20-40z" fill="#5F6E2B"/>
+    <rect x="-46" y="10" width="48" height="58" rx="10" fill="#CFC845"/>
+    <path d="M38 -60C46 -48 49 -42 49 -36A11 11 0 0 1 27 -36C27 -42 30 -48 38 -60Z" fill="#7F851B"/>
+    <path d="M38 -16C46 -4 49 2 49 8A11 11 0 0 1 27 8C27 2 30 -4 38 -16Z" fill="#7F851B"/>
+    <path d="M38 28C46 40 49 46 49 52A11 11 0 0 1 27 52C27 46 30 40 38 28Z" fill="#7F851B"/>
+  </g>
+
+  <!-- Onion: one -->
+  <g transform="translate(315 320)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-12 56l-5 15M0 58v15M12 56l5 15" fill="none" stroke="#B98A4E" stroke-width="5"/>
+    <rect x="-6" y="-76" width="12" height="28" rx="6" fill="#B98A4E"/>
+    <path d="M0 -62C6 -44 62 -36 62 10C62 46 30 60 0 60C-30 60 -62 46 -62 10C-62 -36 -6 -44 0 -62Z" fill="#93406B"/>
+    <path d="M0 -44C-36 -18 -36 30 -10 54M0 -44C36 -18 36 30 10 54" fill="none" stroke="#D49ABA" stroke-width="4"/>
+  </g>
+
+  <!-- Red pepper: one -->
+  <g transform="translate(505 320)" stroke-linecap="round" fill="none">
+    <path d="M-8 -34C-30 -52 -62 -40 -58 0C-55 40 -36 70 -18 68C-8 67 -6 62 0 62C6 62 8 67 18 68C36 70 55 40 58 0C62 -40 30 -52 8 -34C4 -31 -4 -31 -8 -34Z" fill="#CF2F1E"/>
+    <path d="M-16 -18C-26 10 -22 38 -12 54M16 -18C26 10 22 38 12 54" stroke="#971D12" stroke-width="4"/>
+    <path d="M-43 -14C-45 4 -41 20 -35 32" stroke="#F0917F" stroke-width="6"/>
+    <path d="M0 -44C0 -58 5 -66 13 -70" stroke="#3F7A35" stroke-width="12"/>
+    <path d="M-26 -37C-14 -52 14 -52 26 -37C14 -27 -14 -27 -26 -37Z" fill="#3F7A35"/>
+  </g>
+
+  <!-- Garlic: three cloves -->
+  <g transform="translate(840 560)" fill="#FCF6EA" stroke="#9C7F93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-42 12) rotate(-16)">
+      <path d="M0 -58C10 -26 30 -8 28 24C26 48 -20 48 -24 22C-26 -6 -6 -26 0 -58Z"/>
+      <path d="M2 -34C8 -12 15 2 12 28" fill="none"/>
+    </g>
+    <g transform="translate(42 12) rotate(16)">
+      <path d="M0 -58C10 -26 30 -8 28 24C26 48 -20 48 -24 22C-26 -6 -6 -26 0 -58Z"/>
+      <path d="M2 -34C8 -12 15 2 12 28" fill="none"/>
+    </g>
+    <g transform="translate(-2 4)">
+      <path d="M0 -58C10 -26 30 -8 28 24C26 48 -20 48 -24 22C-26 -6 -6 -26 0 -58Z"/>
+      <path d="M2 -34C8 -12 15 2 12 28" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Spices: two spoons, cumin and paprika -->
+  <g transform="translate(675 560)">
+    <g transform="translate(-33 0) rotate(-6)">
+      <rect x="-6" y="-8" width="12" height="78" rx="6" fill="#747C7E"/>
+      <ellipse cx="0" cy="-34" rx="27" ry="35" fill="#747C7E"/>
+      <ellipse cx="0" cy="-34" rx="20" ry="27" fill="#8A5A2B"/>
+    </g>
+    <g transform="translate(33 0) rotate(6)">
+      <rect x="-6" y="-8" width="12" height="78" rx="6" fill="#747C7E"/>
+      <ellipse cx="0" cy="-34" rx="27" ry="35" fill="#747C7E"/>
+      <ellipse cx="0" cy="-34" rx="20" ry="27" fill="#C23B1C"/>
+    </g>
+  </g>
+
+  <!-- Tomatoes: five of about 160 g -->
+  <g transform="translate(265 552)" fill="#DA432C" stroke="#A22817" stroke-width="3">
+    <circle cx="-27" cy="-18" r="30"/>
+    <circle cx="27" cy="-18" r="30"/>
+    <circle cx="-52" cy="32" r="30"/>
+    <circle cx="52" cy="32" r="30"/>
+    <circle cx="0" cy="34" r="30"/>
+    <path d="M-38 -34h22M-27 -42v16M16 -34h22M27 -42v16M-63 16h22M-52 8v16M41 16h22M52 8v16M-11 18h22M0 10v16" fill="none" stroke="#3F7A35" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Eggs: four -->
+  <g transform="translate(205 1085)">
+    <path transform="translate(-30 -37)" d="M0 -36C16 -36 27 -10 27 8C27 26 14 34 0 34C-14 34 -27 26 -27 8C-27 -10 -16 -36 0 -36Z" fill="#D09566"/>
+    <path transform="translate(30 -37)" d="M0 -36C16 -36 27 -10 27 8C27 26 14 34 0 34C-14 34 -27 26 -27 8C-27 -10 -16 -36 0 -36Z" fill="#B97A4C"/>
+    <path transform="translate(-30 37)" d="M0 -36C16 -36 27 -10 27 8C27 26 14 34 0 34C-14 34 -27 26 -27 8C-27 -10 -16 -36 0 -36Z" fill="#B97A4C"/>
+    <path transform="translate(30 37)" d="M0 -36C16 -36 27 -10 27 8C27 26 14 34 0 34C-14 34 -27 26 -27 8C-27 -10 -16 -36 0 -36Z" fill="#D09566"/>
+  </g>
+
+  <!-- Parsley: two sprigs -->
+  <g transform="translate(380 1088)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-30 0) rotate(-7)">
+      <path d="M0 64V-24M0 34L-20 6M0 34L20 6" stroke="#2F5F28" stroke-width="6"/>
+      <path d="M0 -46h.1M-13 -30h.1M13 -30h.1M0 -18h.1M-24 -4h.1M24 -4h.1M-26 12h.1M26 12h.1" stroke="#3F7A35" stroke-width="23"/>
+    </g>
+    <g transform="translate(32 0) rotate(7)">
+      <path d="M0 64V-24M0 34L-20 6M0 34L20 6" stroke="#2F5F28" stroke-width="6"/>
+      <path d="M0 -46h.1M-13 -30h.1M13 -30h.1M0 -18h.1M-24 -4h.1M24 -4h.1M-26 12h.1M26 12h.1" stroke="#558F45" stroke-width="23"/>
+    </g>
+  </g>
+
+  <!-- Amounts and names -->
+  <g fill="#26190F" text-anchor="middle">
+    <text x="130" y="436" font-size="40" font-weight="700">3 tbsp</text>
+    <text x="130" y="472" font-size="30">Olive oil</text>
+    <text x="315" y="436" font-size="40" font-weight="700">150 g</text>
+    <text x="315" y="472" font-size="30">Onion</text>
+    <text x="505" y="436" font-size="40" font-weight="700">200 g</text>
+    <text x="505" y="472" font-size="30">Red pepper</text>
+
+    <text x="840" y="674" font-size="40" font-weight="700">15 g</text>
+    <text x="840" y="710" font-size="30">Garlic</text>
+    <text x="675" y="674" font-size="40" font-weight="700">2 tsp</text>
+    <text x="675" y="710" font-size="30">Cumin and</text>
+    <text x="675" y="744" font-size="30">paprika</text>
+    <text x="265" y="674" font-size="40" font-weight="700">800 g</text>
+    <text x="265" y="710" font-size="30">Tomatoes</text>
+
+    <text x="205" y="1204" font-size="40" font-weight="700">4</text>
+    <text x="205" y="1240" font-size="30">Eggs</text>
+    <text x="380" y="1204" font-size="40" font-weight="700">2 tbsp</text>
+    <text x="380" y="1240" font-size="30">Parsley</text>
+  </g>
+
+  <!-- STEPS -->
+  <g fill="#26190F">
+    <circle cx="1000" cy="440" r="34"/>
+    <circle cx="460" cy="560" r="34"/>
+    <circle cx="80" cy="826" r="34"/>
+    <circle cx="506" cy="1085" r="34"/>
+  </g>
+  <g fill="#F4EFE3" font-size="40" font-weight="700" text-anchor="middle">
+    <text x="1000" y="454">1</text>
+    <text x="460" y="574">2</text>
+    <text x="80" y="840">3</text>
+    <text x="506" y="1099">4</text>
+  </g>
+  <g fill="#26190F" font-size="30">
+    <text x="905" y="402" text-anchor="end">Fry onion and</text>
+    <text x="905" y="438" text-anchor="end">pepper until soft</text>
+    <text x="905" y="480" text-anchor="end" font-weight="700" fill="#B5341F">8 minutes</text>
+
+    <text x="460" y="652" text-anchor="middle">Stir in garlic</text>
+    <text x="460" y="688" text-anchor="middle">and spices</text>
+    <text x="460" y="730" text-anchor="middle" font-weight="700" fill="#B5341F">2 minutes</text>
+
+    <text x="150" y="800">Simmer tomatoes</text>
+    <text x="150" y="836">until thick</text>
+    <text x="150" y="878" font-weight="700" fill="#B5341F">12 minutes</text>
+
+    <text x="540" y="922" text-anchor="end">Add eggs, cover,</text>
+    <text x="540" y="958" text-anchor="end">then scatter parsley</text>
+    <text x="540" y="1000" text-anchor="end" font-weight="700" fill="#B5341F">6 minutes</text>
+  </g>
+
+  <!-- PLATE -->
+  <text x="812" y="816" font-size="40" font-weight="700" text-anchor="middle" fill="#26190F">28 minutes in total</text>
+  <g transform="translate(812 1085)">
+    <!-- Time ring, clockwise from the top: 8 + 2 + 12 + 6 = 28 minutes -->
+    <g fill="none" stroke="#B5341F" stroke-width="22">
+      <path d="M0 -236A236 236 0 0 1 230.08 52.51"/>
+      <path d="M230.08 52.51A236 236 0 0 1 184.51 147.14"/>
+      <path d="M184.51 147.14A236 236 0 0 1 -230.08 -52.51"/>
+      <path d="M-230.08 -52.51A236 236 0 0 1 0 -236"/>
+    </g>
+    <path d="M0 -222V-250M216.4 49.4L243.7 55.6M173.6 138.4L195.5 155.9M-216.4 -49.4L-243.7 -55.6" stroke="#F4EFE3" stroke-width="8"/>
+
+    <!-- 430 px plate -->
+    <circle r="215" fill="#FFFDF8"/>
+    <circle r="190" fill="none" stroke="#DCCFB8" stroke-width="4"/>
+
+    <!-- Sauce -->
+    <path d="M-8 -172C44 -178 98 -156 134 -112C166 -72 178 -20 168 32C158 88 122 138 70 160C22 180 -40 176 -88 148C-136 120 -168 72 -172 18C-176 -40 -152 -98 -106 -138C-78 -160 -42 -170 -8 -172Z" fill="#C9391D"/>
+    <path d="M-20 -150C10 -160 40 -152 46 -136C30 -124 -8 -126 -20 -150ZM112 -20C134 -34 152 -10 146 16C126 20 108 4 112 -20ZM-26 128C-2 112 36 118 44 140C20 156 -14 152 -26 128ZM-152 -14C-138 -34 -112 -26 -110 -2C-120 18 -146 14 -152 -14ZM-14 -18C4 -30 22 -14 16 6C0 20 -20 6 -14 -18Z" fill="#A42812"/>
+
+    <!-- Pepper strips and onion -->
+    <path d="M-128 -84C-116 -104 -104 -116 -88 -124M92 -138C108 -128 122 -112 130 -96M140 58C134 82 122 100 106 114M-142 60C-134 84 -120 102 -102 116M-6 -112C2 -94 2 -80 -4 -64M4 70C-4 84 -4 98 4 112" fill="none" stroke="#EE6A45" stroke-width="12" stroke-linecap="round"/>
+    <path d="M-150 34C-134 26 -122 28 -112 40M118 30C132 28 142 34 148 46M-38 -136C-28 -146 -14 -146 -4 -138M26 158C38 148 50 146 62 150" fill="none" stroke="#E6A9B4" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Four eggs -->
+    <g fill="#FFFAEF">
+      <path d="M-66 -114C-40 -118 -20 -98 -22 -72C-20 -46 -38 -24 -64 -26C-92 -20 -114 -40 -112 -66C-118 -92 -94 -114 -66 -114Z"/>
+      <path d="M68 -108C96 -112 114 -88 110 -64C114 -36 92 -20 68 -22C42 -18 22 -40 26 -66C22 -90 42 -110 68 -108Z"/>
+      <path d="M-62 24C-34 18 -18 42 -20 66C-16 92 -40 112 -64 108C-92 112 -110 88 -106 64C-110 40 -90 22 -62 24Z"/>
+      <path d="M66 22C92 18 114 40 110 66C114 92 90 110 66 106C40 112 20 90 24 66C18 42 40 22 66 22Z"/>
+    </g>
+    <g fill="#F2A51C">
+      <circle cx="-68" cy="-70" r="21"/>
+      <circle cx="70" cy="-66" r="21"/>
+      <circle cx="-62" cy="66" r="21"/>
+      <circle cx="66" cy="64" r="21"/>
+    </g>
+    <path d="M-80 -76C-78 -82 -74 -85 -68 -85M58 -72C60 -78 64 -81 70 -81M-74 60C-72 54 -68 51 -62 51M54 58C56 52 60 49 66 49" fill="none" stroke="#FFE2A0" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Parsley leaves and cumin -->
+    <path d="M-2 -40l10 -10M4 38l-12 8M-130 -36l8 -12M126 -44l12 6M-8 -96l-12 -4M-88 134l12 -4M84 126l-4 12M-132 104l-4 -12M12 -4l12 6M148 -2l-2 14M-40 -4l-12 4M60 2l12 -4M-26 -92l-8 8M88 40l10 -6" stroke="#3F7A35" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-68 -52h.1M-56 -86h.1M82 -84h.1M54 -52h.1M-78 82h.1M-46 84h.1M84 78h.1M50 80h.1M-100 6h.1M34 130h.1M20 -120h.1M104 8h.1" stroke="#5B2A12" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Step numbers on the ring -->
+    <g fill="#26190F">
+      <circle cx="184.5" cy="-147.1" r="18"/>
+      <circle cx="212.6" cy="102.4" r="18"/>
+      <circle cx="-102.4" cy="212.6" r="18"/>
+      <circle cx="-147.1" cy="-184.5" r="18"/>
+    </g>
+    <g fill="#F4EFE3" font-size="24" font-weight="700" text-anchor="middle">
+      <text x="184.5" y="-138.5">1</text>
+      <text x="212.6" y="111">2</text>
+      <text x="-102.4" y="221.2">3</text>
+      <text x="-147.1" y="-175.9">4</text>
+    </g>
+  </g>
+
+  <text x="60" y="1312" font-size="26" fill="#26190F">Sunday Kitchen</text>
+</svg>

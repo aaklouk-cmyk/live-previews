@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "الكأس، يمين الوسط قليلًا في النصف السفلي",
+  "en": "Glass, slightly right of centre in the lower half"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "الكاميرا بمستوى الحافة تقريبًا، عدسة 85 مم",
+  "en": "Camera roughly level with the rim, 85 mm lens"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء متوسط دافئ قليلًا من خلف الطبق يسارًا، مرتفع 30 درجة",
+  "en": "Medium, slightly warm light from behind on the left, 30 degrees up"
+ },
+ {
+  "n": 4,
+  "kind": "card",
+  "ar": "لوح أبيض من الأمام يمينًا، يعيد نحو خُمس الضوء",
+  "en": "White card at the front right, returns about a fifth of the light"
+ },
+ {
+  "n": 5,
+  "kind": "subject",
+  "ar": "الإبريق يصب من أعلى اليمين",
+  "en": "Pot pouring from the upper right"
+ },
+ {
+  "n": 6,
+  "kind": "backdrop",
+  "ar": "خلفية داكنة بعيدة بلا تفاصيل",
+  "en": "Dark backdrop, far away and plain"
+ }
+]

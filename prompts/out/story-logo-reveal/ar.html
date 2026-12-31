@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نسمة: قهوة محمصة كل صباح</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10231F; }
+  body { font-family: 'Readex Pro','Segoe UI',Tahoma,sans-serif; font-variant-numeric: tabular-nums; }
+  #stage {
+    position: fixed; display: block;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: #10231F;
+  }
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<canvas id="stage" role="img" aria-label="نسمة. قهوة محمصة كل صباح"></canvas>
+
+<script type="text/x-wait">
+(function () {
+  'use strict';
+
+  /* ---------- النصوص والألوان ---------- */
+  var NAME = 'نسمة';
+  var TAGLINE = 'قهوة محمصة كل صباح';
+  var BG = '#10231F';
+  var FRONT = '#F0522B';
+  var BACK = '#C04222';                    // اللون نفسه أغمق 20%
+  var INK = '#EEF3F0';
+  var SHADE = 'rgba(16,35,31,0.42)';       // ظل مسطح بلا تدرج
+  var FONT = "'Readex Pro','Segoe UI',Tahoma,sans-serif";
+
+  /* ---------- المساحة والهندسة ---------- */
+  var W = 1080, H = 1920, CX = 540;
+  var DURATION = 6;
+  var MARGIN = 90;
+  var BAND = 170;                          // عرض الشريط
+  var NAME_CY = 880;                       // أعلى من المنتصف (960) بقليل
+  var PX0 = 110, PX1 = 990;                // اللوح: 880 بكسل
+  var PTOP = NAME_CY - BAND * 1.5;         // ثلاث طبقات × 170 = 510
+  var PH = BAND * 3;
+  var ROW1 = PTOP + BAND / 2;
+  var LINE_W = 220, LINE_H = 20;
+
+  var canvas = document.getElementById('stage');
+  var ctx = canvas.getContext('2d');
+  var K = 1;                               // مقياس العرض الفعلي
+
+  /* ---------- أدوات الحركة ---------- */
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(t, a, b) { return clamp((t - a) / (b - a)); }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  function outCubic(p) { return 1 - Math.pow(1 - p, 3); }
+  function inOutCubic(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  function inOutQuad(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  function inOutSine(p) { return 0.5 - Math.cos(Math.PI * p) / 2; }
+
+  /* ---------- قياس النص بحدود الحبر الفعلية ---------- */
+  function setFont(weight, size) {
+    ctx.font = weight + ' ' + size + 'px ' + FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.direction = 'rtl';
+  }
+  function measure(text, weight, size) {
+    setFont(weight, size);
+    var m = ctx.measureText(text);
+    var L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight;
+    return { w: L + R, shift: (R - L) / 2, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
+  }
+
+  var name = {}, tag = {}, lineY = 1150;
+
+  function layoutText() {
+    var probe = measure(NAME, 700, 400);
+    name.size = 400 * (W - MARGIN * 2) / probe.w;
+    var m = measure(NAME, 700, name.size);
+    name.x = CX - m.shift;
+    name.y = NAME_CY + (m.a - m.d) / 2;
+    name.top = name.y - m.a;
+    name.bottom = name.y + m.d;
+
+    lineY = name.bottom + 92;
+
+    tag.size = 74;
+    var g = measure(TAGLINE, 500, tag.size);
+    if (g.w > W - MARGIN * 2) {
+      tag.size *= (W - MARGIN * 2) / g.w;
+      g = measure(TAGLINE, 500, tag.size);
+    }
+    tag.x = CX - g.shift;
+    tag.y = lineY + LINE_H / 2 + 54 + g.a;
+    tag.drop = tag.y + g.d - lineY + 6;    // مسافة تخفي الجملة كاملة فوق الخط
+    tag.left = CX - g.w / 2 - 30;
+    tag.right = CX + g.w / 2 + 30;
+  }
+
+  /* ---------- منحنى الدخول الواحد ---------- */
+  var P = [[1260, -40], [100, 60], [-60, ROW1], [CX, ROW1]];
+  var pts = [], cum = [0], LEN = 0;
+  (function () {
+    var N = 240, i, u, v, x, y;
+    for (i = 0; i <= N; i++) {
+      u = i / N; v = 1 - u;
+      x = v * v * v * P[0][0] + 3 * v * v * u * P[1][0] + 3 * v * u * u * P[2][0] + u * u * u * P[3][0];
+      y = v * v * v * P[0][1] + 3 * v * v * u * P[1][1] + 3 * v * u * u * P[2][1] + u * u * u * P[3][1];
+      pts.push([x, y]);
+      if (i) {
+        LEN += Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1]);
+        cum.push(LEN);
+      }
+    }
+  })();
+
+  // نقطة تبعد s بكسل قبل نهاية المنحنى
+  function behind(s) {
+    var d = LEN - s, lo = 0, hi = cum.length - 1, mid;
+    if (d <= 0) return pts[0];
+    if (d >= LEN) return pts[hi];
+    while (hi - lo > 1) { mid = (lo + hi) >> 1; if (cum[mid] <= d) lo = mid; else hi = mid; }
+    var f = (d - cum[lo]) / (cum[hi] - cum[lo]);
+    return [mix(pts[lo][0], pts[hi][0], f), mix(pts[lo][1], pts[hi][1], f)];
+  }
+
+  // قطعة الشريط من الذيل إلى الرأس. flat يفرد المنحنى إلى صف أفقي
+  function tape(sTail, sHead, flat, extendX) {
+    var n = 100, i, s, p;
+    ctx.beginPath();
+    for (i = 0; i <= n; i++) {
+      s = mix(sTail, sHead, i / n);
+      p = behind(s);
+      var x = mix(p[0], CX - s, flat), y = mix(p[1], ROW1, flat);
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    if (extendX !== undefined && extendX > CX) ctx.lineTo(extendX, ROW1);
+    ctx.lineWidth = BAND;
+    ctx.lineCap = 'butt';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = FRONT;
+    ctx.stroke();
+  }
+
+  /* ---------- أشكال اللوح ---------- */
+  function poly(a, color) {
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    for (var i = 2; i < a.length; i += 2) ctx.lineTo(a[i], a[i + 1]);
+    ctx.closePath();
+    if (color) { ctx.fillStyle = color; ctx.fill(); }
+  }
+  function roundPath(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  // ظل الطية الأولى (أعرض عند الحافة اليمنى) والثانية (أعرض عند اليسرى)
+  function shadeRight(x0, x1, y, s) { poly([x1, y, x1, y + 30 * s, x0, y + 8 * s, x0, y], SHADE); }
+  function shadeLeft(x0, x1, y, s) { poly([x0, y, x0, y + 30 * s, x1, y + 8 * s, x1, y], SHADE); }
+
+  // close = 0 لوح بثلاث طبقات، close = 1 طبقة واحدة
+  function panel(x0, x1, top, h, close, radius) {
+    var w = x1 - x0;
+    if (w <= 0 || h <= 0) return;
+    var fold = h * (1 - close) / 3, h1 = h - fold * 2, s = 1 - close;
+    ctx.save();
+    roundPath(x0, top, w, h, radius);
+    ctx.clip();
+    ctx.fillStyle = FRONT;
+    ctx.fillRect(x0, top, w, h);
+    if (s > 0.001) {
+      ctx.fillStyle = BACK;
+      ctx.fillRect(x0, top + h1, w, fold);
+      shadeRight(x0, x1, top + h1, s);
+      shadeLeft(x0, x1, top + h1 + fold, s);
+    }
+    ctx.restore();
+  }
+
+  /* ---------- النصان ---------- */
+  function drawName(x, y, w, h) {          // يظهر داخل نافذة القناع فقط
+    if (w <= 0 || h <= 0) return;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    setFont(700, name.size);
+    ctx.fillStyle = INK;
+    ctx.fillText(NAME, name.x, name.y);
+    ctx.restore();
+  }
+  function drawTag(offset, clipTop) {
+    if (clipTop >= H) return;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, clipTop, W, H - clipTop); ctx.clip();
+    setFont(500, tag.size);
+    ctx.fillStyle = INK;
+    ctx.fillText(TAGLINE, tag.x, tag.y + offset);
+    ctx.restore();
+  }
+
+  /* ---------- المشاهد ---------- */
+  function sceneEnter(t) {                 // 0.4 إلى 1.8
+    var p = seg(t, 0.4, 1.8);
+    var e = 0.5 * p + 0.5 * inOutSine(p);
+    if (e > 0) tape(LEN, LEN * (1 - e), 0);
+  }
+
+  function sceneFold(t) {                  // 1.8 إلى 2.6
+    var run = PX1 - PX0;
+    var a = seg(t, 1.8, 1.97);
+    var b = seg(t, 1.97, 2.28);
+    var c = seg(t, 2.28, 2.6);
+    var y2 = PTOP + BAND, y3 = PTOP + BAND * 2;
+    var dist, lag;
+
+    if (c > 0) {                           // الطية الثانية: الوجه من جديد نحو اليمين
+      dist = run * outCubic(c);
+      lag = Math.min(dist, 150 * Math.sin(Math.PI * c));
+      ctx.save();
+      poly([PX0, y3, PX0 + dist, y3, PX0 + dist - lag, y3 + BAND, PX0, y3 + BAND], FRONT);
+      ctx.clip();
+      shadeLeft(PX0, PX1, y3, 1);
+      ctx.restore();
+    }
+    if (b > 0) {                           // الطية الأولى: الظهر الغامق نحو اليسار
+      dist = run * inOutQuad(b);
+      lag = Math.min(dist, 150 * Math.sin(Math.PI * b));
+      ctx.save();
+      poly([PX1, y2, PX1 - dist, y2, PX1 - dist + lag, y2 + BAND, PX1, y2 + BAND], BACK);
+      ctx.clip();
+      shadeRight(PX0, PX1, y2, 1);
+      ctx.restore();
+    }
+    var tail = mix(LEN, CX - PX0, inOutCubic(seg(t, 1.8, 2.4)));
+    var flat = inOutSine(seg(t, 2.15, 2.5));
+    tape(tail, 0, flat, mix(CX, PX1, Math.pow(a, 1.4)));
+  }
+
+  var EDGE_END = 84;                       // حافة اللوح اليمنى بعد كشف الاسم كله
+
+  function sceneSlide(t) {                 // 2.6 إلى 3.4
+    var edge = mix(PX1, EDGE_END, Math.pow(seg(t, 2.6, 3.4), 2.4));
+    drawName(edge, 0, W - edge, H);
+    panel(edge - (PX1 - PX0), edge, PTOP, PH, 0, 0);
+  }
+
+  function sceneLine(t) {                  // 3.4 إلى 4.2 ثم السكون حتى 5.4
+    var flat = inOutCubic(seg(t, 3.4, 3.64));
+    var top = mix(PTOP, lineY - LINE_H / 2, flat);
+    var bottom = mix(PTOP + PH, lineY + LINE_H / 2, flat);
+
+    var right = mix(EDGE_END, 40, outCubic(seg(t, 3.4, 3.54)));
+    right = mix(right, tag.right, inOutCubic(seg(t, 3.6, 3.82)));
+    var left = mix(EDGE_END - (PX1 - PX0), tag.left, inOutCubic(seg(t, 3.66, 3.92)));
+
+    var shrink = outCubic(seg(t, 3.94, 4.2));
+    right = mix(right, CX + LINE_W / 2, shrink);
+    left = mix(left, CX - LINE_W / 2, shrink);
+
+    drawName(0, 0, W, H);
+    var drop = seg(t, 3.78, 4.12);
+    if (drop > 0) drawTag(-tag.drop * (1 - outCubic(drop)), lineY);
+    panel(left, right, top, bottom - top, flat, (bottom - top) / 2 * flat);
+  }
+
+  function sceneExit(t) {                  // 5.4 إلى 6
+    var wide = outCubic(seg(t, 5.4, 5.51));
+    var grow = inOutQuad(seg(t, 5.46, 5.66));
+    var fall = Math.pow(seg(t, 5.66, 5.97), 2);
+    var left = mix(CX - LINE_W / 2, -20, wide);
+    var right = mix(CX + LINE_W / 2, W + 20, wide);
+    var goal = name.top - 30;
+    var top = mix(lineY - LINE_H / 2, goal, grow);
+    var bottom = lineY + LINE_H / 2;
+    var move = fall * (H + 20 - goal);
+
+    if (grow < 1) drawName(0, 0, W, top);  // حافته العليا تمسح الاسم صعوداً
+    drawTag(0, bottom + move);             // وحافته السفلى تمسح الجملة نزولاً
+    panel(left, right, top + move, bottom - top, 1 - grow, LINE_H / 2 * (1 - wide));
+  }
+
+  function render(t) {
+    ctx.setTransform(K, 0, 0, K, 0, 0);
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, W, H);
+    if (t < 0.4 || t >= 5.97) return;      // أول لقطة وآخر لقطة متطابقتان
+    if (t < 1.8) sceneEnter(t);
+    else if (t < 2.6) sceneFold(t);
+    else if (t < 3.4) sceneSlide(t);
+    else if (t < 5.4) sceneLine(t);
+    else sceneExit(t);
+  }
+
+  /* ---------- التشغيل والتكيف ---------- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var start = null, raf = 0;
+
+  function resize() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.style.width = W * s + 'px';
+    canvas.style.height = H * s + 'px';
+    canvas.width = Math.max(1, Math.round(W * s * dpr));
+    canvas.height = Math.max(1, Math.round(H * s * dpr));
+    K = canvas.width / W;
+    layoutText();
+    if (reduced.matches) render(4.8);
+  }
+  function frame(now) {
+    if (start === null) start = now;
+    render(((now - start) / 1000) % DURATION);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    cancelAnimationFrame(raf);
+    start = null;
+    if (reduced.matches) render(4.8);
+    else raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  if (reduced.addEventListener) reduced.addEventListener('change', play);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  resize();
+  play();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

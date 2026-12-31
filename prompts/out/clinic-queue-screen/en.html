@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<script type="text/x-wait">
+/* ============ SETTINGS ============ */
+const DEMO = true;            // true: next number every 6 seconds. false: Space or Enter only.
+
+const QUEUE = [               // number and service point only, never names
+  { number: '41', point: 'Room 3' },
+  { number: '42', point: 'Room 1' },
+  { number: '43', point: 'Room 5' },
+  { number: '44', point: 'Desk 2' },
+  { number: '45', point: 'Room 3' },
+  { number: '46', point: 'Room 2' },
+  { number: '47', point: 'Room 4' },
+  { number: '48', point: 'Desk 1' },
+  { number: '49', point: 'Room 1' },
+  { number: '50', point: 'Room 5' },
+  { number: '51', point: 'Room 2' },
+  { number: '52', point: 'Desk 2' }
+];
+
+const LINES = [               // one calm line, changes every 12 seconds
+  'Have your ID and insurance card ready',
+  'Please keep your phone on silent',
+  'New address or phone number? Tell the front desk',
+  'Stepping outside? Let the front desk know first'
+];
+/* Keys: Space / Enter = next, R = repeat the call, M = chime on or off (starts off) */
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willow Clinic, now serving</title>
+<style>
+  :root{--teal:#0E5E5A;--ground:#EDF2EF;--ink:#0B3331;--soft:#4B6D69;--mist:#B4DAD2}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--ground)}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;
+    background:var(--ground);font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;color:var(--ink)}
+  #layout{position:absolute;inset:0;animation:drift 120s ease-in-out infinite}
+  @keyframes drift{
+    0%,100%{transform:translate(-5px,-5px)}
+    25%{transform:translate(5px,-5px)}
+    50%{transform:translate(5px,5px)}
+    75%{transform:translate(-5px,5px)}
+  }
+  /* 5 px over the outer edges, so the drift never uncovers the ground there */
+  #panel{position:absolute;left:-5px;top:-5px;width:1285px;height:1090px;background:var(--teal);
+    border-radius:0 48px 48px 0;overflow:hidden}
+  #pulse{position:absolute;inset:0;opacity:0;
+    background:radial-gradient(circle at 50% 44%,rgba(255,255,255,.2),rgba(255,255,255,.07) 75%)}
+  .line{position:absolute;left:0;width:1280px;text-align:center;white-space:nowrap;line-height:1}
+  #label{top:104px;font-size:64px;font-weight:400;color:var(--mist)}
+  .point{top:768px;font-size:120px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  #pointNext{opacity:0}
+  #clinic{top:962px;font-size:44px;font-weight:400;color:var(--mist)}
+
+  .layer{position:absolute;inset:0;pointer-events:none}
+  /* the old number leaves behind a soft edge just under the label */
+  #now{-webkit-mask-image:linear-gradient(to bottom,transparent 178px,#000 216px);
+       mask-image:linear-gradient(to bottom,transparent 178px,#000 216px)}
+  /* the travelling number is drawn twice: white over the panel, dark over the list side */
+  #flyPanel{clip-path:inset(0 640px 0 0);visibility:hidden}
+  #flySide{clip-path:inset(0 0 0 1280px);visibility:hidden}
+  .big{position:absolute;left:0;top:var(--bigTop);width:1280px;text-align:center;white-space:nowrap;
+    font-size:var(--bigSize);line-height:1;color:#fff}
+  #flySide .big{color:var(--ink)}
+  .big span,.row b{display:inline-block;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+
+  #side{position:absolute;left:1352px;top:0;width:512px;height:1080px}
+  #next{position:absolute;left:0;top:104px;font-size:64px;font-weight:400;line-height:1;color:var(--soft)}
+  .row{position:absolute;left:0;width:512px;height:138px;display:flex;align-items:baseline;gap:34px;
+    white-space:nowrap;color:var(--soft)}
+  .row b{font-size:120px}
+  .row span{font-size:54px;font-weight:400}
+  .row.first{color:var(--ink)}
+  .row.first span{font-weight:600}
+  #rule{position:absolute;left:0;top:796px;width:496px;height:4px;border-radius:2px;background:#CAD8D3}
+  #tip{position:absolute;left:0;top:832px;width:512px;margin:0;font-size:44px;line-height:58px;font-weight:400;color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){#layout{animation:none}}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<div id="stage">
+  <div id="layout">
+    <div id="panel"><div id="pulse"></div></div>
+    <div class="line" id="label">Now serving</div>
+    <div class="layer" id="now"><div class="big"><span id="current"></span></div></div>
+    <div class="line point" id="point"></div>
+    <div class="line point" id="pointNext" aria-hidden="true"></div>
+    <div class="line" id="clinic">Willow Clinic</div>
+
+    <div id="side">
+      <div id="next">Next</div>
+      <div id="rows"></div>
+      <div id="rule"></div>
+      <p id="tip"></p>
+    </div>
+
+    <div class="layer" id="flySide" aria-hidden="true"><div class="big"><span></span></div></div>
+    <div class="layer" id="flyPanel" aria-hidden="true"><div class="big"><span></span></div></div>
+  </div>
+</div>
+<script type="text/x-wait">
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const STEP = 138, FIRST_TOP = 218, ROW_SIZE = 120, CALL_MS = 1600;
+const DIGIT_TALL = 460, DIGIT_BASE = 696;          // the number is 460 px tall and stands on this line
+let scale = 1, bigSize = 640, index = 0, busy = false, demoTimer = 0;
+
+/* ---------- Fit the stage to the window ---------- */
+function fit() {
+  scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('stage').style.transform =
+    `translate(${(innerWidth - 1920 * scale) / 2}px,${(innerHeight - 1080 * scale) / 2}px) scale(${scale})`;
+}
+addEventListener('resize', fit);
+fit();
+
+/* ---------- Size the big number from the font that is really in use ---------- */
+(() => {
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = "600 1000px 'Readex Pro','Segoe UI',Tahoma,sans-serif";
+  const m = c.measureText('0');
+  bigSize = DIGIT_TALL / ((m.actualBoundingBoxAscent || 715) / 1000);
+  const widest = Math.max(...QUEUE.map(q => c.measureText(q.number).width)) / 1000;
+  bigSize = Math.min(bigSize, 1160 / widest);       // longer numbers still fit the panel
+  const up = (m.fontBoundingBoxAscent || 1000) / 1000, down = (m.fontBoundingBoxDescent || 240) / 1000;
+  const root = document.documentElement.style;
+  root.setProperty('--bigSize', bigSize + 'px');
+  root.setProperty('--bigTop', DIGIT_BASE - bigSize * (1 + up - down) / 2 + 'px');
+})();
+
+/* ---------- Four waiting rows, plus one hidden row that comes in from below ---------- */
+const rows = Array.from({ length: 5 }, (_, i) => {
+  const el = document.createElement('div');
+  el.className = 'row' + (i === 0 ? ' first' : '');
+  el.style.top = FIRST_TOP + Math.min(i, 3) * STEP + 'px';
+  if (i === 4) { el.style.opacity = 0; el.setAttribute('aria-hidden', 'true'); }
+  const number = document.createElement('b'), point = document.createElement('span');
+  el.append(number, point);
+  $('rows').appendChild(el);
+  return { el, number, point };
+});
+const at = n => QUEUE[(index + n) % QUEUE.length];
+function show() {
+  $('current').textContent = at(0).number;
+  $('point').textContent = at(0).point;
+  rows.forEach((r, i) => { r.number.textContent = at(i + 1).number; r.point.textContent = at(i + 1).point; });
+}
+
+/* ---------- Motion ---------- */
+let running = [];
+function move(el, frames, delay, duration, easing = 'cubic-bezier(.3,0,.2,1)') {
+  running.push(el.animate(frames, { delay, duration, easing, fill: 'both' }));
+}
+function pulse(delay, duration) {
+  move($('pulse'), [{ opacity: 0 }, { opacity: 1, offset: .4 }, { opacity: 0 }], delay, duration, 'ease-in-out');
+}
+function settle() { running.forEach(a => a.cancel()); running = []; }
+
+function callNext() {
+  if (busy) return;
+  chime();
+  if (calm.matches || !document.body.animate) { index = (index + 1) % QUEUE.length; show(); return; }
+  busy = true;
+  const coming = at(1), first = rows[0];
+  const flyers = [$('flyPanel'), $('flySide')];
+  flyers.forEach(f => { f.querySelector('span').textContent = coming.number; });
+
+  /* where the first number stands now, measured from where it will settle */
+  const a = first.number.getBoundingClientRect(), b = $('flyPanel').querySelector('span').getBoundingClientRect();
+  const dx = (a.left + a.width / 2 - b.left - b.width / 2) / scale;
+  const dy = (a.top + a.height / 2 - b.top - b.height / 2) / scale;
+  const k = ROW_SIZE / bigSize;
+
+  /* 1. the old number slides up and out */
+  move($('current'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-620px)' }], 0, 520, 'cubic-bezier(.5,0,.8,.4)');
+  move($('point'), [{ opacity: 1 }, { opacity: 0 }], 0, 300, 'ease-out');
+
+  /* 2. the first number lifts from its own place, travels and grows */
+  first.number.style.visibility = 'hidden';
+  flyers.forEach(f => {
+    f.style.visibility = 'visible';
+    move(f.querySelector('span'), [
+      { transform: `translate(${dx}px,${dy}px) scale(${k})`, easing: 'ease-out' },
+      { transform: `translate(${dx}px,${dy - 30}px) scale(${k * 1.1})`, offset: .22, easing: 'cubic-bezier(.45,0,.15,1)' },
+      { transform: 'translate(0px,0px) scale(1)' }
+    ], 60, 1080, 'linear');
+  });
+  move(first.point, [{ opacity: 1 }, { opacity: 0 }], 60, 260, 'ease-out');
+
+  /* 3. the list moves up a step */
+  const ink = getComputedStyle(first.el).color, soft = getComputedStyle(rows[1].el).color;
+  [1, 2, 3].forEach(i => move(rows[i].el, [
+    { transform: 'translateY(0)', color: soft },
+    { transform: `translateY(${-STEP}px)`, color: i === 1 ? ink : soft }
+  ], 520 + i * 60, 620));
+  move(rows[4].el, [{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], 820, 600);
+
+  /* 4. one soft pulse, and the service point appears */
+  pulse(1040, 560);
+  $('pointNext').textContent = coming.point;
+  move($('pointNext'), [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }], 1080, 460);
+
+  setTimeout(() => {
+    index = (index + 1) % QUEUE.length;
+    show();
+    first.number.style.visibility = '';
+    flyers.forEach(f => { f.style.visibility = 'hidden'; });
+    settle();
+    busy = false;
+  }, CALL_MS);
+}
+
+function repeatCall() {
+  if (busy) return;
+  chime();
+  if (calm.matches || !document.body.animate) return;
+  busy = true;
+  pulse(0, 1100);
+  move($('current'), [{ transform: 'scale(1)' }, { transform: 'scale(1.04)', offset: .4 }, { transform: 'scale(1)' }], 0, 1100, 'ease-in-out');
+  move($('point'), [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }], 200, 600);
+  setTimeout(() => { settle(); busy = false; }, 1150);
+}
+
+/* ---------- Chime: two soft notes, off until M is pressed ---------- */
+let audio = null, chimeOn = false;
+function chime() {
+  if (!chimeOn || !audio) return;
+  [[659.25, 0], [523.25, .34]].forEach(([hz, wait]) => {
+    const t = audio.currentTime + .03 + wait, osc = audio.createOscillator(), vol = audio.createGain();
+    osc.type = 'sine'; osc.frequency.value = hz;
+    vol.gain.setValueAtTime(0.0001, t);
+    vol.gain.exponentialRampToValueAtTime(0.22, t + .03);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    osc.connect(vol); vol.connect(audio.destination);
+    osc.start(t); osc.stop(t + 1.15);
+  });
+}
+function toggleChime() {
+  chimeOn = !chimeOn;
+  if (chimeOn) {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!audio && Audio) audio = new Audio();
+    if (audio && audio.resume) audio.resume();
+    chime();
+  }
+  say(chimeOn ? 'Chime on' : 'Chime off');
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => say(LINES[line]), 2500);
+}
+
+/* ---------- The calm line ---------- */
+let line = 0, noteTimer = 0, sayTimer = 0;
+const tip = $('tip');
+function say(text) {
+  clearTimeout(sayTimer);
+  if (calm.matches) { tip.style.transition = 'none'; tip.style.opacity = 1; tip.textContent = text; return; }
+  tip.style.transition = 'opacity .6s ease-in-out';
+  tip.style.opacity = 0;
+  sayTimer = setTimeout(() => { tip.textContent = text; tip.style.opacity = 1; }, 620);
+}
+tip.textContent = LINES[0];
+setInterval(() => { clearTimeout(noteTimer); line = (line + 1) % LINES.length; say(LINES[line]); }, 12000);
+
+/* ---------- Control ---------- */
+function armDemo() {
+  clearTimeout(demoTimer);
+  if (DEMO) demoTimer = setTimeout(() => { callNext(); armDemo(); }, 6000);
+}
+addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (key === ' ' || key === 'enter') { e.preventDefault(); callNext(); armDemo(); }
+  else if (key === 'r' || e.code === 'KeyR') { repeatCall(); armDemo(); }
+  else if (key === 'm' || e.code === 'KeyM') toggleChime();
+});
+
+show();
+armDemo();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

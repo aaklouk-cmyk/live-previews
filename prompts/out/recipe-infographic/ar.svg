@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="t d" font-family="'Readex Pro','Segoe UI',Tahoma,sans-serif">
+  <title id="t">وصفة شكشوكة تكفي 4 أشخاص</title>
+  <desc id="d">طريق يحمل المقادير بترتيب الطبخ إلى الطبق. المدد: 8 + 12 + 7 + 3 = 30 دقيقة.</desc>
+  <defs>
+    <path id="spoon" d="M0 -54C10 -54 13 -42 13 -34C13 -24 8 -19 4 -17V50A4 4 0 0 1 -4 50V-17C-8 -19 -13 -24 -13 -34C-13 -42 -10 -54 0 -54Z"/>
+    <path id="calyx" d="M0 -12L5 -3L16 -6L8 4L12 14L0 8L-12 14L-8 4L-16 -6L-5 -3Z" fill="#2F7A33" stroke="#2F7A33" stroke-width="4" stroke-linejoin="round"/>
+    <path id="egg" d="M0 -38C17 -38 29 -8 29 8C29 26 16 36 0 36C-16 36 -29 26 -29 8C-29 -8 -17 -38 0 -38Z"/>
+    <path id="leaf" d="M0 18C-10 16 -30 14 -30 -2C-30 -12 -20 -16 -14 -12C-16 -26 -8 -34 0 -34C8 -34 16 -26 14 -12C20 -16 30 -12 30 -2C30 14 10 16 0 18Z"/>
+    <path id="white" d="M-4 -52C22 -58 50 -38 52 -10C60 14 44 40 20 46C2 56 -28 52 -42 34C-60 18 -56 -12 -44 -28C-34 -44 -20 -48 -4 -52Z"/>
+    <path id="road" fill="none" d="M1120 335H250A132.5 132.5 0 0 0 250 600H790A165 165 0 0 1 955 765V905A165 165 0 0 1 790 1070H690C620 1070 570 1130 480 1130"/>
+  </defs>
+
+  <rect width="1080" height="1350" fill="#F4EFE3"/>
+
+  <!-- الطريق -->
+  <use href="#road" stroke="#E3B34C" stroke-width="150"/>
+  <use href="#road" stroke="#F4EFE3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 29"/>
+
+  <!-- 1. زيت زيتون: زجاجة وثلاث ملاعق -->
+  <g transform="translate(968 335)">
+    <path d="M-48 -44V-26C-48 -14 -66 -10 -66 8V52Q-66 64 -54 64H-24Q-12 64 -12 52V8C-12 -10 -30 -14 -30 -26V-44Z" fill="#6E7F1D"/>
+    <rect x="-50" y="-64" width="22" height="22" rx="6" fill="#7A4A22"/>
+    <ellipse cx="-39" cy="28" rx="12" ry="17" fill="#C9D26A"/>
+    <use href="#spoon" transform="translate(8 4)" fill="#7F8586"/>
+    <use href="#spoon" transform="translate(37 4)" fill="#7F8586"/>
+    <use href="#spoon" transform="translate(66 4)" fill="#7F8586"/>
+  </g>
+
+  <!-- 2. بصل -->
+  <g transform="translate(790 335)">
+    <path d="M-10 54L-14 66M0 56V68M10 54L14 66" fill="none" stroke="#5E1D3B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 -64C6 -40 18 -34 36 -24C62 -8 64 36 34 52C18 60 -18 60 -34 52C-64 36 -62 -8 -36 -24C-18 -34 -6 -40 0 -64Z" fill="#8E2F5C"/>
+    <path d="M0 -34V50" fill="none" stroke="#C983A6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-14 -26C-36 0 -34 30 -16 48" fill="none" stroke="#C983A6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M14 -26C36 0 34 30 16 48" fill="none" stroke="#C983A6" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 3. فلفل -->
+  <g transform="translate(610 335)">
+    <path d="M-10 -34C-40 -50 -66 -26 -58 10C-54 40 -38 64 -20 62C-10 61 -6 55 0 55C6 55 10 61 20 62C38 64 54 40 58 10C66 -26 40 -50 10 -34C4 -31 -4 -31 -10 -34Z" fill="#3E8E3A"/>
+    <path d="M-16 -22C-28 6 -24 34 -14 50" fill="none" stroke="#2A6A2A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M16 -22C28 6 24 34 14 50" fill="none" stroke="#2A6A2A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-44 -18C-48 -6 -47 6 -44 16" fill="none" stroke="#8CC67A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-8 -30C-7 -46 -2 -57 10 -65L19 -57C9 -48 7 -42 8 -30Z" fill="#245A24" stroke="#245A24" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 4. كمون: ملعقة واحدة -->
+  <g transform="translate(430 335) rotate(-38)">
+    <rect x="-8" y="4" width="16" height="74" rx="8" fill="#7F8586"/>
+    <ellipse cx="0" cy="-30" rx="35" ry="45" fill="#7F8586"/>
+    <ellipse cx="0" cy="-30" rx="26" ry="35" fill="#8A4F1D"/>
+    <path d="M-10 -44L-5 -36M8 -50L12 -41M-4 -20L2 -12M12 -24L8 -16" fill="none" stroke="#D09A58" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 5. طماطم -->
+  <g transform="translate(530 600)">
+    <circle cx="0" cy="-26" r="40" fill="#B92C18"/>
+    <circle cx="-37" cy="26" r="40" fill="#D23B22"/>
+    <circle cx="37" cy="26" r="40" fill="#DD4A2C"/>
+    <use href="#calyx" transform="translate(0 -48)"/>
+    <use href="#calyx" transform="translate(-39 8) rotate(-12)"/>
+    <use href="#calyx" transform="translate(39 8) rotate(14)"/>
+  </g>
+
+  <!-- 6. أربع بيضات -->
+  <g transform="translate(955 836)">
+    <use href="#egg" transform="translate(-33 -38)" fill="#FFFAF0"/>
+    <use href="#egg" transform="translate(33 -36)" fill="#F6E3CB"/>
+    <use href="#egg" transform="translate(-33 40)" fill="#F6E3CB"/>
+    <use href="#egg" transform="translate(33 42)" fill="#FFFAF0"/>
+  </g>
+
+  <!-- 7. بقدونس -->
+  <g transform="translate(765 1070)">
+    <path d="M0 64V-14M0 44C-8 24 -22 14 -36 8M0 44C8 24 22 14 36 8" fill="none" stroke="#5B9A3C" stroke-width="7" stroke-linecap="round"/>
+    <use href="#leaf" transform="translate(-40 4) rotate(-55)" fill="#2F6A23"/>
+    <use href="#leaf" transform="translate(40 4) rotate(55)" fill="#2F6A23"/>
+    <use href="#leaf" transform="translate(0 -30)" fill="#3B8430"/>
+  </g>
+
+  <!-- الطبق وحلقة الوقت -->
+  <g transform="translate(285 1060)">
+    <circle r="254" fill="#F4EFE3"/>
+    <circle r="215" fill="#26190F"/>
+    <circle r="200" fill="none" stroke="#4A3524" stroke-width="5"/>
+    <circle r="184" fill="#C23A1E"/>
+    <!-- الصلصة -->
+    <g fill="#A52B14">
+      <path d="M-160 -20C-150 -60 -128 -84 -112 -70C-104 -40 -128 10 -140 26C-156 26 -164 4 -160 -20Z"/>
+      <path d="M-20 -166C10 -176 40 -166 34 -148C14 -132 -14 -134 -26 -146C-30 -154 -28 -162 -20 -166Z"/>
+      <path d="M150 -30C168 -14 166 26 150 40C134 32 130 -8 136 -26Z"/>
+      <path d="M-14 128C10 116 36 128 34 146C20 166 -10 168 -24 156C-30 144 -24 134 -14 128Z"/>
+    </g>
+    <g fill="#E2603E">
+      <rect x="-22" y="-28" width="34" height="26" rx="10" transform="rotate(18)"/>
+      <rect x="-146" y="32" width="30" height="24" rx="9" transform="rotate(-10)"/>
+      <rect x="118" y="-10" width="28" height="24" rx="9" transform="rotate(24)"/>
+      <rect x="6" y="104" width="30" height="22" rx="9" transform="rotate(-20)"/>
+      <rect x="-24" y="-132" width="30" height="22" rx="9" transform="rotate(12)"/>
+    </g>
+    <!-- فلفل وبصل -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M-14 30C-2 44 14 44 26 34M-160 -44C-152 -66 -142 -80 -130 -90M18 -112C22 -96 18 -84 8 -74M150 62C140 88 124 106 108 118M-30 148C-10 158 12 158 28 150" stroke="#4C9A3F" stroke-width="10"/>
+      <path d="M-26 6C-12 16 4 14 14 4M-128 0C-116 10 -100 12 -90 6M104 -8C114 2 128 4 138 -2M-150 74C-142 92 -132 104 -120 114M48 -154C64 -156 80 -150 92 -142" stroke="#E9B3C8" stroke-width="7"/>
+    </g>
+    <!-- أربع بيضات -->
+    <g>
+      <use href="#white" transform="translate(-75 -64) rotate(10)" fill="#FFF9EC"/>
+      <use href="#white" transform="translate(72 -78) rotate(100)" fill="#FFF9EC"/>
+      <use href="#white" transform="translate(80 64) rotate(200)" fill="#FFF9EC"/>
+      <use href="#white" transform="translate(-68 80) rotate(290)" fill="#FFF9EC"/>
+      <g fill="#F2A21B">
+        <circle cx="-72" cy="-66" r="25"/>
+        <circle cx="70" cy="-80" r="24"/>
+        <circle cx="82" cy="62" r="26"/>
+        <circle cx="-70" cy="78" r="24"/>
+      </g>
+      <g fill="#FFD574">
+        <circle cx="-80" cy="-74" r="7"/>
+        <circle cx="62" cy="-88" r="7"/>
+        <circle cx="74" cy="53" r="7"/>
+        <circle cx="-78" cy="70" r="7"/>
+      </g>
+    </g>
+    <!-- بقدونس وكمون -->
+    <g fill="#2F7327">
+      <use href="#leaf" transform="translate(2 -4) scale(.62) rotate(20)"/>
+      <use href="#leaf" transform="translate(-138 -8) scale(.4) rotate(-40)"/>
+      <use href="#leaf" transform="translate(140 -36) scale(.42) rotate(60)"/>
+      <use href="#leaf" transform="translate(12 92) scale(.42) rotate(130)"/>
+      <use href="#leaf" transform="translate(-2 -128) scale(.42) rotate(-15)"/>
+      <use href="#leaf" transform="translate(-112 128) scale(.36) rotate(80)"/>
+      <use href="#leaf" transform="translate(46 -46) scale(.26) rotate(200)"/>
+      <use href="#leaf" transform="translate(-44 50) scale(.26) rotate(30)"/>
+    </g>
+    <g fill="#5A2A0E">
+      <circle cx="-96" cy="-40" r="3"/><circle cx="-52" cy="-92" r="3"/><circle cx="98" cy="-60" r="3"/>
+      <circle cx="46" cy="-104" r="3"/><circle cx="54" cy="84" r="3"/><circle cx="108" cy="40" r="3"/>
+      <circle cx="-94" cy="98" r="3"/><circle cx="-42" cy="96" r="3"/><circle cx="-20" cy="66" r="3"/>
+    </g>
+  </g>
+  <!-- الأقواس: 12 درجة لكل دقيقة، 8 ثم 12 ثم 7 ثم 3، باتجاه عقارب الساعة من الأعلى -->
+  <g fill="none" stroke="#B5341F" stroke-width="22">
+    <path d="M294.4 820.2A240 240 0 0 1 524.6 1074.4"/>
+    <path d="M522.7 1093.2A240 240 0 0 1 89 1198.5"/>
+    <path d="M78.7 1182.7A240 240 0 0 1 127.7 878.7"/>
+    <path d="M142.4 867A240 240 0 0 1 275.6 820.2"/>
+  </g>
+  <text x="285" y="776" direction="rtl" text-anchor="middle" font-size="52" font-weight="700" fill="#B5341F">30 دقيقة</text>
+
+  <!-- العنوان -->
+  <g fill="#26190F">
+    <text x="1040" y="140" direction="rtl" text-anchor="start" font-size="130" font-weight="700">شكشوكة</text>
+    <text x="1040" y="218" direction="rtl" text-anchor="start" font-size="40">تكفي 4 أشخاص</text>
+  </g>
+
+  <!-- المقادير -->
+  <g fill="#26190F">
+    <text x="968" y="456" direction="rtl" text-anchor="middle" font-size="40" font-weight="700">3 ملاعق</text>
+    <text x="968" y="494" direction="rtl" text-anchor="middle" font-size="30">زيت زيتون</text>
+
+    <text x="790" y="456" direction="rtl" text-anchor="middle" font-size="40" font-weight="700">150 غرام</text>
+    <text x="790" y="494" direction="rtl" text-anchor="middle" font-size="30">بصل</text>
+
+    <text x="610" y="456" direction="rtl" text-anchor="middle" font-size="40" font-weight="700">200 غرام</text>
+    <text x="610" y="494" direction="rtl" text-anchor="middle" font-size="30">فلفل</text>
+
+    <text x="430" y="456" direction="rtl" text-anchor="middle" font-size="40" font-weight="700">1 ملعقة</text>
+    <text x="430" y="494" direction="rtl" text-anchor="middle" font-size="30">كمون</text>
+
+    <text x="530" y="720" direction="rtl" text-anchor="middle" font-size="40" font-weight="700">800 غرام</text>
+    <text x="530" y="758" direction="rtl" text-anchor="middle" font-size="30">طماطم</text>
+
+    <text x="862" y="850" direction="rtl" text-anchor="start" font-size="40" font-weight="700">4 حبات</text>
+    <text x="862" y="887" direction="rtl" text-anchor="start" font-size="30">بيض</text>
+
+    <text x="765" y="1197" direction="rtl" text-anchor="middle" font-size="40" font-weight="700">10 غرام</text>
+    <text x="765" y="1235" direction="rtl" text-anchor="middle" font-size="30">بقدونس</text>
+  </g>
+
+  <!-- الخطوات -->
+  <g fill="#26190F">
+    <circle cx="156" cy="374" r="35"/>
+    <circle cx="907" cy="648" r="35"/>
+    <circle cx="907" cy="1022" r="35"/>
+    <circle cx="634" cy="1080" r="35"/>
+  </g>
+  <g fill="#F4EFE3" font-size="40" font-weight="700">
+    <text x="156" y="388" direction="rtl" text-anchor="middle">1</text>
+    <text x="907" y="662" direction="rtl" text-anchor="middle">2</text>
+    <text x="907" y="1036" direction="rtl" text-anchor="middle">3</text>
+    <text x="634" y="1094" direction="rtl" text-anchor="middle">4</text>
+  </g>
+  <g fill="#26190F" font-size="28">
+    <text x="340" y="160" direction="rtl" text-anchor="start">شوّح البصل والفلفل</text>
+    <text x="340" y="196" direction="rtl" text-anchor="start">بالزيت والكمون</text>
+
+    <text x="830" y="722" direction="rtl" text-anchor="start">اسكب الطماطم</text>
+    <text x="830" y="757" direction="rtl" text-anchor="start">واتركها تتكاثف</text>
+
+    <text x="1040" y="1197" direction="rtl" text-anchor="start">اكسر البيض</text>
+    <text x="1040" y="1232" direction="rtl" text-anchor="start">وغطّ المقلاة</text>
+
+    <text x="735" y="908" direction="rtl" text-anchor="start">رش البقدونس</text>
+    <text x="735" y="942" direction="rtl" text-anchor="start">وقدّم الطبق</text>
+  </g>
+  <g fill="#B5341F" font-size="30" font-weight="700">
+    <text x="340" y="234" direction="rtl" text-anchor="start">8 دقائق</text>
+    <text x="830" y="794" direction="rtl" text-anchor="start">12 دقيقة</text>
+    <text x="1040" y="1270" direction="rtl" text-anchor="start">7 دقائق</text>
+    <text x="735" y="978" direction="rtl" text-anchor="start">3 دقائق</text>
+  </g>
+
+  <!-- التوقيع -->
+  <text x="1040" y="1322" direction="rtl" text-anchor="start" font-size="26" fill="#26190F">مطبخ ندى</text>
+</svg>

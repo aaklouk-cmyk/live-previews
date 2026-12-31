@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "المنتج على لوح حجر مبلل، يسار الوسط قليلًا",
+  "en": "Product on a wet stone slab, slightly left of centre"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "كاميرا منخفضة فوق سطح الحجر مباشرة، عدسة 85 مم",
+  "en": "Low camera, just above the stone, 85 mm lens"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء خلفي صغير وقاسٍ على اليمين، مرتفع نحو 35 درجة، خارج الإطار",
+  "en": "Small hard back light on the right, about 35 degrees up, out of frame"
+ },
+ {
+  "n": 4,
+  "kind": "light",
+  "ar": "ضوء أبيض كبير وناعم من الأمام يسارًا، بربع قوة الضوء الخلفي",
+  "en": "Large soft white light from the front left, a quarter as strong as the back light"
+ },
+ {
+  "n": 5,
+  "kind": "backdrop",
+  "ar": "خلفية شبه سوداء مع رذاذ خفيف خلف المنتج",
+  "en": "Near-black background with fine mist behind the product"
+ }
+]

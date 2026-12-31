@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<script type="text/x-wait">
+  /* ===== غيّر العرض من هنا ===== */
+  var OFFER = {
+    name:     'قهوة نسمة 250 غرام',
+    oldPrice: '75 ريالاً',
+    newPrice: '49 ريالاً',
+    deadline: 'حتى مساء الخميس'
+  };
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عرض سعر</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #FFC533; }
+  #stage {
+    position: fixed; display: block; overflow: hidden;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(100vw, 56.25vh); height: min(100vh, 177.7778vw);
+    background: #FFC533;
+  }
+  text {
+    font-family: 'Readex Pro','Segoe UI',Tahoma,sans-serif;
+    font-weight: 700; font-variant-numeric: tabular-nums;
+    direction: rtl; text-anchor: middle;
+  }
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<svg id="stage" viewBox="0 0 1080 1920" role="img" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="underFloor"><rect x="-600" y="1290" width="2400" height="900"/></clipPath>
+  </defs>
+
+  <g id="world">
+    <ellipse id="shadow" cx="600" cy="1285" rx="0" ry="0" fill="#DDA320"/>
+
+    <g id="load">
+      <g id="old">
+        <rect x="-160" y="-90" width="320" height="180" rx="24" fill="#C9CDC8"/>
+        <text id="oldText" fill="#1B1A17"></text>
+      </g>
+
+      <!-- اللوح الجديد مرسوم بحجم البطاقة 800×450، ويبدأ بمقياس 0.6 أي 480×270 = 1.5 × القديم -->
+      <g id="fresh">
+        <rect x="-400" y="-450" width="800" height="450" rx="60" fill="#E23B2E"/>
+        <text id="newText" fill="#FFFFFF"></text>
+      </g>
+
+      <!-- كيس القهوة: خمسة أشكال، نقطة الأصل منتصف القاعدة -->
+      <g id="bag">
+        <path d="M-130 0 L-140 -326 L-116 -376 H116 L140 -326 L130 0 Z" fill="#1B1A17"/>
+        <path d="M72 0 L80 -376 H116 L140 -326 L130 0 Z" fill="#453D32"/>
+        <rect x="-122" y="-420" width="244" height="58" rx="10" fill="#FFF3D9"/>
+        <path d="M-137 -248 H77 L74 -84 H-132 Z" fill="#FFF3D9"/>
+        <circle cx="-30" cy="-166" r="46" fill="#B5651D"/>
+      </g>
+
+      <g id="name" fill="#1B1A17"></g>
+
+      <g clip-path="url(#underFloor)">
+        <g id="strip">
+          <rect id="stripBox" y="-58" height="116" rx="58" fill="#1B1A17"/>
+          <text id="stripText" fill="#FFC533"></text>
+        </g>
+      </g>
+    </g>
+
+    <line id="floor" x1="-600" y1="1285" x2="1680" y2="1285" stroke="#1B1A17" stroke-width="10"/>
+  </g>
+</svg>
+
+<script type="text/x-wait">
+(function () {
+  'use strict';
+
+  var DURATION = 7, FLOOR = 1280;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var FONT = "'Readex Pro','Segoe UI',Tahoma,sans-serif";
+  function $(id) { return document.getElementById(id); }
+
+  var world = $('world'), load = $('load'), shadow = $('shadow');
+  var old = $('old'), fresh = $('fresh'), bag = $('bag');
+  var nameG = $('name'), strip = $('strip');
+
+  $('stage').setAttribute('aria-label',
+    OFFER.name + '، ' + OFFER.newPrice + ' بدلاً من ' + OFFER.oldPrice + '، ' + OFFER.deadline);
+  document.title = OFFER.name + '، ' + OFFER.newPrice;
+
+  /* ---------- أدوات ---------- */
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(t, a, b) { return clamp((t - a) / (b - a)); }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  function out3(p) { return 1 - Math.pow(1 - p, 3); }
+  function out4(p) { return 1 - Math.pow(1 - p, 4); }
+  function inOut(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  function hop(p) { return 4 * p * (1 - p); }
+  function show(el, on) { el.setAttribute('display', on ? 'inline' : 'none'); }
+
+  /* ---------- قياس النص وتوسيطه بحدود الحبر ---------- */
+  var pen = document.createElement('canvas').getContext('2d');
+  function ink(text, size) {
+    pen.font = '700 ' + size + 'px ' + FONT;
+    pen.textAlign = 'center';
+    pen.direction = 'rtl';
+    var m = pen.measureText(text);
+    var L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight;
+    return { w: L + R, sx: (R - L) / 2, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
+  }
+  function fit(text, maxW, maxSize) {
+    return Math.min(maxSize, 100 * maxW / ink(text, 100).w);
+  }
+  function put(el, text, size, cx, cy) {
+    var m = ink(text, size);
+    el.textContent = text;
+    el.setAttribute('font-size', size);
+    el.setAttribute('x', cx - m.sx);
+    el.setAttribute('y', cy + (m.a - m.d) / 2);
+    return m;
+  }
+
+  // يقسم الاسم سطرين متوازنين بين الكلمات فقط
+  function twoLines(text) {
+    var w = text.trim().split(/\s+/), best = [text], bestW = Infinity;
+    for (var i = 1; i < w.length; i++) {
+      var a = w.slice(0, i).join(' '), b = w.slice(i).join(' ');
+      var m = Math.max(ink(a, 100).w, ink(b, 100).w);
+      if (m < bestW) { bestW = m; best = [a, b]; }
+    }
+    return best;
+  }
+
+  /* ---------- البطاقة الأخيرة ---------- */
+  var CARD_TOP = FLOOR - 450;                        // 830
+  var NAME_RIGHT = 928, NAME_W = 520;
+  var BAG_END = { x: 272, s: 0.75 };
+  var STRIP_Y = 1410;
+  var nameLines = [];
+
+  function layout() {
+    put($('oldText'), OFFER.oldPrice, fit(OFFER.oldPrice, 250, 84), 0, 0);
+    put($('newText'), OFFER.newPrice, fit(OFFER.newPrice, 640, 220), 0, -225);
+
+    var lines = twoLines(OFFER.name), size = 118;
+    lines.forEach(function (l) { size = Math.min(size, fit(l, NAME_W, 118)); });
+    while (nameG.firstChild) nameG.removeChild(nameG.firstChild);
+    var bottom = CARD_TOP - 52;
+    nameLines = lines.slice().reverse().map(function (l) {
+      var el = document.createElementNS(SVGNS, 'text');
+      nameG.appendChild(el);
+      var m = ink(l, size);
+      put(el, l, size, NAME_RIGHT - m.w / 2, bottom - (m.a + m.d) / 2);
+      bottom -= m.a + m.d + 40;
+      return el;
+    }).reverse();
+
+    var m = put($('stripText'), OFFER.deadline, fit(OFFER.deadline, 680, 62), 0, 0);
+    $('stripBox').setAttribute('x', -(m.w / 2 + 62));
+    $('stripBox').setAttribute('width', m.w + 124);
+  }
+
+  /* ---------- كيس القهوة ---------- */
+  function drawBag(t) {
+    var x = 200, y = FLOOR, s = 1, sy = 1, ang = 0;
+
+    if (t < 0.5) y = -30 + (FLOOR + 30) * Math.pow(seg(t, 0.05, 0.5), 2);
+    else if (t < 0.9) {                              // هزة واحدة يميناً ويساراً
+      var w = seg(t, 0.5, 0.9);
+      ang = 6 * Math.sin(2 * Math.PI * w) * (1 - w);
+      sy = 1 - 0.05 * Math.sin(Math.PI * clamp(w * 2.5));
+    }
+    if (t >= HIT && t < 3.4) y -= 30 * hop(seg(t, HIT, HIT + 0.34));
+
+    if (t >= 3.4) {                                  // يقفز فوق السعر الجديد
+      var p = seg(t, 3.4, 3.9);
+      x = mix(200, BAG_END.x, p);
+      s = mix(1, BAG_END.s, p);
+      y = mix(FLOOR, CARD_TOP, p) - 150 * hop(p);
+      sy = 1 - 0.06 * Math.sin(Math.PI * seg(t, 3.9, 4.08));
+    }
+    // الدوران حول الزاوية الملامسة للأرض حتى لا يغوص الكيس فيها
+    var pivot = ang > 0 ? 130 : ang < 0 ? -130 : 0;
+    bag.setAttribute('transform',
+      'translate(' + x + ' ' + y + ') rotate(' + ang + ' ' + pivot + ' 0) scale(' + s + ' ' + s * sy + ')');
+    show(bag, t > 0.05);
+  }
+
+  /* ---------- السعر القديم: 320×180 ---------- */
+  var OLD_X = 790, HW = 160, HH = 90, RAD = Math.PI / 180;
+  function reach(a) { return HW * Math.abs(Math.sin(a * RAD)) + HH * Math.abs(Math.cos(a * RAD)); }
+
+  function drawOld(t) {
+    var on = t >= 0.9 && t < 3.4;
+    show(old, on);
+    if (!on) return;
+    var x, y, a, p;
+
+    if (t < 2.4) {
+      x = mix(1320, OLD_X, out4(seg(t, 0.9, 1.7)));
+      a = -4 * Math.sin(Math.PI * seg(t, 1.45, 1.85));          // ميل الوقوف
+      if (t >= 2) a = 5 * out3(seg(t, 2, 2.4));                 // يحس بالقادم من فوقه
+      // ارتكاز على الزاوية التي يميل نحوها
+      var side = a >= 0 ? 1 : -1, r = Math.abs(a) * RAD;
+      var px = x + side * HW;
+      x = px - side * (HW * Math.cos(r) - HH * Math.sin(r));
+      y = FLOOR - reach(a);
+    } else {
+      var x0 = OLD_X + HW - (HW * Math.cos(5 * RAD) - HH * Math.sin(5 * RAD));
+      var lift = 0, fall = 0;
+      if (t < 2.72) {                                           // الرمية
+        p = seg(t, 2.4, 2.72);
+        a = mix(5, 80, 1 - (1 - p) * (1 - p));
+        x = mix(x0, 940, out3(p));
+        lift = 120 * hop(p);
+      } else if (t < 2.97) {                                    // ارتداد أول
+        p = seg(t, 2.72, 2.97);
+        a = 80 - 10 * hop(p);
+        x = mix(940, 985, p);
+        lift = 66 * hop(p);
+      } else if (t < 3.14) {                                    // ارتداد ثانٍ أضعف
+        p = seg(t, 2.97, 3.14);
+        a = 80 - 4 * hop(p);
+        x = mix(985, 1012, p);
+        lift = 26 * hop(p);
+      } else {                                                  // يخرج من أسفل اليمين
+        p = seg(t, 3.14, 3.38);
+        a = 80 + 34 * p;
+        x = mix(1012, 1120, p);
+        fall = 900 * p * p;
+      }
+      y = FLOOR - reach(a) - lift + fall;
+    }
+    old.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + a + ')');
+  }
+
+  /* ---------- السعر الجديد ---------- */
+  // سقوط بتسارع ثابت: قاعدته تلامس كتف القديم (1100) عند 2.4 ثم الأرض بعدها بلحظة
+  var DROP0 = 2.05, G = (FLOOR - 180 + 20) / Math.pow(2.4 - DROP0, 2);
+  var HIT = DROP0 + Math.sqrt((FLOOR + 20) / G);
+
+  function drawFresh(t) {
+    show(fresh, t >= DROP0);
+    var grow = inOut(seg(t, 3.45, 3.95));
+    var x = mix(600, 540, grow), s = mix(0.6, 1, grow), y = FLOOR, sy = 1;
+    if (t < HIT) y = Math.min(FLOOR, -20 + G * Math.pow(Math.max(0, t - DROP0), 2));
+    else if (t < HIT + 0.06) sy = 1 - 0.14 * out3(seg(t, HIT, HIT + 0.06));
+    else if (t < HIT + 0.22) sy = mix(0.86, 1.04, inOut(seg(t, HIT + 0.06, HIT + 0.22)));
+    else if (t < HIT + 0.36) sy = mix(1.04, 1, inOut(seg(t, HIT + 0.22, HIT + 0.36)));
+    var sx = 1 + (1 - sy) * 0.5;
+    fresh.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + s * sx + ' ' + s * sy + ')');
+
+    // الظل: يكبر على الأرض قبل الوصول، ويختفي تحت اللوح حين يهبط
+    var k = t < 2 ? 0 : t < HIT ? Math.pow(seg(t, 2, 2.4), 0.8) : 1 - seg(t, HIT, HIT + 0.08);
+    shadow.setAttribute('rx', 270 * k);
+    shadow.setAttribute('ry', 30 * k);
+  }
+
+  /* ---------- الاسم والموعد ---------- */
+  function drawCard(t) {
+    var on = t >= 3.7;
+    show(nameG, on);
+    show(strip, on);
+    if (!on) return;
+    nameLines.forEach(function (el, i) {
+      var p = out4(seg(t, 3.7 + i * 0.06, 4.08 + i * 0.06));
+      el.setAttribute('transform', 'translate(' + 820 * (1 - p) + ' 0)');
+    });
+    var q = out4(seg(t, 3.78, 4.14));
+    strip.setAttribute('transform', 'translate(540 ' + mix(1220, STRIP_Y, q) + ')');
+  }
+
+  /* ---------- المشهد كاملاً ---------- */
+  function render(t) {
+    drawBag(t);
+    drawOld(t);
+    drawFresh(t);
+    drawCard(t);
+
+    // 6.4 إلى 7: تميل الأرضية فينزلق كل ما عليها، ثم تستوي فارغة كأول لقطة
+    var tilt = 15 * out3(seg(t, 6.4, 6.62)) * (1 - inOut(seg(t, 6.88, 6.99)));
+    var slide = 1250 * Math.pow(seg(t, 6.45, 6.9), 2);
+    world.setAttribute('transform', 'rotate(' + tilt + ' 540 ' + FLOOR + ')');
+    load.setAttribute('transform', 'translate(' + slide + ' 0)');
+    show(load, t < 6.9);
+  }
+
+  /* ---------- التشغيل ---------- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var start = null, raf = 0, STILL = 5;
+
+  function frame(now) {
+    if (start === null) start = now;
+    render(((now - start) / 1000) % DURATION);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    cancelAnimationFrame(raf);
+    start = null;
+    if (reduced.matches) render(STILL);
+    else raf = requestAnimationFrame(frame);
+  }
+  if (reduced.addEventListener) reduced.addEventListener('change', play);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { layout(); if (reduced.matches) render(STILL); });
+  }
+  layout();
+  play();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شاشة الأدوار، عيادة الياسمين</title>
+<script type="text/x-wait">
+/* ===== عدّل هنا ===== */
+let QUEUE = [
+  { number: 41, place: "غرفة 3" },
+  { number: 42, place: "غرفة 1" },
+  { number: 43, place: "المختبر" },
+  { number: 44, place: "غرفة 2" },
+  { number: 45, place: "غرفة 3" },
+  { number: 46, place: "غرفة 4" },
+  { number: 47, place: "غرفة 1" },
+  { number: 48, place: "الأشعة" },
+  { number: 49, place: "غرفة 2" },
+  { number: 50, place: "غرفة 4" },
+  { number: 51, place: "المختبر" },
+  { number: 52, place: "غرفة 3" }
+];
+let DEMO = true;   // true: يتقدم وحده كل 6 ثوان.  false: بالمسافة أو Enter فقط
+let MESSAGES = [
+  "جهّز هويتك وبطاقة التأمين قبل دورك",
+  "في عيادة الياسمين ننادي بالرقم لا بالاسم",
+  "إن فاتك دورك فراجع موظف الاستقبال",
+  "اجعل هاتفك على الوضع الصامت"
+];
+/* المفاتيح: المسافة أو Enter للتالي، R لإعادة النداء، M لتشغيل النغمة أو إيقافها */
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#EDF2EF}
+  body{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;font-variant-numeric:tabular-nums;color:#0B2E2B;cursor:none}
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:50% 50%}
+  .drift{transition:transform 14s ease-in-out}
+  #panelLayer,#content{position:absolute;left:0;top:0;width:1920px;height:1080px}
+  /* اللوح يمتد يميناً خارج الشاشة حتى لا يظهر فراغ عند الانزياح */
+  #panel{position:absolute;left:640px;top:0;width:5000px;height:1080px;background:#0E5E5A;border-radius:48px 0 0 48px;overflow:hidden}
+  #pulse{position:absolute;left:0;top:0;width:1300px;height:1080px;opacity:0;
+    background:radial-gradient(circle 860px at 640px 440px,#DDF3EA 0%,rgba(221,243,234,.55) 42%,rgba(221,243,234,0) 100%)}
+  #nums{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;direction:ltr}
+  #nums text{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;font-weight:700;text-anchor:middle;direction:ltr;
+    font-variant-numeric:tabular-nums;transform-box:view-box;transform-origin:0 0}
+  .t{position:absolute;white-space:nowrap}
+  #label{left:640px;width:1280px;top:72px;height:96px;line-height:96px;font-size:64px;font-weight:600;text-align:center;color:#D6EBE4}
+  #room{left:640px;width:1280px;top:752px;height:190px;line-height:190px;font-size:120px;font-weight:700;text-align:center;color:#FFFFFF}
+  #nextTitle{right:1344px;top:72px;height:96px;line-height:96px;font-size:64px;font-weight:700;color:#0E5E5A}
+  .place{top:-40px;height:80px;line-height:80px;font-size:52px}
+  #rule{position:absolute;left:64px;width:512px;top:806px;height:4px;border-radius:2px;background:#CBD9D3}
+  #msg{position:absolute;left:64px;width:512px;top:826px;height:190px;display:flex;align-items:center}
+  #msg p{width:100%;font-size:46px;line-height:1.55;font-weight:500;color:#33524E;text-align:right;text-wrap:balance;transition:opacity .7s ease}
+  #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<div id="stage">
+  <div id="panelLayer" class="drift"><div id="panel"><div id="pulse"></div></div></div>
+  <div id="content" class="drift">
+    <div id="label" class="t">الرقم الحالي</div>
+    <div id="room" class="t"></div>
+    <div id="nextTitle" class="t">التالي</div>
+    <div id="places"></div>
+    <div id="rule"></div>
+    <div id="msg"><p id="msgText"></p></div>
+    <svg id="nums" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  </div>
+  <div id="say" aria-live="polite"></div>
+</div>
+
+<script type="text/x-wait">
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const FONT = "'Readex Pro','Segoe UI',Tahoma,sans-serif";
+const NS = 'http://www.w3.org/2000/svg';
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- قياس الخط: ارتفاع الرقم الفعلي 460 بكسل ---------- */
+const BIG_H = 460, LIST_H = 92;
+const meter = document.createElement('canvas').getContext('2d');
+meter.font = '700 1000px ' + FONT;
+const cap = (meter.measureText('7').actualBoundingBoxAscent || 720)/1000;
+const SIZE = BIG_H/cap;
+const widthOf = n => meter.measureText(String(n)).width/1000*SIZE;
+const LIST_S = LIST_H/BIG_H;
+
+/* ---------- المواضع ---------- */
+const MAIN = {x:1280, y:440};
+const LIST_RIGHT = 576, ROW_Y = 274, ROW_STEP = 142;
+const INK = '#0B2E2B', SOFT = '#56716D', WHITE = '#FFFFFF';
+const widest = Math.max.apply(null, QUEUE.map(q => widthOf(q.number)))*LIST_S;
+const PLACE_RIGHT = LIST_RIGHT - widest - 34;
+
+function mainPose(n){ return {x:MAIN.x, y:MAIN.y, s:Math.min(1, 1120/widthOf(n)), o:1, c:WHITE}; }
+function rowPose(n, k){   /* k = 0 هو أول المنتظرين */
+  return {x:LIST_RIGHT - widthOf(n)*LIST_S/2, y:ROW_Y + k*ROW_STEP, s:LIST_S, o:1, c:k === 0 ? INK : SOFT};
+}
+const numCss = p => ({transform:'translate(' + p.x + 'px,' + p.y + 'px) scale(' + p.s + ')', opacity:p.o, fill:p.c});
+const placeCss = p => ({transform:'translateY(' + p.y + 'px)', opacity:p.o, color:p.c});
+
+function put(el, styles){ Object.assign(el.style, styles); }
+/* يثبت الحالة النهائية فوراً، والحركة تعرض الطريق إليها */
+function move(el, from, to, delay, duration, easing){
+  put(el, to);
+  if (!el.animate) return;
+  el.animate([from, to], {delay:delay, duration:duration, easing:easing || 'ease', fill:'backwards'});
+}
+
+/* ---------- العناصر ---------- */
+const nums = $('nums'), places = $('places');
+function makeNumber(n){
+  const t = document.createElementNS(NS, 'text');
+  t.setAttribute('font-size', SIZE);
+  t.setAttribute('x', 0);
+  t.setAttribute('y', BIG_H/2);
+  t.textContent = n;
+  nums.appendChild(t);
+  return t;
+}
+function makeRow(entry, k){
+  const row = {entry:entry, num:makeNumber(entry.number), place:document.createElement('div')};
+  row.place.className = 't place';
+  row.place.style.right = (1920 - PLACE_RIGHT) + 'px';
+  row.place.textContent = entry.place;
+  places.appendChild(row.place);
+  poseRow(row, k);
+  return row;
+}
+function poseRow(row, k){
+  const p = rowPose(row.entry.number, k);
+  put(row.num, numCss(p));
+  put(row.place, placeCss(p));
+  row.place.style.fontWeight = k === 0 ? 700 : 500;
+}
+const at = i => QUEUE[((i % QUEUE.length) + QUEUE.length) % QUEUE.length];
+
+let index = 0;
+let current = {entry:at(0), num:makeNumber(at(0).number)};
+put(current.num, numCss(mainPose(at(0).number)));
+$('room').textContent = at(0).place;
+let list = [1,2,3,4].map((d, k) => makeRow(at(d), k));
+
+function announce(){ $('say').textContent = 'الرقم ' + current.entry.number + '، ' + current.entry.place; }
+
+/* ---------- النغمة: درجتان، متوقفة في البداية ---------- */
+let soundOn = false, audio = null;
+function chime(){
+  if (!soundOn) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!audio) audio = new AC();
+  if (audio.state === 'suspended') audio.resume();
+  [[659.25,0],[523.25,0.32]].forEach(n => {
+    const osc = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + 0.03 + n[1];
+    osc.type = 'sine'; osc.frequency.value = n[0];
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+    osc.connect(g); g.connect(audio.destination);
+    osc.start(t); osc.stop(t + 0.8);
+  });
+}
+
+function pulse(delay){
+  if (calm.matches || !$('pulse').animate) return;
+  $('pulse').animate([{opacity:0},{opacity:0.24, offset:0.4},{opacity:0}], {delay:delay, duration:620, easing:'ease-in-out'});
+}
+
+/* ---------- نداء الرقم التالي: 1.6 ثانية ---------- */
+let busy = false, waiting = false;
+async function advance(){
+  if (busy){ waiting = true; return; }
+  busy = true;
+  restartDemo();
+  const old = current, lead = list[0], room = $('room');
+  index = (index + 1) % QUEUE.length;
+  const fresh = makeRow(at(index + 4), 3);
+  chime();
+
+  if (calm.matches){
+    /* تبدل بلا انزلاق */
+    old.num.remove();
+    lead.place.remove();
+    current = {entry:lead.entry, num:lead.num};
+    put(current.num, numCss(mainPose(lead.entry.number)));
+    room.textContent = lead.entry.place;
+    list = [list[1], list[2], list[3], fresh];
+    list.forEach(poseRow);
+    announce();
+    await sleep(200);
+  } else {
+    const n = lead.entry.number;
+    const glide = 'cubic-bezier(.45,.05,.2,1)';
+
+    /* 1. الرقم القديم يخرج من الأعلى، والاسم القديم يختفي */
+    const from = mainPose(old.entry.number);
+    move(old.num, numCss(from), numCss(Object.assign({}, from, {y:-300, o:0.2})), 0, 470, 'cubic-bezier(.45,0,.8,.5)');
+    move(room, {opacity:1, transform:'translateY(0px)'}, {opacity:0, transform:'translateY(0px)'}, 0, 220, 'ease-out');
+    if ($('label').animate) $('label').animate(
+      [{opacity:1},{opacity:0, offset:0.14},{opacity:0, offset:0.66},{opacity:1}], {duration:1050, easing:'linear'});
+
+    /* 2. أول القائمة يصعد من مكانه ويكبر */
+    nums.appendChild(lead.num);
+    const a = rowPose(n, 0), b = mainPose(n);
+    put(lead.num, numCss(b));
+    lead.num.animate([{transform:numCss(a).transform},{transform:numCss(b).transform}],
+      {delay:270, duration:680, easing:glide, fill:'backwards'});
+    lead.num.animate([{fill:INK},{fill:WHITE}], {delay:360, duration:200, easing:'linear', fill:'backwards'});
+    const pa = placeCss(a);
+    move(lead.place, pa, Object.assign({}, pa, {opacity:0}), 150, 250, 'ease-out');
+
+    /* 3. نبضة ضوء واحدة هادئة */
+    pulse(860);
+
+    /* 4. القائمة تصعد خطوة ويدخل رقم جديد من الأسفل */
+    [list[1], list[2], list[3]].forEach((row, k) => {
+      const p = rowPose(row.entry.number, k + 1), q = rowPose(row.entry.number, k);
+      move(row.num, numCss(p), numCss(q), 1100 + k*35, 430, glide);
+      move(row.place, placeCss(p), placeCss(q), 1100 + k*35, 430, glide);
+      row.place.style.fontWeight = k === 0 ? 700 : 500;
+    });
+    const q = rowPose(fresh.entry.number, 3), p = Object.assign({}, q, {y:q.y + 96, o:0});
+    move(fresh.num, numCss(p), numCss(q), 1190, 410, glide);
+    move(fresh.place, placeCss(p), placeCss(q), 1190, 410, glide);
+
+    current = {entry:lead.entry, num:lead.num};
+    list = [list[1], list[2], list[3], fresh];
+
+    await sleep(700);
+    old.num.remove();
+    lead.place.remove();
+    room.textContent = lead.entry.place;
+    announce();
+
+    /* 5. اسم المكان */
+    await sleep(400);
+    move(room, {opacity:0, transform:'translateY(26px)'}, {opacity:1, transform:'translateY(0px)'}, 60, 400, 'cubic-bezier(.2,.7,.2,1)');
+    await sleep(500);
+  }
+  busy = false;
+  if (waiting){ waiting = false; advance(); }
+}
+
+/* ---------- إعادة نداء الرقم الحالي ---------- */
+async function recall(){
+  if (busy) return;
+  busy = true;
+  restartDemo();
+  chime();
+  $('say').textContent = '';
+  if (!calm.matches && current.num.animate){
+    const p = mainPose(current.entry.number), up = Object.assign({}, p, {s:p.s*1.05});
+    current.num.animate([{transform:numCss(p).transform},{transform:numCss(up).transform, offset:0.45},{transform:numCss(p).transform}],
+      {duration:1100, easing:'ease-in-out'});
+    pulse(200);
+    $('room').animate([{opacity:1},{opacity:0, offset:0.25},{opacity:0, offset:0.45},{opacity:1}], {duration:1200, easing:'ease-in-out'});
+  }
+  await sleep(1200);
+  announce();
+  busy = false;
+  if (waiting){ waiting = false; advance(); }
+}
+
+/* ---------- التقدم التلقائي ---------- */
+let demoTimer = 0;
+function restartDemo(){
+  clearTimeout(demoTimer);
+  if (DEMO) demoTimer = setTimeout(advance, 6000);
+}
+
+/* ---------- السطر الهادئ ---------- */
+const msg = $('msgText');
+let msgIndex = 0, msgTimer = 0;
+function swapMessage(text){
+  msg.style.opacity = 0;
+  setTimeout(() => { msg.textContent = text; msg.style.opacity = 1; }, 720);
+}
+function cycleMessages(){
+  clearInterval(msgTimer);
+  msgTimer = setInterval(() => {
+    msgIndex = (msgIndex + 1) % MESSAGES.length;
+    swapMessage(MESSAGES[msgIndex]);
+  }, 12000);
+}
+msg.textContent = MESSAGES[0];
+cycleMessages();
+
+/* ---------- المفاتيح ---------- */
+window.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'Space' || e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); advance(); }
+  else if (e.code === 'KeyR' || e.key === 'r' || e.key === 'R') recall();
+  else if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M'){ soundOn = !soundOn; chime(); }
+});
+
+/* ---------- حماية الشاشة: 10 بكسل كل دقيقتين ---------- */
+const PATH = [[0,0],[10,0],[10,10],[0,10]];
+let step = 0;
+setInterval(() => {
+  step = (step + 1) % PATH.length;
+  const x = PATH[step][0], y = PATH[step][1];
+  const dur = calm.matches ? '0s' : '14s';
+  $('panelLayer').style.transitionDuration = dur;
+  $('content').style.transitionDuration = dur;
+  $('panelLayer').style.transform = 'translate(' + x + 'px,0px)';
+  $('content').style.transform = 'translate(' + x + 'px,' + y + 'px)';
+}, 120000);
+
+/* ---------- المقاس ---------- */
+function fit(){
+  $('stage').style.transform = 'scale(' + Math.min(window.innerWidth/1920, window.innerHeight/1080) + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+announce();
+restartDemo();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

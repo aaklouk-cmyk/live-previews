@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "المنتج في الثلث الأيمن من المقدمة، ارتفاعه 15 سم",
+  "en": "Product in the right third of the foreground, 15 cm tall"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "الكاميرا أمام المنتج، بمنظور عدسة 50 مم",
+  "en": "Camera in front, look of a 50 mm lens"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء نهار ناعم من اليسار وخلف المنتج قليلًا، مرتفع نحو 30 درجة",
+  "en": "Soft daylight from the left, slightly behind the product, about 30 degrees up"
+ },
+ {
+  "n": 4,
+  "kind": "card",
+  "ar": "ارتداد خافت من الغرفة على اليمين، نحو ثلث القوة",
+  "en": "Faint bounce from the room on the right, about a third as strong"
+ },
+ {
+  "n": 5,
+  "kind": "subject",
+  "ar": "كوب وقطعة قماش مطوية، أخفض من المنتج وخلفه إلى اليسار",
+  "en": "Cup and folded cloth, lower and behind on the left"
+ },
+ {
+  "n": 6,
+  "kind": "backdrop",
+  "ar": "مكان بسيط وناعم التفاصيل في الخلف",
+  "en": "Simple, soft place behind"
+ }
+]

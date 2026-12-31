@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price drop story</title>
+<script type="text/x-wait">
+  /* ====== EDIT HERE ====== */
+  var NAME      = "Tidehouse Blend 250 g";
+  var OLD_PRICE = "$24";
+  var NEW_PRICE = "$16";
+  var DEADLINE  = "Until Thursday night";
+  /* ======================= */
+</script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#FFC533}
+  #stage{position:absolute;inset:0;margin:auto;display:block;overflow:hidden;
+    width:min(100vw,56.25vh);height:min(100vh,177.7778vw)}
+  text{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;font-weight:700}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<svg id="stage" viewBox="0 0 1080 1920" role="img">
+  <defs>
+    <clipPath id="cAbove"><rect id="cAboveR" x="-3000" y="-3000" width="8000" height="3805"/></clipPath>
+    <clipPath id="cBelow"><rect x="-3000" y="1290" width="8000" height="3000"/></clipPath>
+  </defs>
+  <rect width="1080" height="1920" fill="#FFC533"/>
+
+  <g id="world">
+    <ellipse id="shadow" cx="515" cy="1294" rx="0" ry="17" fill="#D79A14"/>
+
+    <g clip-path="url(#cBelow)"><g id="strip">
+      <rect x="140" y="1330" width="800" height="112" rx="56" fill="#1B1A17"/>
+      <text id="tDead" fill="#FFC533"/>
+    </g></g>
+
+    <rect x="60" y="1280" width="960" height="12" rx="6" fill="#1B1A17"/>
+
+    <g id="old">
+      <rect x="-160" y="-95" width="320" height="190" rx="38" fill="#C9CDC8"/>
+      <text id="tOld" fill="#1B1A17"/>
+    </g>
+
+    <g clip-path="url(#cAbove)">
+      <g id="n1"><text id="tN1" fill="#1B1A17"/></g>
+      <g id="n2"><text id="tN2" fill="#1B1A17"/></g>
+    </g>
+
+    <!-- new price: drawn at its end card size, 800 x 475, standing on 0,0 -->
+    <g id="new">
+      <rect x="-400" y="-475" width="800" height="475" rx="95" fill="#E23B2E"/>
+      <text id="tNew" fill="#FFFFFF"/>
+    </g>
+
+    <!-- coffee bag: five shapes, standing on 0,0 -->
+    <g id="bag">
+      <path fill="#1B1A17" d="M-98,-430H98L112,-330L120,-18Q121,0 103,0H-103Q-121,0 -120,-18L-112,-330Z"/>
+      <path fill="#4A443A" d="M62,-430H98L112,-330L120,-18Q121,0 103,0H78L70,-330Z"/>
+      <rect fill="#FFF4DA" x="-126" y="-366" width="252" height="44" rx="14"/>
+      <circle fill="#FFF4DA" cx="-24" cy="-168" r="74"/>
+      <path fill="#1B1A17" transform="translate(-24 -168) rotate(28)" d="M-6,-46C-46,-40 -46,40 -6,46C-17,16 5,-14 -6,-46ZM6,-46C46,-40 46,40 6,46C-5,14 17,-16 6,-46Z"/>
+    </g>
+  </g>
+</svg>
+
+<script type="text/x-wait">
+(function(){
+  'use strict';
+  var DUR=7, FONT="'Readex Pro','Segoe UI',Tahoma,sans-serif", FLOOR=1280, RAD=Math.PI/180;
+  var $=function(id){ return document.getElementById(id); };
+  function seg(t,a,b){ var p=(t-a)/(b-a); return p<0?0:p>1?1:p; }
+  function mix(a,b,p){ return a+(b-a)*p; }
+  function out2(p){ return 1-(1-p)*(1-p); }
+  function out3(p){ return 1-Math.pow(1-p,3); }
+  function soft(p){ return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; }
+  function hop(p){ return 4*p*(1-p); }
+  function show(e,v){ e.style.display=v?'':'none'; }
+  function n2(n){ return Math.round(n*1000)/1000; }
+  function tf(e,s){ e.setAttribute('transform',s); }
+
+  /* ---------- text, fitted so other names and prices still work ---------- */
+  var ctx=document.createElement('canvas').getContext('2d');
+  function ink(s){ ctx.font='700 100px '+FONT; var m=ctx.measureText(s);
+    return {l:m.actualBoundingBoxLeft/100,r:m.actualBoundingBoxRight/100,a:m.actualBoundingBoxAscent/100,d:m.actualBoundingBoxDescent/100}; }
+  function centre(e,str,cx,cy,maxW,maxSize){
+    var m=ink(str), k=Math.min(maxSize,maxW/(m.l+m.r));
+    e.textContent=str; e.setAttribute('font-size',n2(k));
+    e.setAttribute('x',n2(cx-(m.r-m.l)/2*k)); e.setAttribute('y',n2(cy+(m.a-m.d)/2*k));
+  }
+  $('stage').setAttribute('aria-label',NAME+'. Was '+OLD_PRICE+', now '+NEW_PRICE+'. '+DEADLINE+'.');
+  centre($('tOld'),OLD_PRICE,0,0,236,136);
+  centre($('tNew'),NEW_PRICE,0,-237,620,340);
+  centre($('tDead'),DEADLINE,540,1386,690,56);
+
+  // name in two lines, broken where the lines come out most even
+  var words=NAME.split(/\s+/), best=null, i;
+  function width(s){ var m=ink(s); return m.l+m.r; }
+  if(words.length<2) best={a:'',b:NAME,w:width(NAME)};
+  for(i=1;i<words.length;i++){
+    var a=words.slice(0,i).join(' '), b=words.slice(i).join(' '), w=Math.max(width(a),width(b));
+    if(!best||w<best.w) best={a:a,b:b,w:w};
+  }
+  var ns=Math.min(96,520/best.w);
+  [['tN1',best.a,748-ns*1.1],['tN2',best.b,748]].forEach(function(r){
+    var e=$(r[0]); e.textContent=r[1]; e.setAttribute('font-size',n2(ns));
+    e.setAttribute('x',n2(r[1]?140+ink(r[1]).l*ns:140)); e.setAttribute('y',n2(r[2]));
+  });
+
+  /* ---------- old price: always rests on the floor at whatever angle it has ---------- */
+  var OW=320, OH=190, OX=150;                                  // OX: its left edge on the floor
+  function support(deg){ var r=deg*RAD; return (OW*Math.abs(Math.sin(r))+OH*Math.abs(Math.cos(r)))/2; }
+  function leanX(deg){ var r=deg*RAD; return OX+(OW/2)*Math.cos(r)+(OH/2)*Math.sin(r); } // pivot: lower left corner
+  var LEAN=-4, HITY=FLOOR-(OW*Math.sin(4*RAD)+OH*Math.cos(4*RAD));  // height of its raised shoulder
+  var SMALL=480/800;                                           // new price before the end card: 480 x 285
+
+  function render(t){
+    var end=t>=6.4;
+
+    /* floor: tilts at the end, then snaps level for the next loop */
+    var tilt=t<6.88 ? 17*soft(seg(t,6.4,6.66)) : 17*(1-out3(seg(t,6.88,7)));
+    tf($('world'),'rotate('+n2(tilt)+' 540 1286)');
+    function slide(from){ return end ? 1450*Math.pow(seg(t,from,6.88),2) : 0; }
+    var gone=t>=6.88;
+
+    /* product */
+    var bx=885, by=FLOOR, rot=0, sy=1;
+    if(t<.42) by=mix(-20,FLOOR,Math.pow(t/.42,2));
+    else if(t<.9){
+      var p=seg(t,.46,.9);
+      rot=8*Math.sin(2*Math.PI*p)*(1-p*.6);
+      sy=1-.07*Math.sin(Math.PI*seg(t,.42,.54));
+    } else if(t>=2.4&&t<2.6){
+      by=FLOOR-30*hop(seg(t,2.4,2.54));
+      rot=3*Math.sin(Math.PI*seg(t,2.4,2.6));
+    } else if(t>=3.4){
+      var h=seg(t,3.4,3.78);
+      bx=mix(885,808,h); by=mix(FLOOR,FLOOR-475,h)-150*hop(h);
+      rot=-7*Math.sin(Math.PI*h);
+      sy=1-.06*Math.sin(Math.PI*seg(t,3.78,3.96));
+    }
+    bx+=slide(6.46); show($('bag'),!gone);
+    var pivot=rot>0?112:-112;                                  // it rocks on its own corners
+    tf($('bag'),'translate('+n2(bx)+' '+n2(by)+') rotate('+n2(rot)+' '+pivot+' 0) scale('+n2(1+(1-sy)*.7)+' '+n2(sy)+')');
+
+    /* old price */
+    var on=t>=.9&&t<3.4; show($('old'),on);
+    if(on){
+      var ang=0,cx,cy;
+      if(t<2){ cx=mix(-190,OX+OW/2,out3(seg(t,.9,1.72))); cy=FLOOR-OH/2; }
+      else if(t<2.4){ ang=LEAN*soft(seg(t,2.02,2.36)); cx=leanX(ang); cy=FLOOR-support(ang); }
+      else if(t<2.92){
+        var x0=leanX(LEAN);
+        if(t<2.7){ var q=seg(t,2.4,2.7); ang=mix(LEAN,-80,out2(q)); cx=mix(x0,150,out2(q)); cy=FLOOR-support(ang)-18*hop(q); }
+        else { var u=seg(t,2.7,2.92); ang=-80+7*Math.sin(Math.PI*u); cx=mix(150,92,u); cy=FLOOR-support(ang)-86*hop(u); }
+      } else {                                                  // second, weaker bounce carries it over the floor's end
+        var s=t-2.92; ang=-80-70*s; cx=92-280*s; cy=FLOOR-support(-80)-960*s+8000*s*s;
+      }
+      tf($('old'),'translate('+n2(cx)+' '+n2(cy)+') rotate('+n2(ang)+')');
+    }
+
+    /* new price */
+    var nOn=t>=2.04&&!gone; show($('new'),nOn);
+    var grow=soft(seg(t,3.4,3.7)), scale=mix(SMALL,1,grow);
+    if(nOn){
+      var nx=mix(515,540,grow)+slide(6.5), ny, lean=0, f=0;
+      if(t<2.4) ny=mix(-20,HITY,Math.pow(seg(t,2.04,2.4),2));
+      else ny=mix(HITY,FLOOR,Math.pow(seg(t,2.46,2.62),2));
+      if(t>=2.4&&t<2.62){ f=.14*(t<2.45?Math.sin(Math.PI/2*seg(t,2.4,2.45)):1-soft(seg(t,2.45,2.62))); lean=4*Math.sin(Math.PI*seg(t,2.4,2.62)); }
+      else if(t>=2.62&&t<2.84) f=.06*Math.sin(Math.PI*seg(t,2.62,2.84));
+      tf($('new'),'translate('+n2(nx)+' '+n2(ny)+') rotate('+n2(lean)+') scale('+n2(scale*(1+f*.7))+' '+n2(scale*(1-f))+')');
+    }
+
+    /* its shadow */
+    var rx=t<2.4 ? 240*Math.pow(seg(t,2,2.4),1.5) : 400*scale*(1-seg(t,6.4,6.5));
+    show($('shadow'),t>=2&&t<6.5);
+    $('shadow').setAttribute('rx',n2(rx));
+    $('shadow').setAttribute('cx',n2(mix(515,540,grow)));
+
+    /* end card text: the name rises from behind the price, the strip drops from behind the floor */
+    var card=t>=3.68&&!gone;
+    show($('n1'),card); show($('n2'),card); show($('strip'),card);
+    if(card){
+      var nx2=slide(6.48);
+      tf($('n1'),'translate('+n2(nx2)+' '+n2(270*(1-out3(seg(t,3.7,4.04))))+')');
+      tf($('n2'),'translate('+n2(nx2)+' '+n2(270*(1-out3(seg(t,3.76,4.1))))+')');
+      tf($('strip'),'translate('+n2(slide(6.52))+' '+n2(-165*(1-out3(seg(t,3.84,4.18))))+')');
+    }
+  }
+
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)'), raf=0, t0=null;
+  function tick(now){ if(t0===null) t0=now; render(((now-t0)/1000)%DUR); raf=requestAnimationFrame(tick); }
+  function start(){ cancelAnimationFrame(raf); t0=null; if(mq.matches) render(5); else raf=requestAnimationFrame(tick); }
+  if(mq.addEventListener) mq.addEventListener('change',start); else if(mq.addListener) mq.addListener(start);
+  start();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

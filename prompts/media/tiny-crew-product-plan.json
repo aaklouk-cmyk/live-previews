@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "المنتج في الوسط مثل مبنى، وواجهته مكشوفة",
+  "en": "Product in the centre like a building, front fully clear"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "كاميرا منخفضة قريبة من مستوى العمال، عدسة 50 مم",
+  "en": "Low camera near the workers’ level, 50 mm lens"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء كبير ناعم دافئ من اليسار، مرتفع 45 درجة",
+  "en": "Large soft warm light from the left, 45 degrees up"
+ },
+ {
+  "n": 4,
+  "kind": "light",
+  "ar": "ضوء أبيض صغير وخافت من الخلف يمينًا، مرتفع نحو 30 درجة",
+  "en": "Small weak white light from behind on the right, about 30 degrees up"
+ },
+ {
+  "n": 5,
+  "kind": "subject",
+  "ar": "ستة عمال: سقالة يسارًا، سلّم يمينًا، اثنان في الأعلى، واثنان على الأرض",
+  "en": "Six workers: scaffold left, ladder right, two on top, two on the ground"
+ },
+ {
+  "n": 6,
+  "kind": "backdrop",
+  "ar": "خلفية هادئة بلون قريب من الأرضية",
+  "en": "Calm background in a tone close to the ground"
+ }
+]

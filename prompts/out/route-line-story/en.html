@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From our shop to your door</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#D3DACF}
+  body{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;color:#17211C}
+  #stage{position:absolute;left:50%;top:50%;width:1080px;height:1350px;margin:-675px 0 0 -540px;background:#E4E8E1;overflow:hidden}
+  #map{position:absolute;left:0;top:0;width:1080px;height:1350px;display:block}
+  h1{position:absolute;left:72px;top:84px;font-size:116px;line-height:126px;font-weight:700;letter-spacing:-3px}
+  h1 span{display:block;white-space:nowrap}
+  #end{position:absolute;left:72px;top:1186px;width:936px;height:108px;overflow:hidden}
+  #end p{font-size:78px;line-height:108px;font-weight:700;letter-spacing:-1.5px;white-space:nowrap}
+
+  .stop{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden}
+  .pin{position:absolute;left:-35px;top:-35px;width:70px;height:70px;border-radius:50%;background:#FFFFFF;border:13px solid #F2452F}
+  .tag{position:absolute;top:-44px;height:88px;padding:0 34px 0 30px;border-radius:44px;background:#17211C;color:#FFFFFF;
+    display:flex;align-items:center;gap:18px;font-size:48px;line-height:88px;font-weight:600;white-space:nowrap}
+  .tag b{color:#FF6A55;font-weight:700}
+  .right .tag{left:50px}
+  .left .tag{right:50px}
+
+  .still h1,.still #end{display:none}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<main id="stage">
+  <svg id="map" viewBox="0 0 1080 1350" aria-hidden="true"><g id="world"></g></svg>
+  <div id="stops"></div>
+  <h1 id="title"><span>From our shop</span> <span>to your door</span></h1>
+  <div id="end"><p id="endText">With you in two days</p></div>
+</main>
+
+<script type="text/x-wait">
+(function(){
+  "use strict";
+  var LOOP=10, W=3240, HT=4050;                      // the map is 3 x the 1080 x 1350 frame
+  var FX=540, FY=690;                                // where the camera holds its subject on screen
+  var TILT=-6*Math.PI/180;
+
+  var STOPS=[
+    {name:"Roastery",    at:[700,700],   side:"right"},
+    {name:"Packing",     at:[1560,1560], side:"right"},
+    {name:"On the road", at:[2540,2500], side:"left"},
+    {name:"Your door",   at:[1060,3290], side:"right"}
+  ];
+  var CORNERS=[[700,700],[700,1200],[1560,1200],[1560,2100],[2540,2100],[2540,3000],[1060,3000],[1060,3290]];
+
+  var $=function(id){return document.getElementById(id);};
+  var stage=$("stage"), world=$("world"), stopsBox=$("stops"), title=$("title"), endText=$("endText");
+  var NS="http://www.w3.org/2000/svg";
+  function el(name,attrs,parent){
+    var e=document.createElementNS(NS,name);
+    for(var k in attrs) e.setAttribute(k,attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  function turn(p){                                   // tilts the city grid around the map centre
+    var dx=p[0]-W/2, dy=p[1]-HT/2, c=Math.cos(TILT), s=Math.sin(TILT);
+    return [W/2+dx*c-dy*s, HT/2+dx*s+dy*c];
+  }
+
+  /* ---------- The map ---------- */
+  var seed=11;
+  function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+
+  var XS=[-720,-260,240,700,1060,1560,2050,2540,3000,3460,3920];
+  var YS=[-780,-360,60,480,1200,1650,2100,2550,3000,3480,3940,4400,4860];
+  var WIDE_X={700:1,1560:1,2540:1,1060:1}, WIDE_Y={1200:1,2100:1,3000:1};
+  function wx(x){ return WIDE_X[x]?92:54; }
+  function wy(y){ return WIDE_Y[y]?92:54; }
+
+  el("rect",{x:-1200,y:-1200,width:W+2400,height:HT+2400,fill:"#E4E8E1"},world);
+  var city=el("g",{transform:"rotate(-6 "+W/2+" "+HT/2+")"},world);
+
+  var PARKS={"4,3":1,"2,5":1,"6,7":1};                // cells given over to green
+  var gBlocks=el("g",{fill:"#D3DACF"},city);
+  var gParks=el("g",{},city);
+
+  function split(x,y,w,h){
+    var m=Math.max(w,h), gap=16;
+    if(m>330||(m>210&&rnd()<.45)){
+      var f=.38+rnd()*.24;
+      if(w>=h){ var a=w*f-gap/2; split(x,y,a,h); split(x+a+gap,y,w-a-gap,h); }
+      else    { var b=h*f-gap/2; split(x,y,w,b); split(x,y+b+gap,w,h-b-gap); }
+      return;
+    }
+    el("rect",{x:x.toFixed(1),y:y.toFixed(1),width:w.toFixed(1),height:h.toFixed(1),rx:Math.min(26,w/2,h/2).toFixed(1)},gBlocks);
+  }
+  for(var i=0;i<XS.length-1;i++) for(var j=0;j<YS.length-1;j++){
+    var x0=XS[i]+wx(XS[i])/2+18, x1=XS[i+1]-wx(XS[i+1])/2-18;
+    var y0=YS[j]+wy(YS[j])/2+18, y1=YS[j+1]-wy(YS[j+1])/2-18;
+    var w=x1-x0, h=y1-y0;
+    if(PARKS[i+","+j]){
+      el("rect",{x:x0,y:y0,width:w,height:h,rx:64,fill:"#BFD2B0"},gParks);
+      el("path",{d:"M"+(x0-10)+" "+(y0+h*.72)+" C"+(x0+w*.35)+" "+(y0+h*.86)+" "+(x0+w*.45)+" "+(y0+h*.2)+" "+(x1+10)+" "+(y0+h*.34),
+        fill:"none",stroke:"#E4E8E1","stroke-width":16},gParks);
+    }else split(x0,y0,w,h);
+  }
+
+  var gStreets=el("g",{stroke:"#F4F6F1",fill:"none"},city);
+  XS.forEach(function(x){ el("path",{d:"M"+x+" -800V4900","stroke-width":wx(x)},gStreets); });
+  YS.forEach(function(y){ el("path",{d:"M-800 "+y+"H4000","stroke-width":wy(y)},gStreets); });
+
+  var RIVER="M3700 150C3200 700 2750 1250 2350 1650S1850 2150 1560 2375S1000 2790 500 3080S-200 3450 -800 3820";
+  el("path",{d:RIVER,fill:"none",stroke:"#E4E8E1","stroke-width":284},city);
+  el("path",{d:RIVER,fill:"none",stroke:"#B9D3DA","stroke-width":232},city);
+  ["M1640 2100H2170","M2540 1180V1740","M700 2700V3240"].forEach(function(d){
+    el("path",{d:d,fill:"none",stroke:"#E4E8E1","stroke-width":124},city);
+    el("path",{d:d,fill:"none",stroke:"#F4F6F1","stroke-width":92},city);
+  });
+
+  /* ---------- The route ---------- */
+  function routePath(pts,r){
+    var p=pts.map(turn), d="M"+p[0].join(" "), n=p.length;
+    function toward(a,b,dist){ var l=Math.hypot(b[0]-a[0],b[1]-a[1]); return [a[0]+(b[0]-a[0])*dist/l, a[1]+(b[1]-a[1])*dist/l]; }
+    for(var k=1;k<n-1;k++){
+      var q=toward(p[k],p[k-1],r), s=toward(p[k],p[k+1],r);
+      d+=" L"+q.join(" ")+" Q"+p[k].join(" ")+" "+s.join(" ");
+    }
+    return d+" L"+p[n-1].join(" ");
+  }
+  var D=routePath(CORNERS,140);
+  var base={d:D,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"};
+  var casing=el("path",base,world); casing.setAttribute("stroke","#FFFFFF");
+  var line=el("path",base,world);   line.setAttribute("stroke","#F2452F");
+
+  var LEN=line.getTotalLength(), STEP=5, TABLE=[];
+  for(var q=0;q<=Math.ceil(LEN/STEP);q++){ var pt=line.getPointAtLength(Math.min(LEN,q*STEP)); TABLE.push([pt.x,pt.y]); }
+  function at(d){
+    d=Math.max(0,Math.min(LEN,d));
+    var f=d/STEP, k=Math.min(TABLE.length-2,Math.floor(f)), a=TABLE[k], b=TABLE[k+1], u=Math.min(1,f-k);
+    return [a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u];
+  }
+  STOPS.forEach(function(s,k){
+    s.p=turn(s.at);
+    var best=1e9; s.d=0;
+    TABLE.forEach(function(t,m){ var v=Math.hypot(t[0]-s.p[0],t[1]-s.p[1]); if(v<best){ best=v; s.d=Math.min(LEN,m*STEP); } });
+    if(k===0) s.d=0;
+    if(k===STOPS.length-1) s.d=LEN;
+    var box=document.createElement("div"); box.className="stop "+s.side;
+    box.innerHTML='<div class="tag"><b></b><span></span></div><div class="pin"></div>';
+    box.querySelector("b").textContent=k+1;
+    box.querySelector("span").textContent=s.name;
+    stopsBox.appendChild(box);
+    s.box=box; s.pin=box.querySelector(".pin"); s.tag=box.querySelector(".tag");
+  });
+
+  /* ---------- Timing: 4 pauses of 0.5 s, 4 s of drawing shared by length ---------- */
+  var LEGS=[], clock=1.2;
+  STOPS.forEach(function(s,k){
+    s.t=clock; clock+=.5;
+    if(k<STOPS.length-1){
+      var dur=4*(STOPS[k+1].d-s.d)/LEN;
+      LEGS.push({a:clock,b:clock+dur,from:s.d,to:STOPS[k+1].d});
+      clock+=dur;
+    }
+  });
+
+  function clamp(x){ return x<0?0:x>1?1:x; }
+  function mix(a,b,u){ return a+(b-a)*u; }
+  function sine(x){ return .5-.5*Math.cos(Math.PI*clamp(x)); }
+  function inOut(x){ x=clamp(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+  function out(x){ return 1-Math.pow(1-clamp(x),3); }
+  function bounce(x){ x=clamp(x); if(x===0) return 0; var c=2.3; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); }
+
+  function drawn(t){
+    if(t>=9.6) return LEN*(1-inOut((t-9.6)/.32));
+    var d=0;
+    for(var k=0;k<LEGS.length;k++){ var g=LEGS[k]; if(t>=g.a) d=mix(g.from,g.to,sine((t-g.a)/(g.b-g.a))); }
+    return d;
+  }
+
+  /* ---------- Camera ---------- */
+  var FIRST=STOPS[0].p, END=STOPS[3].p;
+  var WIDE={x:1602,y:190+FY/.35,z:.35};               // whole route in view, room for the closing line
+  function zoomBetween(a,b,u){                        // zooms around one fixed point
+    var z=Math.exp(mix(Math.log(a.z),Math.log(b.z),u));
+    var v=(1/z-1/a.z)/(1/b.z-1/a.z);
+    return {x:mix(a.x,b.x,v),y:mix(a.y,b.y,v),z:z};
+  }
+  function camera(t){
+    if(t>=9.6) return zoomBetween(WIDE,{x:FIRST[0],y:FIRST[1],z:1},inOut((t-9.6)/.4));
+    if(t>=8.6) return WIDE;
+    if(t>=7.2) return zoomBetween({x:END[0],y:END[1],z:1},WIDE,inOut((t-7.2)/1.4));
+    var x=0,y=0,sum=0;                                // average of where the tip has just been: a slight lag
+    for(var k=0;k<=20;k++){
+      var w=Math.exp(-k/9), p=at(drawn(t-k*.022));
+      x+=p[0]*w; y+=p[1]*w; sum+=w;
+    }
+    var z=1;
+    LEGS.forEach(function(g){ if(t>g.a&&t<g.b) z=1-.26*Math.pow(Math.sin(Math.PI*(t-g.a)/(g.b-g.a)),2); });
+    return {x:x/sum,y:y/sum,z:z};
+  }
+
+  function render(t){
+    var c=camera(t), d=drawn(t);
+    world.setAttribute("transform","translate("+FX+" "+FY+") scale("+c.z.toFixed(5)+") translate("+(-c.x).toFixed(2)+" "+(-c.y).toFixed(2)+")");
+
+    var on=d>.5?"visible":"hidden", dash=d.toFixed(1)+" "+(LEN+400);
+    line.style.visibility=casing.style.visibility=on;
+    line.setAttribute("stroke-dasharray",dash);  casing.setAttribute("stroke-dasharray",dash);
+    line.setAttribute("stroke-width",(26/c.z).toFixed(2));             // 26 px on screen at every zoom
+    casing.setAttribute("stroke-width",(38/c.z).toFixed(2));
+
+    var leave=1-clamp((t-9.6)/.14);
+    STOPS.forEach(function(s){
+      var g=bounce((t-s.t)/.4)*leave, o=out((t-s.t-.16)/.34)*leave;
+      if(g<=0){ s.box.style.visibility="hidden"; return; }
+      s.box.style.visibility="visible";
+      s.box.style.transform="translate("+(FX+(s.p[0]-c.x)*c.z).toFixed(2)+"px,"+(FY+(s.p[1]-c.y)*c.z).toFixed(2)+"px)";
+      s.pin.style.transform="scale("+g.toFixed(4)+")";
+      var cut=((1-o)*100).toFixed(2)+"%";
+      s.tag.style.visibility=o>0?"visible":"hidden";
+      s.tag.style.clipPath=s.side==="right"?"inset(0 "+cut+" 0 0 round 44px)":"inset(0 0 0 "+cut+" round 44px)";
+    });
+
+    var up=t<5?Math.pow(clamp((t-.82)/.38),3):1-out((t-9.62)/.36);
+    title.style.transform="translateY("+(-400*up).toFixed(2)+"px)";
+    title.style.visibility=up>=1?"hidden":"visible";
+
+    var e=t<9.6?1-out((t-8.6)/.4):clamp((t-9.6)/.14);
+    endText.style.transform="translateY("+(112*e).toFixed(2)+"px)";
+    endText.style.visibility=e>=1?"hidden":"visible";
+  }
+
+  function fit(){ stage.style.transform="scale("+Math.min(innerWidth/1080,innerHeight/1350)+")"; }
+  addEventListener("resize",fit); fit();
+
+  var mq=matchMedia("(prefers-reduced-motion: reduce)"), raf=0, start=null;
+  function frame(now){
+    if(start===null) start=now;
+    render(((now-start)/1000)%LOOP);
+    raf=requestAnimationFrame(frame);
+  }
+  function mode(){
+    cancelAnimationFrame(raf); start=null;
+    document.body.classList.toggle("still",mq.matches);
+    if(mq.matches) render(9.3); else raf=requestAnimationFrame(frame);
+  }
+  if(mq.addEventListener) mq.addEventListener("change",mode); else mq.addListener(mode);
+  mode();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

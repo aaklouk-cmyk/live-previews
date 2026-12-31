@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="t" font-family="'Readex Pro','Segoe UI',Tahoma,sans-serif">
+  <title id="t">Eid Mubarak, a cut paper card from all of us at Tidehouse</title>
+  <defs>
+    <!-- One square. Its corners lie 575 px from the centre: 575 / sqrt(2) = 406.59 -->
+    <rect id="square" x="-406.59" y="-406.59" width="813.18" height="813.18"/>
+
+    <!-- Two squares, 45 degrees apart = a star with 8 points -->
+    <g id="star">
+      <use href="#square"/>
+      <use href="#square" transform="rotate(45)"/>
+    </g>
+
+    <!-- The sides of the square (406.59) carried on past its corners, then repeated outward
+         at the star's own step: 575 - 406.59 = 168.41 -->
+    <path id="sides" d="M-1300 -406.59H1300M-1300 406.59H1300M-1300 -575H1300M-1300 575H1300M-1300 -743.41H1300M-1300 743.41H1300M-1300 -911.82H1300M-1300 911.82H1300"/>
+
+    <!-- Openings: each smaller than the one above and turned 7.5 degrees more -->
+    <mask id="cut1" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540)"/>
+    </mask>
+    <mask id="cut2" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(7.5) scale(.847)"/>
+    </mask>
+    <mask id="cut3" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(15) scale(.703)"/>
+    </mask>
+    <mask id="cut4" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(22.5) scale(.567)"/>
+    </mask>
+    <mask id="cut5" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(30) scale(.44)"/>
+    </mask>
+    <mask id="cut6" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470">
+      <rect x="-60" y="-60" width="1200" height="1470" fill="#fff"/>
+      <use href="#star" fill="#000" transform="translate(540 540) rotate(37.5) scale(.322)"/>
+    </mask>
+
+    <filter id="edge" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1470" color-interpolation-filters="sRGB">
+      <feDropShadow dx="7" dy="9" stdDeviation="6" flood-color="#0A2A20" flood-opacity=".5"/>
+    </filter>
+    <filter id="edge-small" filterUnits="userSpaceOnUse" x="420" y="420" width="240" height="240" color-interpolation-filters="sRGB">
+      <feDropShadow dx="4" dy="5" stdDeviation="3" flood-color="#6B4A12" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <!-- The glowing depth -->
+  <rect width="1080" height="1350" fill="#FFE3A3"/>
+
+  <!-- The cut sign: a thin crescent, 132 px -->
+  <g filter="url(#edge-small)">
+    <path transform="translate(542 540)" d="M8.23 -65.47A66 66 0 1 0 59.95 27.59A58 58 0 1 1 8.23 -65.47Z" fill="#1F5A46"/>
+  </g>
+
+  <!-- Six sheets, deepest first -->
+  <g filter="url(#edge)"><rect x="-60" y="-60" width="1200" height="1470" fill="#C9D8AC" mask="url(#cut6)"/></g>
+  <g filter="url(#edge)"><rect x="-60" y="-60" width="1200" height="1470" fill="#9BBE98" mask="url(#cut5)"/></g>
+  <g filter="url(#edge)"><rect x="-60" y="-60" width="1200" height="1470" fill="#70A384" mask="url(#cut4)"/></g>
+  <g filter="url(#edge)"><rect x="-60" y="-60" width="1200" height="1470" fill="#4C896E" mask="url(#cut3)"/></g>
+  <g filter="url(#edge)"><rect x="-60" y="-60" width="1200" height="1470" fill="#33705A" mask="url(#cut2)"/></g>
+  <g filter="url(#edge)"><rect x="-60" y="-60" width="1200" height="1470" fill="#1F5A46" mask="url(#cut1)"/></g>
+
+  <!-- Fine grid on the front sheet: the squares' sides, extended -->
+  <g mask="url(#cut1)">
+    <g transform="translate(540 540)" fill="none" stroke="#3B7A63" stroke-width="1.5">
+      <use href="#sides"/>
+      <use href="#sides" transform="rotate(45)"/>
+      <use href="#sides" transform="rotate(90)"/>
+      <use href="#sides" transform="rotate(135)"/>
+    </g>
+  </g>
+
+  <text x="90" y="1230" font-size="120" font-weight="700" fill="#FFF4DC">Eid Mubarak</text>
+  <text x="90" y="1295" font-size="42" fill="#FFF4DC">From all of us at Tidehouse</text>
+</svg>

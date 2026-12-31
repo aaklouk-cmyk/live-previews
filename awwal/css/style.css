@@ -1,0 +1,124 @@
+@font-face{font-family:"Lemonada Arabic";src:url(../fonts/lemonada-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lemonada";src:url(../fonts/lemonada-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Almarai Arabic";src:url(../fonts/almarai-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(../fonts/almarai-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai Arabic";src:url(../fonts/almarai-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Almarai";src:url(../fonts/almarai-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Almarai Arabic";src:url(../fonts/almarai-arabic-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Almarai";src:url(../fonts/almarai-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+/* Awwal. Colours and fonts / الألوان والخطوط */
+:root{
+  --mint:#A9EFC1; --orange:#FF6A1F; --blue:#2B6BFF; --yellow:#FFD23C; --pink:#FFB9D0; --cream:#FFF3DC; --bg:#FFFFFF; --ink:#0F2F1D; --soft:#4C6355;
+  --head:"Lemonada","Lemonada Arabic",cursive; --body:"Almarai","Almarai Arabic",system-ui,sans-serif; --r-l:48px; --r:28px; --focus:#0F2F1D; --wide:1280px;
+}
+body{font-size:18px;line-height:1.75}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(29px,8.4vw,38px)}
+h2{font-size:clamp(28px,3.6vw,54px)}
+h2+p{margin-block-start:10px}
+.logo{font-family:var(--head);font-weight:700;font-size:21px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.lang{min-height:48px;display:inline-flex;align-items:center}
+.btn{display:block;width:100%;min-height:60px;padding:15px 24px;border-radius:30px;background:var(--ink);color:#fff;font-weight:800;font-size:19px;text-align:center;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.98)}
+
+/* 1 the bag: one picture per item, all the same size, stacked */
+.hero{background:var(--mint);border-radius:0 0 var(--r-l) var(--r-l);padding-block-end:20px}
+.hero__bar{display:flex;align-items:center;justify-content:space-between;padding-block:4px}
+.hero h1{text-align:center}
+.bag{direction:ltr;position:relative;width:min(84vw,360px);width:min(84vw,360px,46svh);margin:2px auto 0}
+.bag img{width:100%}
+.lay{position:absolute;top:0;left:0;opacity:0;transform:translateY(-44px);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.lay.on{opacity:1;transform:none}
+.bag__n{position:absolute;top:80.2%;left:28%;width:19.6%;height:6.2%;padding:0 3px;display:flex;align-items:center;justify-content:center;background:#FFFDF6;border-radius:8px;font-family:var(--head);font-weight:700;font-size:min(3vw,13px);line-height:1.2;white-space:nowrap;overflow:hidden;transition:opacity .2s}
+.bag__n.off{opacity:0}
+.bag--s{display:none}
+.pack legend{font-weight:700;text-align:center;width:100%;margin-block-end:4px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block-start:4px}
+.items label{position:relative;display:block;cursor:pointer}
+.items input{position:absolute;opacity:0;top:20px;left:20px}
+.items span{display:block;min-height:64px;border-radius:24px;background:#fff;padding:8px 4px;text-align:center;line-height:1.35;box-shadow:inset 0 -5px 0 var(--c);transition:background .2s,box-shadow .2s}
+.items b{display:block;font-weight:800;font-size:15px}
+.items small{font-size:15px}.items i{font-style:normal}
+.items input:checked+span{background:var(--c);color:#0F2F1D}
+.items input[data-k=books]:checked+span{color:#fff}
+.items input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-block:10px 8px}
+.tot b{font-family:var(--head);font-weight:700;font-size:40px;line-height:1.3}
+.tot small{font-family:var(--body);font-size:18px}
+.tot__k{background:#fff;border-radius:22px;padding:6px 18px;font-weight:800}
+
+/* 2 the weight */
+.kg{margin:12px 8px 0;background:var(--blue);color:#fff;border-radius:var(--r-l);padding-block:44px 34px;--focus:#fff}
+.kg__g{display:grid;gap:26px;margin-block-start:14px}
+.kg__in label{font-weight:700}
+.kg__v{display:flex;align-items:center;gap:8px}
+.kg__v output{font-family:var(--head);font-weight:700;font-size:72px;line-height:1.3;min-width:104px;text-align:center}
+.kg__v small{font-size:20px}
+.kg__v button{flex:none;width:52px;height:52px;border-radius:26px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.kg__v button:last-child{margin-inline-start:auto}
+[type=range]{width:100%;height:48px;appearance:none;-webkit-appearance:none;background:none;cursor:grab}
+::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--yellow)}
+::-moz-range-track{height:14px;border-radius:7px;background:var(--yellow)}
+::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:#fff;border:6px solid var(--ink)}
+::-moz-range-thumb{width:40px;height:40px;border-radius:50%;background:#fff;border:6px solid var(--ink);box-sizing:border-box}
+.meter__b{position:relative;height:64px;border-radius:32px;background:#1C4FD0;overflow:hidden}
+.meter__b i{position:absolute;top:8px;bottom:8px;inset-inline-start:8px;max-width:calc(100% - 16px);border-radius:24px;background:var(--mint);transition:width .35s,background .3s}
+.meter.is-heavy .meter__b i{background:var(--orange)}
+.meter__b u{position:absolute;top:0;bottom:0;width:6px;margin-inline-start:-3px;border-radius:3px;background:#fff;transition:inset-inline-start .35s}
+.meter__s{font-weight:700;font-size:21px;line-height:1.6;margin-block:14px 8px}
+.meter small{font-size:16px}
+
+/* 3 the labels */
+.lab{padding-block:76px 0}
+.lab__f{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-block:16px 18px}
+.field label{display:block;font-weight:700;margin-block-end:4px}
+.field input{width:100%;min-height:58px;border-radius:29px;border:3px solid var(--ink);background:#fff;padding:0 20px}
+.field .err{margin-block:4px 0}
+.sheet{background:var(--cream);border-radius:40px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sheet li{border-radius:22px;background:var(--mint);text-align:center;padding:10px 6px;line-height:1.4;border:3px solid #fff}
+.sheet li:nth-child(4n+2){background:var(--yellow)}.sheet li:nth-child(4n+3){background:var(--pink)}.sheet li:nth-child(4n+4){background:#A9D4FF}
+.sheet b{display:block;font-family:var(--head);font-weight:700;font-size:clamp(14px,4.2vw,18px);white-space:nowrap;overflow:hidden}
+.sheet small{font-size:15px;display:block;min-height:21px}
+
+/* 4 the night before */
+.eve{margin:76px 8px 0;border-radius:var(--r-l);overflow:hidden;background:#24357F;color:#fff}
+.eve img{width:100%}
+.eve__p{position:relative}.eve__p::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:80px;background:linear-gradient(to top,#24357F,rgba(36,53,127,0))}
+.eve__t{padding:8px 20px 30px}
+.eve ol{counter-reset:n;display:grid;gap:14px;margin-block-start:12px}
+.eve li{counter-increment:n;position:relative;padding-inline-start:58px;min-height:44px}
+.eve li::before{content:counter(n);position:absolute;top:0;inset-inline-start:0;width:44px;height:44px;border-radius:22px;background:var(--yellow);color:var(--ink);text-align:center;line-height:44px;font-family:var(--head);font-weight:700;font-size:19px}
+
+/* 5 the order */
+.end{padding-block:76px 50px}
+.end__f{background:var(--yellow);border-radius:40px;padding:22px 20px;margin-block-start:20px;display:grid;gap:14px}
+.sum{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.sum b{font-family:var(--head);font-size:36px;line-height:1.4;white-space:nowrap}.sum small{font-family:var(--body);font-size:17px}
+.hint{font-size:16px}
+.foot{padding-block:0 104px}.foot p{color:var(--soft)}
+.bar{position:fixed;bottom:0;left:0;width:100%;padding:0 12px 12px;z-index:20}
+.bar .btn{box-shadow:0 10px 30px rgba(15,47,29,.4)}
+
+@media (min-width:760px){
+  h1{font-size:clamp(46px,5vw,78px)}
+  .hero h1{text-align:start;grid-column:1;grid-row:1;align-self:end}
+  .hero__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start;padding-block-end:28px}
+  .bag{grid-column:2;grid-row:1/3;width:min(100%,560px);margin-block-start:-30px}.bag__n{font-size:min(1.9vw,19px)}
+  .pack{grid-column:1;grid-row:2}.items{gap:10px}.items span{min-height:84px;border-radius:30px;padding:14px 6px}.items b{font-size:18px}.items small{font-size:17px}
+  .tot b{font-size:56px}.tot{margin-block:20px 14px}
+  .kg{margin:20px 20px 0;padding-block:90px 80px}.kg__g{grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-block-start:26px}.meter__b{height:110px;border-radius:55px}.meter__b i{border-radius:47px}.meter__s{font-size:27px}
+  .lab{padding-block:140px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}.sheet{padding:26px;gap:14px;border-radius:56px;transform:rotate(-2deg)}.sheet li{padding:18px 8px;border-radius:30px}.sheet b{font-size:clamp(18px,2vw,28px)}.sheet small{font-size:17px;min-height:26px}
+  .eve{margin:140px 20px 0}.eve__t{padding:16px 44px 48px}
+  .pack legend{text-align:start;font-size:20px}
+  .end{padding-block:140px 90px}.end form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.end__f{margin:0;padding:36px 40px;border-radius:52px}.sum b{font-size:52px}
+  .bag--s{display:block;width:min(100%,380px);margin:26px 0 0}.bag--s .bag__n{font-size:min(1.4vw,14px)}
+  .foot{display:flex;gap:28px;align-items:center;padding-block:0 40px}
+}
+@media (min-width:1100px){
+  .bar{display:none}.bag__n{border-radius:14px}
+  .kg__g{grid-template-columns:2fr 3fr;gap:70px}.kg__v output{font-size:110px;min-width:160px}
+}
+@media (min-width:1280px){
+  .eve{position:relative}.eve img{height:clamp(560px,56vw,800px);object-fit:cover;object-position:0 28%}[dir=rtl] .eve img{transform:scaleX(-1)}
+  .eve__t{position:absolute;bottom:28px;inset-inline-end:28px;width:min(38%,500px);background:#fff;color:var(--ink);border-radius:44px;padding:30px 36px 36px}.eve__t h2{font-size:38px}
+}

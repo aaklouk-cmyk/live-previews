@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "kind": "subject",
+  "ar": "الشخص، الرأس وأعلى الصدر",
+  "en": "Person, head and upper chest"
+ },
+ {
+  "n": 2,
+  "kind": "camera",
+  "ar": "الكاميرا أو الهاتف بمستوى العينين، على بعد 150 سم، بتقريب 2x",
+  "en": "Camera or phone at eye level, 150 cm away, 2x zoom"
+ },
+ {
+  "n": 3,
+  "kind": "light",
+  "ar": "ضوء كبير ناعم يسار الكاميرا على بعد 100 سم، أعلى من العينين بنحو 35 درجة",
+  "en": "Large soft light on camera left, 100 cm away, about 35 degrees above the eyes"
+ },
+ {
+  "n": 4,
+  "kind": "card",
+  "ar": "لوح أبيض على اليمين على بعد 70 سم",
+  "en": "White board on the right, 70 cm away"
+ },
+ {
+  "n": 5,
+  "kind": "light",
+  "ar": "ضوء صغير خافت من الخلف يمينًا على بعد 120 سم، خارج الإطار",
+  "en": "Small dim light behind on the right, 120 cm away, out of frame"
+ },
+ {
+  "n": 6,
+  "kind": "backdrop",
+  "ar": "خلفية رمادية متوسطة على بعد 150 سم خلف الشخص",
+  "en": "Mid grey backdrop, 150 cm behind"
+ }
+]

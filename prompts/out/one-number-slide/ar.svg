@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-labelledby="t d" font-family="'Readex Pro','Segoe UI',Tahoma,sans-serif">
+  <title id="t">7 من كل 10 زبائن يعودون خلال شهر</title>
+  <desc id="d">صف من 10 أبواب: 7 مفتوحة يخرج منها ضوء، تبدأ من اليمين، و3 مغلقة في اليسار. العدّ قبل التسليم: الحية 7، المطفأة 3، المجموع 10.</desc>
+
+  <rect width="1920" height="1080" fill="#14323A"/>
+
+  <!-- خط الأرض -->
+  <rect x="0" y="900" width="1920" height="8" fill="#28505A"/>
+
+  <!-- الأبواب الحية: 7، من اليمين -->
+  <!-- حي 1 -->
+  <g transform="translate(1744 454)" fill="#FFC24B">
+    <rect width="160" height="446" rx="12"/>
+    <path d="M8 10L106 40V421L8 446Z" fill="#14323A" stroke="#14323A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M28 46L77 61V398L28 411Z" fill="#28505A" stroke="#28505A" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="93" cy="234" r="5"/>
+    <path d="M110 464H152L162 534H56Z" stroke="#FFC24B" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <!-- حي 2 -->
+  <g transform="translate(1552 454)" fill="#FFC24B">
+    <rect width="160" height="446" rx="12"/>
+    <path d="M8 10L42 50V414L8 446Z" fill="#14323A" stroke="#14323A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M16 50L29 66V396L16 408Z" fill="#28505A" stroke="#28505A" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="37" cy="242" r="4"/>
+    <path d="M47 464H152L164 612H-12Z" stroke="#FFC24B" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <!-- حي 3 -->
+  <g transform="translate(1360 454)" fill="#FFC24B">
+    <rect width="160" height="446" rx="12"/>
+    <path d="M8 10L86 45V418L8 446Z" fill="#14323A" stroke="#14323A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M24 47L63 64V396L24 410Z" fill="#28505A" stroke="#28505A" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="75" cy="236" r="5"/>
+    <path d="M91 464H152L160 560H36Z" stroke="#FFC24B" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <!-- حي 4 -->
+  <g transform="translate(1168 454)" fill="#FFC24B">
+    <rect width="160" height="446" rx="12"/>
+    <path d="M8 10L65 48V415L8 446Z" fill="#14323A" stroke="#14323A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M20 49L46 66V395L20 409Z" fill="#28505A" stroke="#28505A" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="57" cy="238" r="4.5"/>
+    <path d="M70 464H152L162 592H12Z" stroke="#FFC24B" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <!-- حي 5 -->
+  <g transform="translate(976 454)" fill="#FFC24B">
+    <rect width="160" height="446" rx="12"/>
+    <path d="M8 10L98 43V419L8 446Z" fill="#14323A" stroke="#14323A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M26 47L71 63V397L26 411Z" fill="#28505A" stroke="#28505A" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="86" cy="234" r="5"/>
+    <path d="M103 464H152L160 546H50Z" stroke="#FFC24B" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <!-- حي 6 -->
+  <g transform="translate(784 454)" fill="#FFC24B">
+    <rect width="160" height="446" rx="12"/>
+    <path d="M8 10L52 49V414L8 446Z" fill="#14323A" stroke="#14323A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M18 50L36 66V395L18 408Z" fill="#28505A" stroke="#28505A" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="46" cy="240" r="4"/>
+    <path d="M57 464H152L163 602H0Z" stroke="#FFC24B" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <!-- حي 7 -->
+  <g transform="translate(592 454)" fill="#FFC24B">
+    <rect width="160" height="446" rx="12"/>
+    <path d="M8 10L78 46V416L8 446Z" fill="#14323A" stroke="#14323A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M22 47L57 65V395L22 410Z" fill="#28505A" stroke="#28505A" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="68" cy="236" r="5"/>
+    <path d="M83 464H152L161 574H26Z" stroke="#FFC24B" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+
+  <!-- الأبواب المطفأة: 3 -->
+  <!-- مطفأ 1 -->
+  <g transform="translate(400 454)" fill="none" stroke="#14323A" stroke-width="5">
+    <rect width="160" height="446" rx="12" fill="#28505A" stroke="none"/>
+    <path d="M12 446V22Q12 12 22 12H138Q148 12 148 22V446"/>
+    <rect x="34" y="38" width="92" height="160" rx="8"/>
+    <rect x="34" y="262" width="92" height="150" rx="8"/>
+    <circle cx="42" cy="230" r="8" fill="#14323A" stroke="none"/>
+  </g>
+  <!-- مطفأ 2 -->
+  <g transform="translate(208 454)" fill="none" stroke="#14323A" stroke-width="5">
+    <rect width="160" height="446" rx="12" fill="#28505A" stroke="none"/>
+    <path d="M12 446V22Q12 12 22 12H138Q148 12 148 22V446"/>
+    <rect x="34" y="38" width="92" height="96" rx="8"/>
+    <rect x="34" y="156" width="92" height="256" rx="8"/>
+    <circle cx="136" cy="246" r="7" fill="#14323A" stroke="none"/>
+  </g>
+  <!-- مطفأ 3 -->
+  <g transform="translate(16 454)" fill="none" stroke="#14323A" stroke-width="5">
+    <rect width="160" height="446" rx="12" fill="#28505A" stroke="none"/>
+    <path d="M12 446V22Q12 12 22 12H138Q148 12 148 22V446"/>
+    <rect x="34" y="38" width="36" height="374" rx="8"/>
+    <rect x="90" y="38" width="36" height="374" rx="8"/>
+    <circle cx="23" cy="238" r="7" fill="#14323A" stroke="none"/>
+  </g>
+
+  <!-- الرقم والجملة -->
+  <text x="1824" y="372" direction="rtl" text-anchor="start" font-size="424" font-weight="700" fill="#FFC24B">7</text>
+  <text x="1530" y="240" direction="rtl" text-anchor="start" font-size="84" font-weight="700" fill="#F2F5F1">من كل 10</text>
+  <text x="1530" y="372" direction="rtl" text-anchor="start" font-size="84" font-weight="700" fill="#F2F5F1">زبائن يعودون خلال شهر</text>
+
+  <!-- المصدر -->
+  <text x="470" y="1028" direction="rtl" text-anchor="start" font-size="30" font-weight="400" fill="#F2F5F1">رقم توضيحي، ضع مصدرك هنا</text>
+</svg>

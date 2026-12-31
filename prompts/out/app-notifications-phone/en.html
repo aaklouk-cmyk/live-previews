@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidehouse: orders today</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#E8A41E}
+  body{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;color:#15171C}
+  #stage{position:absolute;left:50%;top:50%;width:1080px;height:1080px;margin:-540px 0 0 -540px;
+    background:#FFB930;overflow:hidden}
+  .note{position:absolute;right:44px;top:36px;font-size:30px;line-height:1.3;color:#15171C;opacity:.66}
+
+  #phone{position:absolute;left:180px;top:132px;width:720px;height:1400px;transform-origin:50% 35%;transform:rotate(4deg)}
+  .ground{position:absolute;left:26px;top:30px;width:720px;height:1400px;border-radius:92px;background:#E39C12}
+  .key{position:absolute;background:#15171C;width:12px;border-radius:6px}
+  .body{position:absolute;inset:0;border-radius:92px;background:#15171C}
+  #screen{position:absolute;left:22px;top:22px;width:676px;height:1356px;border-radius:70px;background:#F3F4F1;overflow:hidden}
+
+  .page{position:absolute;left:0;top:0;width:676px;height:1356px;background:#F3F4F1}
+  .clock{position:absolute;left:48px;top:30px;font-size:34px;line-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+  .cam{position:absolute;left:324px;top:38px;width:28px;height:28px;border-radius:50%;background:#15171C}
+  .batt{position:absolute;right:52px;top:39px;width:50px;height:26px;border:4px solid #15171C;border-radius:9px}
+  .batt i{position:absolute;left:3px;top:3px;bottom:3px;width:12px;border-radius:3px;background:#15171C}
+  .batt::after{content:"";position:absolute;right:-10px;top:5px;width:4px;height:8px;border-radius:2px;background:#15171C}
+  .label{position:absolute;left:48px;top:104px;font-size:38px;line-height:48px;color:#4C515B}
+  .count{position:absolute;left:40px;top:146px;font-size:200px;line-height:200px;font-weight:700;letter-spacing:-6px;
+    font-variant-numeric:tabular-nums;transform-origin:0 70%}
+  .rule{position:absolute;left:0;right:0;top:358px;height:2px;background:#DBDDD7}
+
+  #list{position:absolute;left:0;top:360px;width:676px;height:996px;overflow:hidden}
+  .card{position:absolute;left:20px;top:0;width:636px;height:132px;border-radius:36px;background:#FFFFFF;
+    border:2px solid #D3D6CF;transform-origin:50% 100%;visibility:hidden}
+  .dot{position:absolute;left:24px;top:28px;width:72px;height:72px;border-radius:50%;background:#E5472F}
+  .shop{position:absolute;left:116px;top:21px;font-size:32px;line-height:42px;font-weight:600}
+  .now{position:absolute;right:26px;top:22px;font-size:30px;line-height:40px;color:#5F646E}
+  .line{position:absolute;left:116px;right:14px;top:65px;font-size:30px;line-height:40px;color:#2E323A;white-space:nowrap}
+
+  #last{position:absolute;left:12px;top:378px;width:652px;padding:36px 40px 42px;border-radius:52px;background:#FFFFFF;
+    border:2px solid #D3D6CF;visibility:hidden}
+  #last .head{display:flex;align-items:center;gap:22px;margin-bottom:24px}
+  #last .big{width:88px;height:88px;border-radius:50%;background:#E5472F;flex:none}
+  #last .name{font-size:42px;line-height:52px;font-weight:600;flex:1}
+  #last .when{font-size:32px;color:#5F646E}
+  #last p{font-size:66px;line-height:78px;font-weight:700;letter-spacing:-1px}
+  #last p span{display:block;white-space:nowrap}
+
+  .still #list .card{display:none}
+</style>
+<style>@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-ar.woff2) format("woff2");font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Readex Pro";src:url(../../fonts/readex-la.woff2) format("woff2");font-weight:160 700;unicode-range:U+0000-00FF,U+2010-2026,U+20AC}</style></head>
+<body>
+<main id="stage" aria-label="Illustrative scene: a phone flooded with order notifications, then a reminder to have lunch">
+  <div class="note">Illustrative scene</div>
+  <div id="phone">
+    <div class="ground"></div>
+    <div class="key" style="left:-8px;top:270px;height:96px"></div>
+    <div class="key" style="left:-8px;top:392px;height:96px"></div>
+    <div class="key" style="right:-8px;top:320px;height:140px"></div>
+    <div class="body"></div>
+    <div id="screen">
+      <div class="page" id="pageA">
+        <div class="clock">2:47</div><div class="cam"></div><div class="batt"><i></i></div>
+        <div class="label">Orders today</div>
+        <div class="count" id="count">0</div>
+        <div class="rule"></div>
+        <div id="list"></div>
+        <div id="last">
+          <div class="head"><div class="big"></div><div class="name">Tidehouse</div><div class="when">now</div></div>
+          <p><span>Reminder:</span> <span>you still have</span> <span>not had lunch</span></p>
+        </div>
+      </div>
+      <div class="page" id="pageB" aria-hidden="true" style="visibility:hidden">
+        <div class="clock">2:47</div><div class="cam"></div><div class="batt"><i></i></div>
+        <div class="label">Orders today</div>
+        <div class="count">0</div>
+        <div class="rule"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script type="text/x-wait">
+(function(){
+  "use strict";
+  var LOOP = 9, H = 132, OPEN = 148, SHUT = 24, TOP = 18;
+
+  // Invented orders. The first six arrive one by one, the rest belong to the rush.
+  var ORDERS = [
+    [0.70,"Maya",2],[1.40,"Jonas",1],[2.00,"Aisha",3],[2.50,"Leo",2],[2.90,"Nora",1],[3.20,"Sam",4],
+    [3.42,"Ines",2],[3.56,"Omar",1],[3.68,"Tess",5],[3.79,"Kofi",2],[3.89,"Lena",3],[3.98,"Hugo",1],[4.06,"Yuki",2],[4.13,"Rosa",6]
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var stage=$("stage"), phone=$("phone"), list=$("list"), last=$("last"), count=$("count"), pageA=$("pageA"), pageB=$("pageB");
+
+  var cards = ORDERS.map(function(o,i){
+    var c=document.createElement("div");
+    c.className="card"; c.style.zIndex=i+1;
+    c.innerHTML='<div class="dot"></div><div class="shop">Tidehouse</div><div class="now">now</div><div class="line"></div>';
+    c.querySelector(".line").textContent="New order from "+o[1]+", "+o[2]+(o[2]===1?" item":" items");
+    list.appendChild(c);
+    return c;
+  });
+
+  function clamp(x){ return x<0?0:x>1?1:x; }
+  function ease(x){ x=clamp(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+  // Step response of a real damped spring, mass 1
+  function spring(t,k,c){
+    if(t<=0) return 0;
+    var a=c/2, w=Math.sqrt(k-a*a);
+    return 1-Math.exp(-a*t)*(Math.cos(w*t)+a/w*Math.sin(w*t));
+  }
+  function land(t){ return spring(t,320,24); }
+  function heavy(t){ return spring(t,40,10.5); }
+  // Knock on the phone: same spring, peak exactly 6 px
+  function knock(t){ return t<=0?0:17.25*Math.exp(-12*t)*Math.sin(13.266*t); }
+
+  var lastH=400, contact=5.9;
+  function lastY(t){ return TOP-(378+lastH+20)*(1-heavy(t-5.6)); }           // in list coordinates
+  function pushBy(t){ return t<5.6?0:Math.max(0,lastY(t)+lastH+22-(TOP+H)); }
+  function measure(){
+    lastH=last.offsetHeight||400;
+    for(var x=5.6;x<6.6;x+=.005){ if(pushBy(x)>0){ contact=x; break; } }
+  }
+
+  var shown=-1;
+  function render(t){
+    var i,j;
+    var tp=Math.min(t,4.6);                         // the pile is frozen from 4.6 on
+    var squeeze=ease((tp-3.26)/.46);
+    var pitch=OPEN+(SHUT-OPEN)*squeeze;
+    var push=pushBy(t);
+
+    for(i=0;i<cards.length;i++){
+      var c=cards[i], t0=ORDERS[i][0];
+      if(tp<=t0){ c.style.visibility="hidden"; continue; }
+      var depth=0;
+      for(j=i+1;j<cards.length;j++) depth+=land(tp-ORDERS[j][0]);
+      var y=TOP+depth*pitch-278*(1-land(tp-t0))+push;
+      var s=1-.011*depth*squeeze;
+      c.style.visibility="visible";
+      c.style.transform="translate3d(0,"+y.toFixed(2)+"px,0) scale("+s.toFixed(4)+")";
+    }
+
+    // Counter
+    var n=0;
+    if(t>=4.6) n=38;
+    else if(t>=3.3) n=6+Math.floor(32*Math.pow((t-3.3)/1.3,1.35));
+    else for(i=0;i<6;i++) if(t>=ORDERS[i][0]+.1) n++;
+    if(n!==shown){ count.textContent=n; shown=n; }
+
+    // Knocks
+    var k=0;
+    if(t<4.6){
+      for(i=0;i<ORDERS.length;i++) k+=(i<6?1:.35)*knock(t-ORDERS[i][0]-.1);
+      k*=1-clamp((t-4.4)/.2);
+    }else if(t>=5.6) k=knock(t-contact);
+    phone.style.transform="translate3d(0,"+k.toFixed(2)+"px,0) rotate(4deg)";
+
+    // The last one
+    if(t>5.6){
+      last.style.visibility="visible";
+      last.style.transform="translate3d(0,"+(lastY(t)-TOP).toFixed(2)+"px,0)";
+    }else last.style.visibility="hidden";
+
+    // Swipe up to the first frame
+    var w=ease((t-8.4)/.58);
+    pageA.style.transform="translate3d(0,"+(-1356*w).toFixed(2)+"px,0)";
+    pageB.style.visibility=w>0?"visible":"hidden";
+    pageB.style.transform="translate3d(0,"+(1356*(1-w)).toFixed(2)+"px,0)";
+  }
+
+  function fit(){
+    stage.style.transform="scale("+Math.min(innerWidth/1080,innerHeight/1080)+")";
+  }
+  addEventListener("resize",fit); fit(); measure();
+
+  var mq=matchMedia("(prefers-reduced-motion: reduce)"), raf=0, start=null;
+  function frame(now){
+    if(start===null) start=now;
+    render(((now-start)/1000)%LOOP);
+    raf=requestAnimationFrame(frame);
+  }
+  function mode(){
+    cancelAnimationFrame(raf); start=null;
+    document.body.classList.toggle("still",mq.matches);
+    if(mq.matches) render(8.3); else raf=requestAnimationFrame(frame);
+  }
+  if(mq.addEventListener) mq.addEventListener("change",mode); else mq.addListener(mode);
+  mode();
+})();
+</script>
+<script>(function(){var s=[].slice.call(document.querySelectorAll('script[type="text/x-wait"]')),i=0,go=0;function run(){if(go)return;go=1;(function next(){var o=s[i++];if(!o){document.dispatchEvent(new Event('DOMContentLoaded'));window.dispatchEvent(new Event('load'));return}var n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n);next()})()}var f=document.fonts;if(f&&f.load){Promise.all(['400','500','600','700'].map(function(w){return Promise.all([f.load(w+' 60px "Readex Pro"','ابجد'),f.load(w+' 60px "Readex Pro"','abc 123')])})).then(run,run);setTimeout(run,1800)}else run()})()</script></body>
+</html>

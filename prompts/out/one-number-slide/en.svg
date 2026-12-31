@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-labelledby="t d" font-family="'Readex Pro','Segoe UI',Tahoma,sans-serif">
+  <title id="t">7 in 10 customers come back within a month</title>
+  <desc id="d">Ten doors in a row. Active (open, lit): 7. Inactive (closed): 3. Total: 10.</desc>
+
+  <rect width="1920" height="1080" fill="#14323A"/>
+
+  <!-- ground line -->
+  <rect x="0" y="950" width="1920" height="6" fill="#28505A"/>
+
+  <!-- ACTIVE: 7 open doors. Shapes per door: doorway, leaf, panel, knob, light on the floor -->
+  <g id="open-doors" fill="#FFC24B" stroke-linejoin="round">
+    <g id="open-1" transform="translate(16 950)">
+      <path d="M8 6H90L44 130H-108Z"/>
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z"/>
+      <path d="M150 -482L94 -444V-22L150 0Z" fill="#14323A" stroke="#14323A" stroke-width="6"/>
+      <path d="M137.7 -436.1L109.7 -419.5V-252.8L137.7 -258Z" fill="none" stroke="#FFC24B" stroke-width="4"/>
+      <circle cx="102" cy="-208" r="6"/>
+    </g>
+    <g id="open-2" transform="translate(208 950)">
+      <path d="M8 6H62L18 130H-96Z"/>
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z"/>
+      <path d="M150 -482L66 -452V-17L150 0Z" fill="#14323A" stroke="#14323A" stroke-width="6"/>
+      <path d="M131.5 -437.7L89.5 -424.5V-254.2L131.5 -258.4Z" fill="none" stroke="#FFC24B" stroke-width="4"/>
+      <circle cx="78" cy="-209" r="7"/>
+    </g>
+    <g id="open-3" transform="translate(400 950)">
+      <path d="M8 6H102L56 130H-116Z"/>
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z"/>
+      <path d="M150 -482L106 -440V-25L150 0Z" fill="#14323A" stroke="#14323A" stroke-width="6"/>
+      <path d="M140.3 -435.4L118.3 -417.1V-252.3L140.3 -257.8Z" fill="none" stroke="#FFC24B" stroke-width="4"/>
+      <circle cx="112" cy="-208" r="5"/>
+    </g>
+    <g id="open-4" transform="translate(592 950)">
+      <path d="M8 6H76L32 130H-100Z"/>
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z"/>
+      <path d="M150 -482L80 -448V-20L150 0Z" fill="#14323A" stroke="#14323A" stroke-width="6"/>
+      <path d="M134.6 -436.9L99.6 -422.1V-253.7L134.6 -258.3Z" fill="none" stroke="#FFC24B" stroke-width="4"/>
+      <circle cx="90" cy="-209" r="6.5"/>
+    </g>
+    <g id="open-5" transform="translate(784 950)">
+      <path d="M8 6H50L6 130H-88Z"/>
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z"/>
+      <path d="M150 -482L54 -456V-14L150 0Z" fill="#14323A" stroke="#14323A" stroke-width="6"/>
+      <path d="M128.9 -438.4L80.9 -427V-254.8L128.9 -258.6Z" fill="none" stroke="#FFC24B" stroke-width="4"/>
+      <circle cx="67" cy="-209" r="7.5"/>
+    </g>
+    <g id="open-6" transform="translate(976 950)">
+      <path d="M8 6H96L50 130H-112Z"/>
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z"/>
+      <path d="M150 -482L100 -442V-23L150 0Z" fill="#14323A" stroke="#14323A" stroke-width="6"/>
+      <path d="M139 -435.8L114 -418.3V-252.4L139 -257.9Z" fill="none" stroke="#FFC24B" stroke-width="4"/>
+      <circle cx="107" cy="-208" r="5.5"/>
+    </g>
+    <g id="open-7" transform="translate(1168 950)">
+      <path d="M8 6H68L24 130H-98Z"/>
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z"/>
+      <path d="M150 -482L72 -450V-18L150 0Z" fill="#14323A" stroke="#14323A" stroke-width="6"/>
+      <path d="M132.8 -437.3L93.8 -423.3V-253.8L132.8 -258.3Z" fill="none" stroke="#FFC24B" stroke-width="4"/>
+      <circle cx="83" cy="-209" r="7"/>
+    </g>
+  </g>
+
+  <!-- INACTIVE: 3 closed doors. Shapes per door: slab, leaf seam, two panels, knob -->
+  <g id="closed-doors" fill="none" stroke="#14323A" stroke-width="4">
+    <g id="closed-1" transform="translate(1360 950)">
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z" fill="#28505A" stroke="none"/>
+      <path d="M10 0V-472a12 12 0 0 1 12-12h116a12 12 0 0 1 12 12V0"/>
+      <rect x="46" y="-446" width="78" height="190" rx="10"/>
+      <rect x="46" y="-226" width="78" height="190" rx="10"/>
+      <circle cx="28" cy="-208" r="7" fill="#14323A" stroke="none"/>
+    </g>
+    <g id="closed-2" transform="translate(1552 950)">
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z" fill="#28505A" stroke="none"/>
+      <path d="M10 0V-472a12 12 0 0 1 12-12h116a12 12 0 0 1 12 12V0"/>
+      <rect x="46" y="-446" width="78" height="120" rx="10"/>
+      <rect x="46" y="-296" width="78" height="260" rx="10"/>
+      <circle cx="28" cy="-208" r="7" fill="#14323A" stroke="none"/>
+    </g>
+    <g id="closed-3" transform="translate(1744 950)">
+      <path d="M0 0V-476a18 18 0 0 1 18-18h124a18 18 0 0 1 18 18V0Z" fill="#28505A" stroke="none"/>
+      <path d="M10 0V-472a12 12 0 0 1 12-12h116a12 12 0 0 1 12 12V0"/>
+      <rect x="46" y="-446" width="78" height="270" rx="10"/>
+      <rect x="46" y="-146" width="78" height="110" rx="10"/>
+      <circle cx="28" cy="-208" r="7" fill="#14323A" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- 425 px type gives a digit about 300 px tall -->
+  <text x="56" y="390" font-size="425" font-weight="700" fill="#FFC24B">7</text>
+  <text x="376" y="150" font-size="84" font-weight="700" fill="#F2F5F1">in 10</text>
+  <text x="376" y="288" font-size="84" font-weight="500" fill="#F2F5F1">customers come back</text>
+  <text x="376" y="390" font-size="84" font-weight="500" fill="#F2F5F1">within a month</text>
+
+  <text x="1856" y="1052" font-size="30" text-anchor="end" fill="#F2F5F1">Example figure, add your source here</text>
+</svg>
