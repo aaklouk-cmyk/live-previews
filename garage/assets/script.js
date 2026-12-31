@@ -17,6 +17,10 @@ var SITE=JSON.parse(document.getElementById('site').textContent);
   var next='';if(!open)for(var i=0;i<8&&!next;i++)(SITE.hours[(day+i)%7]||[]).some(function(s){if(i||min(s[0])>now){next=[i,s[0],(day+i)%7];return true}});
   d.querySelectorAll('[data-open]').forEach(function(e){var m=SITE.msg;e.textContent=open?m.open.replace('%',open):(next[0]===0?m.opens:m.opensLater).replace('%',next[1]).replace('#',(m.days||[])[next[2]]||'');e.dataset.open=open?'yes':'no';e.hidden=false});
   d.querySelectorAll('[data-day="'+day+'"]').forEach(function(e){e.setAttribute('aria-current','date')});
+  /* a request starts from the next day the shop is open (today if there is still an hour left), after the sample's own script has run */
+  setTimeout(function(){for(var i=0,go=-1;i<8&&go<0;i++)if((SITE.hours[(day+i)%7]||[]).some(function(s){return i||min(s[1])-now>60}))go=(day+i)%7;
+    d.querySelectorAll('form[data-ask] select').forEach(function(s){if(!s.options.length||!('i' in s.options[0].dataset)||s.selectedIndex>0)return;
+      [].forEach.call(s.options,function(o){if(+o.dataset.i===go&&!o.selected){o.selected=true;s.dispatchEvent(new Event('change',{bubbles:true}))}})})},0);
   /* small screen menu */
   var b=d.querySelector('[data-menu]');if(b){var n=d.getElementById(b.getAttribute('aria-controls'));var shut=function(){b.setAttribute('aria-expanded','false');n.removeAttribute('data-on')};
     b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.toggleAttribute('data-on',!o)});
